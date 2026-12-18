@@ -1,7 +1,7 @@
 # Builds the app into dist/. The brand name lives in src/brand.json: change it there and run this again.
 import re, json, os
 from PIL import Image, ImageDraw, ImageFont
-src='/home/claude/lineup-web/src/'; out='/home/claude/lineup-web/dist/'
+ROOT=os.path.dirname(os.path.abspath(__file__)); src=ROOT+'/src/'; out=ROOT+'/dist/'
 B=json.load(open(src+'brand.json'))
 name=B['name']; letter=(name[:1] or 'L').upper()
 base=open(src+'base.html').read().split('\n')

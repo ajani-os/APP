@@ -1,5 +1,5 @@
 const {JSDOM}=require('jsdom');const fs=require('fs');
-const html=fs.readFileSync('../dist/index.html','utf8').replace(/<script src="https:\/\/cdn[^>]*><\/script>/,'<script>window.__noShop=1;'+fs.readFileSync('mock.js','utf8')+'</script>');
+const html=fs.readFileSync(__dirname+'/../dist/index.html','utf8').replace(/<script src="https:\/\/cdn[^>]*><\/script>/,'<script>window.__noShop=1;'+fs.readFileSync(__dirname+'/mock.js','utf8')+'</script>');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));const ok=(c,m)=>{console.log(c?'ok  ':'FAIL:',m);if(!c)process.exitCode=1};
 (async()=>{
   const errs=[];const dom=new JSDOM(html,{url:'https://lineup.test/?ref=AB12CD#join',runScripts:'dangerously',beforeParse(w){w.__session={user:{id:'u1',email:'n@x.co'}};w.scrollTo=()=>{};w.addEventListener('error',e=>errs.push(e.message));w.navigator.geolocation={getCurrentPosition:ok=>ok({coords:{latitude:18.01,longitude:-76.74}})}}});

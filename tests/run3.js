@@ -1,5 +1,5 @@
 const {JSDOM}=require('jsdom');const fs=require('fs');
-const html=fs.readFileSync('../dist/index.html','utf8').replace(/<script src="https:\/\/cdn[^>]*><\/script>/,'<script>'+fs.readFileSync('mock.js','utf8')+'</script>');
+const html=fs.readFileSync(__dirname+'/../dist/index.html','utf8').replace(/<script src="https:\/\/cdn[^>]*><\/script>/,'<script>'+fs.readFileSync(__dirname+'/mock.js','utf8')+'</script>');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function boot(session,hash='',pre=''){
   const errs=[];
