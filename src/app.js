@@ -476,7 +476,7 @@ const PRO_MAP={home:'dash',insights:'dash',today:'cal',availability:'more',inbox
 const PRO_TITLES={home:'Dashboard',today:'Calendar',inbox:'Inbox',availability:'Hours and time off',insights:'Dashboard',more:'More',services:'Services',profile:'Profile and shop',plan:'Your plan',team:'Team'};
 function rootOf(h){if(h.startsWith('b-')||h.startsWith('s-')||h==='pricing'||h==='join')return 'explore';if(h.startsWith('g-'))return 'bookings';if(h.startsWith('t-')||h.startsWith('q-')||h.startsWith('quote-'))return S.mode==='pro'&&h.startsWith('t-')?'dashboard':'inbox';if(ROOTS[h])return h;if(h==='dashboard')return 'dashboard';if(h==='welcome')return 'home';return 'account'}
 function bar(title,{back=false,trail=''}={}){
-  document.getElementById('appbar').style.display='';document.getElementById('appbar').innerHTML=`<div class="ab-lead">${back?`<button class="ab-back" id="goback" aria-label="Back">${IC.back}<span>Back</span></button>`:`<a class="logo" href="#home" aria-label="${esc(BRAND.name)} home">${MARK()}</a>`}</div>
+  document.getElementById('appbar').style.display='';document.getElementById('appbar').innerHTML=`<div class="ab-lead">${back?`<button class="ab-back" id="goback" aria-label="Back">${IC.back}<span>Back</span></button>`:`${S.mode==='pro'?`<a class="logo tile" href="#dashboard" aria-label="${esc(BRAND.name)} business"><img src="/icons/icon-192.png" alt=""></a>`:''}`}</div>
    <div class="ab-title" id="abtitle">${esc(title)}</div><div class="ab-trail">${trail}</div>`;
 }
 function tabbar(h){
@@ -508,7 +508,7 @@ function shellFor(h){
 function welcome(){
   document.body.classList.add('nochrome');
   app.innerHTML=`<section class="view wrap"><div class="welcome">
-   <div class="row wlogo">${MARK(34)}${WORD(26)}</div>
+   <div class="wlogo big">${MARK(46)}${WORD(34)}</div>
    <h1>See who's free.<br><span class="hl">Book</span> them.</h1>
    <p class="sub">Barbers, braiders, locticians, nail and lash techs in Jamaica. See the price and the wait before you leave home.</p>
    <div class="wpills"><span>${CAT_IC.barber.replace('<svg','<svg width="18" height="18"')}Barbers</span><span>${CAT_IC.braids.replace('<svg','<svg width="18" height="18"')}Braids</span><span>${CAT_IC.nails.replace('<svg','<svg width="18" height="18"')}Nails</span><span>${CAT_IC.lashes.replace('<svg','<svg width="18" height="18"')}Lashes</span></div>
@@ -529,8 +529,9 @@ async function home(){
   const pr=S.profile||{},name=firstName(pr.full_name);
   const area=LS.get('lineup.area',pr.home_area||'');
   app.innerHTML=`<section class="view wrap">
+   <div class="homebar"><span class="wlogo">${MARK(30)}${WORD(23)}</span><a class="iconbtn" href="#inbox" aria-label="Inbox and alerts">${I2.bell}${UI.unreadAll?'<i class="dotn"></i>':''}</a></div>
    <div class="hhead"><span class="av">${avatar(pr.full_name||'Guest',pr.photo_url,uid()||'guest')}</span><div><b>${S.session?'Hello, '+esc(name||'there'):'Welcome'}</b><span class="note">${S.session?'What are you getting done?':'Sign in to save your favourites'}</span></div>
-    <a class="iconbtn" href="#inbox" aria-label="Inbox and alerts">${I2.bell}${UI.unreadAll?'<i class="dotn"></i>':''}</a></div>
+    </div>
    <h1 class="bigtitle">Who's <span class="hl">free</span> today?</h1>
    <form class="sbar" id="homesearch" role="search">${I2.search}<input id="hq" type="search" placeholder="Search a style, stylist or shop" aria-label="Search" enterkeyhint="search"><button type="button" class="locchip" id="homeloc">${I2.pin}${esc(area||'Near me')}</button></form>
    <div class="cats" role="group" aria-label="Categories">${CATS.map(([v,n])=>`<button class="cat" data-hcat="${v}"><i>${CAT_IC[v]}</i>${n}</button>`).join('')}</div>
@@ -593,7 +594,7 @@ async function homeTop(){
 function explore(){
   app.innerHTML=`<section class="view wrap">
    <form class="sbar" id="exsearch" role="search">${I2.search}<input id="q" type="search" placeholder="Search a style, stylist or shop" value="${esc(UI.q)}" aria-label="Search" enterkeyhint="search"><select id="sort" aria-label="Sort" style="width:auto;border:0;background:transparent;min-height:40px"><option value="best">Best</option><option value="price">Price</option><option value="rating">Rating</option><option value="ontime">On time</option>${UI.near?'<option value="near">Nearest</option>':''}</select></form>
-   <div class="cats" role="group" aria-label="Categories"><button class="cat" data-cat="" aria-pressed="${!UI.cat}"><i>${I2.sparkle.replace('fill="currentColor"','fill="currentColor" width="26" height="26"')}</i>All</button>${CATS.map(([v,n])=>`<button class="cat" data-cat="${v}" aria-pressed="${UI.cat===v}"><i>${CAT_IC[v]}</i>${n}</button>`).join('')}</div>
+   <div class="cats" role="group" aria-label="Categories"><button class="cat" data-cat="" aria-pressed="${!UI.cat}"><i>${GRID}</i>All</button>${CATS.map(([v,n])=>`<button class="cat" data-cat="${v}" aria-pressed="${UI.cat===v}"><i>${CAT_IC[v]}</i>${n}</button>`).join('')}</div>
    <div class="chips" role="group" aria-label="Area"><button class="near" id="near" aria-pressed="${!!UI.near}">${PIN}Near me</button><button data-area="" aria-pressed="${!UI.area}">Anywhere</button>${AREAS.map(a=>`<button data-area="${esc(a)}" aria-pressed="${UI.area===a}">${esc(a)}</button>`).join('')}</div>
    <div class="chips" role="group" aria-label="Filters" style="margin-top:-4px"><button data-flt="open" aria-pressed="${UI.f==='open'}">Open now</button><button data-flt="verified" aria-pressed="${UI.f==='verified'}">Verified</button><button data-flt="walkins" aria-pressed="${UI.f==='walkins'}">Short wait</button></div>
    <p class="note center" id="nearmsg" style="margin:0 0 10px">${UI.near?'Showing pros closest to you.':''}</p>

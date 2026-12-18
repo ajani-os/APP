@@ -249,3 +249,7 @@ svg.pin{vertical-align:-3px;margin-right:6px;flex:none}
 .wlogo{display:flex;align-items:center;gap:10px}
 .ga-icon{background:none!important;box-shadow:0 6px 16px rgba(0,0,0,.18);overflow:hidden;padding:0!important;border:0!important}
 .ga-icon img{width:100%;height:100%;display:block}
+.homebar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 18px}
+.wlogo.big{margin:6px 0 34px}
+.appbar .logo.tile{width:34px!important;height:34px!important;min-width:0!important;min-height:0!important;padding:0!important;border-radius:10px;overflow:hidden;display:block;background:#0E2A28;box-shadow:0 0 0 1px rgba(255,255,255,.14);flex:none}
+.appbar .logo.tile img{width:34px;height:34px;display:block}
