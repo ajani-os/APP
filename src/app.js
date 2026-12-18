@@ -30,7 +30,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const initials=n=>(n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 const dLabel=m=>m<60?m+' min':m%60?Math.floor(m/60)+' hr '+m%60+' min':m/60+' hr';
 const DURS=[15,30,45,60,90,120,150,180];
-const hueOf=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return 14+h%32};
+const hueOf=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return 168+h%26};
 const waNum=p=>{p=String(p||'').replace(/\D/g,'');return p.length===7?'1876'+p:p.length===10?'1'+p:p};
 const nice=m=>/Failed to fetch|NetworkError|Load failed/i.test(m)?'No connection. Check your internet and try again.':/JWT|refresh token/i.test(m)?'Please sign in again.':/Invalid login/i.test(m)?'That email and password don\'t match.':/already registered/i.test(m)?'There\'s already an account with that email. Sign in instead.':/Password should be/i.test(m)?'Use a password with at least 6 characters.':m;
 async function rpc(fn,args={}){const {data,error}=await sb.rpc(fn,args);if(error)throw new Error(nice(error.message));return data}
@@ -61,7 +61,7 @@ function ics(a){
 
 /* ============ State ============ */
 const S={mode:'client',session:null,profile:null,shops:null,shop:null,role:null,staff:[],services:[],tier:'free',me:null};
-const UI={f:null,unreadAll:0,proUnread:0,q:'',area:null,cat:null,near:null,sort:'best',bk:{},tab:'today',dash:null,view:null,rng:30,jstep:1,authMode:'signin',authNext:null,resched:null};
+const UI={f:null,unreadAll:0,proUnread:0,q:'',area:null,cat:null,near:null,sort:'best',bk:{},tab:'home',dash:null,view:null,rng:30,jstep:1,authMode:'signin',authNext:null,resched:null};
 const app=document.getElementById('app');
 
 async function loadMe(){
@@ -442,7 +442,7 @@ const I2={
  sparkle:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>'};
 const vbadge=()=>`<span class="vbadge" title="Verified pro">${I2.check}Verified</span>`;
 const ontimeTxt=p=>p!=null?`<span class="ontime">${I2.clock.replace('stroke-width="1.9"','stroke-width="2" width="14" height="14"')} On time ${p}%</span>`:'';
-const waitTxt=(waiting,late,status,open)=>late?`Running ${late} min behind`:!open||status==='closed'?'Closed now':waiting?`${waiting} waiting`:status==='busy'?'Busy, book ahead':status==='walkins'?'Walk-ins welcome':'Free now';
+const waitTxt=(waiting,late,status,open,until)=>statusTxt(waiting,late,status,open,until);
 const prepList=t=>t?`<div class="prepbox"><b>Before you come</b><ul>${String(t).split(/\n+/).filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:'';
 const fromPrice=s=>{const v=(s.variants||[]);return v.length?Math.min(...v.map(x=>+x.price_jmd||s.price_jmd)):s.price_jmd};
 const priceLabel=s=>{const v=(s.variants||[]);if(!v.length)return money(s.price_jmd);const ps=v.map(x=>+x.price_jmd);const lo=Math.min(...ps),hi=Math.max(...ps);return lo===hi?money(lo):money(lo)+' to '+money(hi)};
@@ -471,9 +471,9 @@ const IC={...{
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>',
  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>'}};
 const ROOTS={home:'Home',explore:'Explore',bookings:'Bookings',inbox:'Inbox',account:'Profile'};
-const PRO_TABS=[['today','Today'],['inbox','Inbox'],['schedule','Schedule'],['earnings','Earnings'],['more','More']];
-const PRO_MAP={today:'today',inbox:'inbox',availability:'schedule',insights:'earnings',more:'more',services:'more',profile:'more',plan:'more'};
-const PRO_TITLES={today:'Today',inbox:'Inbox',availability:'Schedule',insights:'Earnings',more:'More',services:'Services',profile:'Profile and shop',plan:'Plan and link'};
+const PRO_TABS=[['dash','Dashboard'],['cal','Calendar'],['inbox','Inbox'],['more','More']];
+const PRO_MAP={home:'dash',insights:'dash',today:'cal',availability:'more',inbox:'inbox',more:'more',services:'more',profile:'more',plan:'more',team:'more'};
+const PRO_TITLES={home:'Dashboard',today:'Calendar',inbox:'Inbox',availability:'Hours and time off',insights:'Dashboard',more:'More',services:'Services',profile:'Profile and shop',plan:'Your plan',team:'Team'};
 function rootOf(h){if(h.startsWith('b-')||h.startsWith('s-')||h==='pricing'||h==='join')return 'explore';if(h.startsWith('g-'))return 'bookings';if(h.startsWith('t-')||h.startsWith('q-')||h.startsWith('quote-'))return S.mode==='pro'&&h.startsWith('t-')?'dashboard':'inbox';if(ROOTS[h])return h;if(h==='dashboard')return 'dashboard';if(h==='welcome')return 'home';return 'account'}
 function bar(title,{back=false,trail=''}={}){
   document.getElementById('appbar').style.display='';document.getElementById('appbar').innerHTML=`<div class="ab-lead">${back?`<button class="ab-back" id="goback" aria-label="Back">${IC.back}<span>Back</span></button>`:`<a class="logo" href="#home" aria-label="${esc(BRAND.name)} home"><i>${esc(BRAND.name[0]||'')}</i></a>`}</div>
@@ -490,17 +490,17 @@ function tabbar(h){
     el.className='tabbar';el.innerHTML=Object.entries(ROOTS).map(([k,n])=>`<a href="#${k}" data-root="${k}" ${cur===k?'aria-current="page"':''} aria-label="${n}">${IC[k]}<span>${n}</span>${k==='inbox'&&UI.unreadAll?'<i class="dotn"></i>':''}</a>`).join('');
   }
 }
-function goBack(){const h=location.hash.slice(1)||'home';if(h==='dashboard'&&['services','profile','plan'].includes(UI.tab)){UI.tab='more';shellFor('dashboard');pane();return}
+function goBack(){const h=location.hash.slice(1)||'home';if(h==='dashboard'&&SUBTABS.includes(UI.tab)){UI.tab='more';shellFor('dashboard');pane();return}
   if(navDepth>1){navDepth-=2;history.back()}else{const r=rootOf(h);location.hash='#'+(r==='dashboard'&&!h.startsWith('t-')?'account':r)}}
 function shellFor(h){
   tabbar(h);
   document.body.classList.toggle('promode',h==='dashboard'||(h.startsWith('t-')&&S.mode==='pro'));
   if(h==='home'){bar('',{trail:!S.session?'<a class="ab-link" href="#signin">Sign in</a>':S.shops?.length?'<a class="ab-link" href="#dashboard">Pro mode</a>':''});return}
   if(ROOTS[h]){bar(ROOTS[h]);return}
-  if(h==='dashboard'){const sub=['services','profile','plan'].includes(UI.tab);bar(S.shop?(sub?PRO_TITLES[UI.tab]:UI.tab==='today'?S.shop.name:PRO_TITLES[UI.tab]):'Pro mode',{back:sub,trail:S.shop?`<a class="ab-link" href="/b/${esc(S.shop.slug)}" target="_blank" rel="noopener">My page</a>`:''});return}
+  if(h==='dashboard'){const sub=SUBTABS.includes(UI.tab);bar(S.shop?(sub?PRO_TITLES[UI.tab]:UI.tab==='today'?S.shop.name:PRO_TITLES[UI.tab]):'Pro mode',{back:sub,trail:S.shop?`<a class="ab-link" href="/b/${esc(S.shop.slug)}" target="_blank" rel="noopener">My page</a>`:''});return}
   if(h.startsWith('b-')||h.startsWith('s-')||h==='welcome'){document.getElementById('appbar').innerHTML='';document.getElementById('appbar').style.display='none';return}
   document.getElementById('appbar').style.display='';
-  const T={pricing:'Pricing',join:'Set up your shop',signin:'Sign in',signup:'Create account',privacy:'Privacy',terms:'Terms','delete-account':'Delete account'};
+  const T={jointeam:'Join a team',pricing:'Pricing',join:'Set up your business',signin:'Sign in',signup:'Create account',privacy:'Privacy',terms:'Terms','delete-account':'Delete account'};
   bar(T[h]||(h.startsWith('quote-')?'Get a quote':h.startsWith('q-')?'Your quote':''),{back:true});
 }
 
@@ -548,7 +548,7 @@ async function homeLists(area){
     const L=await rpc('discover',{p_lat:UI.near?.lat??null,p_lng:UI.near?.lng??null,p_q:null,p_area:null,p_category:null,p_limit:40})||[];
     if(!document.getElementById('livestrip'))return;
     const live=L.filter(b=>b.open_now&&b.live_status!=='closed').sort((a,b)=>(a.waiting||0)-(b.waiting||0)).slice(0,10);
-    document.getElementById('livestrip').innerHTML=live.length?live.map(b=>`<a class="livec" href="#b-${esc(b.staff_id)}"><span class="av">${avatar(b.staff_name,b.photo_url,b.staff_id)}</span><span><b>${esc(b.staff_name)}</b><span class="w">${esc(waitTxt(b.waiting,b.running_late_min,b.live_status,b.open_now))}</span><span class="note small" style="display:block">${esc(b.business_name)}</span></span></a>`).join(''):'<p class="note" style="margin:4px">No one is open right now. Book ahead below.</p>';
+    document.getElementById('livestrip').innerHTML=live.length?live.map(b=>`<a class="livec" href="#b-${esc(b.staff_id)}"><span class="av">${avatar(b.staff_name,b.photo_url,b.staff_id)}</span><span><b>${esc(b.staff_name)}</b><span class="w">${esc(waitTxt(b.waiting,b.running_late_min,b.live_status,b.open_now,b.status_until))}</span><span class="note small" style="display:block">${esc(b.business_name)}</span></span></a>`).join(''):'<p class="note" style="margin:4px">No one is open right now. Book ahead below.</p>';
     const byBiz={};L.forEach(b=>{(byBiz[b.business_id]=byBiz[b.business_id]||[]).push(b)});
     const recs=Object.values(byBiz).sort((a,b)=>(b[0].verified-a[0].verified)||(b[0].featured-a[0].featured)||((b[0].rating_avg||0)-(a[0].rating_avg||0)));
     const r=recs[0];
@@ -618,7 +618,7 @@ async function cards(){
 
 /* ---- Stylist page ---- */
 async function getProfile(staffId){
-  const st=await q(sb.from('staff').select('id, display_name, title, photo_url, bio, live_status, accepts_walkins, rating_avg, rating_count, business_id, ontime_count, late_count, pro_late_cancel_count, running_late_min, running_late_at, business:businesses(id, name, slug, area, parish, address, lat, lng, cover_url, phone, bio, cancel_window_hours, mobile_service, category, categories, status, verified, ontime_promise, promise_credit_jmd, deposit_note)').eq('id',staffId).eq('active',true).single());
+  const st=await q(sb.from('staff').select('id, display_name, title, photo_url, bio, live_status, status_note, status_until, accepts_walkins, rating_avg, rating_count, business_id, ontime_count, late_count, pro_late_cancel_count, running_late_min, running_late_at, business:businesses(id, name, slug, area, parish, address, lat, lng, cover_url, phone, bio, cancel_window_hours, mobile_service, category, categories, status, verified, ontime_promise, promise_credit_jmd, deposit_note)').eq('id',staffId).eq('active',true).single());
   const b=st.business;
   const r=await Promise.all([
     sb.from('services').select('id, name, price_jmd, duration_min, description, staff_id, variants, prep').eq('business_id',b.id).eq('active',true).or(`staff_id.is.null,staff_id.eq.${staffId}`).order('sort'),
@@ -650,7 +650,7 @@ async function profileView(staffId){
     <div class="info"><span class="note">${esc(b.name)}${b.area?' · '+esc(b.area):''}</span><h1>${esc(s.display_name)}</h1>
      <div class="faces">${P.team.slice(0,4).map(x=>`<span>${avatar(x.display_name,x.photo_url,x.id)}</span>`).join('')}${P.team.length>1?`<em>Team of ${P.team.length}</em>`:`<em>${esc(s.title||'Pro')}</em>`}</div></div></div>
    <div class="dsheet"><div class="grab"></div>
-    <div class="hrow2">${b.verified?`<span class="factc or"><i>${I2.check.replace('<svg','<svg width="17" height="17"')}</i>Verified</span>`:''}<span class="factc"><i>${I2.star.replace('<svg','<svg width="16" height="16"')}</i>${s.rating_avg?Number(s.rating_avg).toFixed(1)+' ('+s.rating_count+')':'New'}</span>${s.ontime_pct!=null?`<span class="factc"><i>${I2.clock}</i>On time ${s.ontime_pct}%</span>`:''}<span class="factc"><i><span class="dot ${!openNow?'closed':late||s.live_status==='busy'?'busy':''}"></span></i>${esc(waitTxt(P.wait.waiting,late,s.live_status,P.openNow))}${P.wait.est_wait_min&&openNow&&!late?' · ~'+P.wait.est_wait_min+' min':''}</span></div>
+    <div class="hrow2">${b.verified?`<span class="factc or"><i>${I2.check.replace('<svg','<svg width="17" height="17"')}</i>Verified</span>`:''}<span class="factc"><i>${I2.star.replace('<svg','<svg width="16" height="16"')}</i>${s.rating_avg?Number(s.rating_avg).toFixed(1)+' ('+s.rating_count+')':'New'}</span>${s.ontime_pct!=null?`<span class="factc"><i>${I2.clock}</i>On time ${s.ontime_pct}%</span>`:''}<span class="factc"><i><span class="dot ${!openNow?'closed':late||s.live_status==='busy'?'busy':''}"></span></i>${esc(waitTxt(P.wait.waiting,late,effStatus(s),P.openNow,s.status_until))}${P.wait.est_wait_min&&openNow&&!late?' · ~'+P.wait.est_wait_min+' min':''}</span></div>
     ${s.bio||b.bio?`<h2 class="sh">About</h2><p style="margin:0">${esc(s.bio||b.bio)}</p>`:''}
     <div class="actionrow">${S.session?`<button id="msgpro" data-biz="${esc(b.id)}">${I2.chat.replace('<svg','<svg width="20" height="20"')} Message</button>`:'<a href="#signin" class="btn">Sign in to message</a>'}<a class="btn" href="#quote-${esc(b.id)}~${esc(s.id)}">${I2.camera.replace('<svg','<svg width="20" height="20"')} Get a quote</a></div>
     <h2 class="sh">Services</h2><div class="box" style="margin:0;padding-block:4px">${P.services.map(x=>`<div class="svcrow"><div><b>${esc(x.name)}</b><span class="note small">${(x.variants||[]).length?(x.variants.length+' options · '):''}${dLabel(x.duration_min)}${x.prep?' · prep notes':''}</span></div><span class="p">${(x.variants||[]).length?'From '+money(fromPrice(x)):money(x.price_jmd)}</span><button class="mini pri" data-booksvc="${esc(x.id)}">Book</button></div>`).join('')||'<p class="note">No services listed yet. Message or ask for a quote.</p>'}</div>
@@ -744,7 +744,7 @@ async function shopView(slug){
   try{
     const b=await q(sb.from('businesses').select('id, name, slug, area, address, bio, cover_url, lat, lng, verified, ontime_promise, promise_credit_jmd, deposit_note, category, categories, cancel_window_hours').eq('slug',slug).maybeSingle());
     if(!b)throw new Error('missing');
-    const [staff,svcs,waits]=await Promise.all([q(sb.from('staff').select('id, display_name, title, photo_url, live_status, rating_avg, rating_count, ontime_count, late_count, pro_late_cancel_count').eq('business_id',b.id).eq('active',true).order('sort')),
+    const [staff,svcs,waits]=await Promise.all([q(sb.from('staff').select('id, display_name, title, photo_url, live_status, status_note, status_until, rating_avg, rating_count, ontime_count, late_count, pro_late_cancel_count').eq('business_id',b.id).eq('active',true).order('sort')),
       q(sb.from('services').select('id, name, price_jmd, duration_min, staff_id, variants, prep').eq('business_id',b.id).eq('active',true).order('sort')),rpc('live_waits',{p_business:b.id}).catch(()=>[])]);
     UI.shop={b,staff,svcs};
     const W=id=>(waits||[]).find(x=>x.staff_id===id)||{};
@@ -755,7 +755,7 @@ async function shopView(slug){
       <div class="hrow2">${b.verified?`<span class="factc or"><i>${I2.check.replace('<svg','<svg width="17" height="17"')}</i>Verified</span>`:''}${[b.category,...(b.categories||[])].slice(0,4).map(c=>`<span class="factc"><i>${(CAT_IC[c]||'').replace('<svg','<svg width="17" height="17"')}</i>${esc((CATS.find(x=>x[0]===c)||[0,c])[1])}</span>`).join('')}</div>
       ${b.bio?`<h2 class="sh">About</h2><p style="margin:0">${esc(b.bio)}</p>`:''}
       <div class="actionrow">${S.session?`<button id="msgpro" data-biz="${esc(b.id)}">${I2.chat.replace('<svg','<svg width="20" height="20"')} Message</button>`:'<a href="#signin" class="btn">Sign in to message</a>'}<a class="btn" href="#quote-${esc(b.id)}">${I2.camera.replace('<svg','<svg width="20" height="20"')} Get a quote</a></div>
-      <h2 class="sh">Who's in today</h2>${staff.map(x=>{const w=W(x.id),tot=x.ontime_count+x.late_count+x.pro_late_cancel_count,ot=tot>=5?Math.round(100*x.ontime_count/tot):null;return `<a class="teamrow" href="#b-${esc(x.id)}"><span class="av">${avatar(x.display_name,x.photo_url,x.id)}</span><div><b>${esc(x.display_name)}</b><span class="w">${esc(x.title||'')}${x.title?' · ':''}<b>${esc(waitTxt(w.waiting,w.running_late_min,x.live_status,x.live_status!=='closed'))}</b>${w.est_wait_min&&x.live_status!=='closed'&&!w.running_late_min?' · ~'+w.est_wait_min+' min':''}</span>${ot!=null?`<span class="note small" style="display:block">On time ${ot}%</span>`:''}</div>${IC.chev.replace('<svg','<svg width="18" height="18" style="color:#c7c2bc"')}</a>`}).join('')}
+      <h2 class="sh">Who's in today</h2>${staff.map(x=>{const w=W(x.id),tot=x.ontime_count+x.late_count+x.pro_late_cancel_count,ot=tot>=5?Math.round(100*x.ontime_count/tot):null;return `<a class="teamrow" href="#b-${esc(x.id)}"><span class="av">${avatar(x.display_name,x.photo_url,x.id)}</span><div><b>${esc(x.display_name)}</b><span class="w">${esc(x.title||'')}${x.title?' · ':''}<b>${esc(waitTxt(w.waiting,w.running_late_min,effStatus(x),x.live_status!=='closed',x.status_until))}</b>${w.est_wait_min&&x.live_status!=='closed'&&!w.running_late_min?' · ~'+w.est_wait_min+' min':''}</span>${ot!=null?`<span class="note small" style="display:block">On time ${ot}%</span>`:''}</div>${IC.chev.replace('<svg','<svg width="18" height="18" style="color:#c7c2bc"')}</a>`}).join('')}
       <h2 class="sh">Prices</h2><div class="box" style="margin:0;padding-block:4px">${svcs.map(x=>{const who=x.staff_id?staff.find(y=>y.id===x.staff_id):null;return `<div class="svcrow"><div><b>${esc(x.name)}</b><span class="note small">${who?esc(who.display_name)+' · ':''}${(x.variants||[]).length?x.variants.map(v=>esc(v.label)).slice(0,3).join(', ')+(x.variants.length>3?'…':'')+' · ':''}${dLabel(x.duration_min)}</span></div><span class="p">${priceLabel(x)}</span><button class="mini pri" data-shopbook="${esc(x.id)}">Book</button></div>`}).join('')}</div>
       ${b.ontime_promise?`<div class="promise"><i>${I2.shield}</i><div><b>On-Time Promise</b><span class="note small">Starts more than 15 minutes late or a short-notice cancel by the shop gets you ${money(b.promise_credit_jmd)} off your next visit.</span></div></div>`:''}
       ${b.deposit_note?`<div class="banner">${esc(b.deposit_note)}</div>`:''}
@@ -935,8 +935,7 @@ async function pToday(){
   const L={pending:'Needs confirming',booked:'Booked',arrived:'In the shop',done:'Done',noshow:'No-show',cancelled:'Cancelled'};
   const wa=k=>'https://wa.me/'+waNum(k.client.phone)+'?text='+encodeURIComponent(`Hi ${k.client.name||''}, this is ${me?firstName(me.display_name):S.shop.name} from ${S.shop.name}. Reminder of your ${k.service_name} ${onDay(ymd(k.starts_at))} at ${tl(k.starts_at)}. See you soon!`);
   UI.todayA=A;UI.todayQ=queue;
-  return `${me&&isToday?`<div style="margin-bottom:14px"><p class="note" style="margin:0 0 6px">${esc(me.display_name)}'s status (clients see this)</p><div class="livebar" role="group">${[['open','Open'],['walkins','Walk-ins'],['busy','Busy'],['closed','Closed']].map(([v,n])=>`<button data-live="${v}" aria-pressed="${me.live_status===v}">${n}</button>`).join('')}</div>
-     <p class="note" style="margin:12px 0 6px">Running late? Clients booked in the next 4 hours get told right away.</p><div class="latebar">${[0,10,20,30,45].map(n=>`<button data-late="${n}" aria-pressed="${lateNow===n||(!lateNow&&n===0)}">${n?n+' min':'On time'}</button>`).join('')}</div></div>`:''}
+  return `${me&&isToday?statusStrip(me,lateNow):''}
    <div class="days" style="margin-top:6px">${Array.from({length:14},(_,i)=>{const d=ymd(dayAt(i));return `<button class="opt" data-dday="${d}" aria-pressed="${day===d}"><span>${i===0?'Today':WD[dow(d)]}</span><b>${dnum(d)}</b></button>`}).join('')}</div>
    <div class="stats">${[[live.length,'Bookings'],[isToday?money(total):money(exp),isToday?'Made today':'Expected',1],[isToday?money(cash):'',isToday?'Cash':'',0],[left,'Still to come']].filter(s=>s[1]).map(s=>`<div class="stat${s[2]?' hot':''}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
    ${UI.proUnread?`<button class="rowlink" data-ptab2="inbox" style="margin-bottom:14px;border:1px solid var(--line)"><span><b>${UI.proUnread} unread message${UI.proUnread>1?'s':''}</b><span class="note small">Quotes and questions from clients</span></span>${IC.chev}</button>`:''}
@@ -1083,7 +1082,7 @@ function closeSheet(silent){const b=document.getElementById('bsheet');if(b)b.cla
 const curStaff=()=>{const h=location.hash.slice(1);return h.startsWith('b-')?h.slice(2):null};
 
 /* ============ Events ============ */
-document.getElementById('tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-ptab]');if(b){buzz();UI.tab={today:'today',inbox:'inbox',schedule:'availability',earnings:'insights',more:'more'}[b.dataset.ptab];if(location.hash!=='#dashboard'){S.mode='pro';location.hash='#dashboard';return}shellFor('dashboard');pane();return}if(e.target.closest('a'))buzz()});
+document.getElementById('tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-ptab]');if(b){buzz();UI.tab={dash:'home',cal:'today',inbox:'inbox',more:'more'}[b.dataset.ptab];if(location.hash!=='#dashboard'){S.mode='pro';location.hash='#dashboard';return}shellFor('dashboard');pane();return}if(e.target.closest('a'))buzz()});
 document.getElementById('appbar').addEventListener('click',e=>{if(e.target.closest('#goback'))goBack()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 app.addEventListener('submit',e=>{const f=e.target;if(f.id==='authf'){e.preventDefault();doAuth(document.getElementById('authgo'))}
