@@ -253,3 +253,49 @@ svg.pin{vertical-align:-3px;margin-right:6px;flex:none}
 .wlogo.big{margin:6px 0 34px}
 .appbar .logo.tile{width:34px!important;height:34px!important;min-width:0!important;min-height:0!important;padding:0!important;border-radius:10px;overflow:hidden;display:block;background:#0E2A28;box-shadow:0 0 0 1px rgba(255,255,255,.14);flex:none}
 .appbar .logo.tile img{width:34px;height:34px;display:block}
+/* ---------- v4.2 balance pass ---------- */
+.av>svg,.av>img{width:100%!important;height:100%!important;display:block;object-fit:cover;border-radius:50%}
+.av{display:block;border-radius:50%;overflow:hidden;flex:none}
+/* every icon tile: icon dead centre */
+.mic,.rowlink>.mic,.rowlink .ic,.kc-top i,.featgrid i,.offer i,.nextsteps i,.kindopt i,.pw-ic,.party,.ga-icon,.trialnote>svg,.howlist .hi{display:grid!important;place-items:center;flex-direction:initial!important}
+.mic svg,.rowlink .ic svg,.kc-top i svg,.featgrid i svg,.offer i svg,.nextsteps i svg,.kindopt i svg,.pw-ic svg,.party svg,.calopts>*>svg,.oabtn svg,.stopt svg,.bactions svg{display:block;margin:0}
+.rowlink{align-items:center;gap:14px}
+.rowlink>span:not(.mic):not(.ic){justify-content:center}
+.rowlink>svg:last-child{flex:none;align-self:center}
+.group .rowlink{min-height:64px}
+/* footer */
+.sitefoot{margin:40px 0 8px;padding:20px 0 6px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.sitefoot nav{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.sitefoot a{color:var(--mute);text-decoration:none;font-size:14px;font-weight:500}
+.sitefoot span{color:var(--mute);font-size:13px}
+.wfoot{margin-top:6px}.wfoot a{color:var(--mute)}
+/* legal */
+.legal-wrap{max-width:720px;margin:0 auto}.legal-wrap h1{font-size:clamp(30px,8vw,40px);letter-spacing:-.035em;margin:6px 0 4px}
+.legal h3{font-size:18px;margin:26px 0 8px}.legal p,.legal li{color:var(--ink);line-height:1.6;font-size:15.5px}.legal ul{padding-left:20px;margin:0}.legal li{margin-bottom:6px}
+/* admin */
+.adfilter{display:flex;gap:8px;overflow-x:auto;margin:18px 0 12px;scrollbar-width:none}
+.adfilter button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;font-size:14px;background:var(--card)}
+.adfilter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.adfilter em{font-style:normal;background:var(--accent);color:#fff;border-radius:99px;padding:1px 7px;font-size:12px;margin-left:4px}
+.adlist{display:grid;gap:10px}
+.adrow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.ad-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.ad-top b{display:block;font-weight:500;font-size:17px}
+.ad-meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}.ad-meta span{font-size:12.5px;background:var(--soft);border-radius:99px;padding:3px 10px;color:var(--mute)}.ad-meta .warn{color:var(--coral)}
+.ad-req{margin-top:10px;font-size:14px;background:var(--tealsoft);color:var(--accent-ink);border-radius:12px;padding:8px 12px}
+.ad-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.ad-acts .mini{min-height:36px;font-size:13.5px}
+.tag.warn{background:#FBEFD9;color:#8A5A0B}
+/* audit fixes */
+footer.sitefoot{display:flex!important;background:none!important;padding-block:20px 6px;margin-top:40px}
+.tmrow .av,.bhead .av,.whorow .av{width:46px;height:46px}
+.tk-who .av{width:44px;height:44px}
+.me-card .av{width:56px;height:56px}
+.pl-price{flex-wrap:wrap;row-gap:0}.pl-price b{font-size:clamp(32px,10vw,44px)}
+.appt .nm .chip{align-self:flex-start;width:auto;display:inline-flex}
+.sbar input::placeholder{text-overflow:ellipsis}
+.tmrow .note{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tmrow .note .sdot{margin-left:2px}
+.pl-price s{flex-basis:100%;font-size:15px;margin-bottom:-4px}
+.tbar{margin:0 0 10px}.tbar-acts{display:flex;justify-content:center;gap:18px}
+.blocked{background:var(--soft);border-radius:14px;padding:10px 14px;text-align:center;font-size:14px;margin-bottom:8px}
+.linkbtn.small{font-size:13px;color:var(--mute)}.rep{margin-top:4px}
+.composer[hidden]{display:none!important}
+.vs textarea{width:100%;min-height:80px}

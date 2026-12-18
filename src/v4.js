@@ -95,14 +95,8 @@ async function setStatus(v,minArg,btn){
 }
 
 /* ---------- Get the app card (device aware, benefit led) ---------- */
-function installCard(kind){
-  if(standalone()||LS.get('lineup.hideinstall',0)>Date.now())return '';
-  const btn=deferredInstall?`<button class="pri" id="doinstall">Install free</button>`:`<button class="pri" data-vhowinstall>${isIOS()?'Show me how':'How to install'}</button>`;
-  return `<div class="getapp${kind==='slim'?' slim':''}"><button class="x" id="hideinstall" aria-label="Not now">${XI}</button>
-   <div class="ga-top"><div class="ga-icon"><img src="/icons/icon-192.png" alt=""></div><div><b>Put ${esc(BRAND.name)} on your phone</b><span>Free. No app store needed.</span></div></div>
-   <ul class="ga-list"><li>${sv18(I2.clock)}<span>Get reminded before appointments</span></li><li>${sv18(I2.chat)}<span>Message your stylist and send photos</span></li></ul>
-   <div class="ga-foot">${btn}</div></div>`;
-}
+function installCard(){return ''}
+
 function howInstall(){
   const ios=isIOS();
   const steps=ios?[[V4I.share,'Tap the Share button','At the bottom of Safari (or top right on iPad).'],[V4I.plus,'Tap "Add to Home Screen"','Scroll down the list a little to find it.'],[V4I.check,'Tap "Add"','The '+BRAND.name+' icon appears on your home screen.']]
@@ -121,7 +115,7 @@ async function accountView(){
   if(!S.session){
     app.innerHTML=`<section class="view wrap"><div class="signcard"><h2>Sign in to ${esc(BRAND.name)}</h2><p class="note">Keep your bookings in one place, save your favourite pros and message them.</p><div class="row"><a class="btn pri" href="#signin">Sign in</a><a class="btn" href="#signup">Create account</a></div></div>
      <div data-install-slot="card">${installCard('card')}</div>${looks}${bizCard}
-     <h2 class="sh">About</h2><div class="group">${legalRows}</div><p class="note center" style="margin-top:24px">${esc(BRAND.name)} · Made in Jamaica</p></section>`;return;
+     ${FOOT()}</section>`;return;
   }
   const pr=S.profile||{};
   app.innerHTML=`<section class="view wrap">
@@ -134,9 +128,9 @@ async function accountView(){
    ${looks}
    <h2 class="sh">Notifications</h2><div class="box" style="margin-top:0;padding-block:6px">${[['notif_reminders','Booking reminders','Before each booking'],['notif_due_cut','Time to rebook','A nudge when you\'re usually due, at most once a cycle'],['notif_open_chair','Open slot alerts','When a pro you saved has a gap today'],['notif_marketing','News and offers','Off unless you turn it on']].map(([k,l,s])=>`<div class="setrow"><div><b>${l}</b><span class="note">${s}</span></div><label class="sw"><input type="checkbox" data-pref="${k}" ${pr[k]?'checked':''} aria-label="${l}"><span></span></label></div>`).join('')}</div>
    ${S.shops?.length?'':bizCard}
-   <h2 class="sh">About</h2><div class="group">${legalRows}</div>
+   ${S.profile?.role==='admin'?`<div class="group" style="margin-top:22px"><a class="rowlink" href="#admin"><span class="mic">${sv18(V4I.key,20)}</span><span><b>Admin</b><span class="note small">Businesses, badges and subscriptions</span></span>${IC.chev}</a></div>`:''}
    <h2 class="sh">Your data</h2><div class="group"><button class="rowlink" id="export"><span><b>Download my data</b></span>${IC.chev}</button><button class="rowlink" id="signout"><span><b>Sign out</b></span></button><button class="rowlink" id="delacct"><span><b style="color:var(--warn)">Delete my account</b></span></button></div>
-   <p class="note center" style="margin-top:24px">${esc(BRAND.name)} · Made in Jamaica</p></section>`;
+   ${FOOT()}</section>`;
 }
 
 /* ---------- Business set-up wizard: one topic per screen, live preview ---------- */
@@ -177,7 +171,7 @@ function jbody(){
   if(st===5)el.innerHTML=`<h1 class="onb-h">When do you work?</h1><p class="lead">Clients can only book inside these hours. Add breaks and days off any time.</p>
     <label>Working days</label>${dayChips(J.days,'data-wd')}
     <div class="two"><div><label for="j-open">Opens</label><input id="j-open" type="time" step="1800" data-j="open" value="${J.open}"></div><div><label for="j-close">Closes</label><input id="j-close" type="time" step="1800" data-j="close" value="${J.close}"></div></div>
-    <div class="trialnote">${sv18(V4I.gift,22)}<div><b>Your first 7 days are free.</b><span>Everything included. Finish your profile for 7 more free days. Then ${usd(PRICE.month)}/month, or keep your account and stop any time.</span></div></div>`;
+    <div class="trialnote">${sv18(V4I.gift,22)}<div><b>Your first 7 days are free.</b><span>Everything included. Finish your profile for 7 more free days.${IOS_APP?'':` Then ${usd(PRICE.month)}/month, or keep your account and stop any time.`}</span></div></div>`;
   el.innerHTML+=`<p class="err" id="jerr" role="alert"></p><div class="navb">${st>1?'<button type="button" id="jback">Back</button>':'<span></span>'}${st<5?`<button class="pri" type="button" id="jnext"${st===1&&!J.kindSet?' disabled':''}>Continue</button>`:'<button class="pri" type="button" id="publish">Open my business</button>'}</div>`;
   el.classList.remove('reveal');void el.offsetWidth;el.classList.add('reveal');window.scrollTo({top:0,behavior:'instant'});
 }
@@ -292,7 +286,7 @@ async function pHome(){
   const ck=B.checklist||{},ckItems=[['cover','Add a cover photo of your space'],['photo','Add a profile photo'],['bio','Write a short bio (20+ letters)'],['services','List at least 3 services'],['location','Set your area'],['hours','Set your hours']],ckDone=ckItems.filter(([k])=>ck[k]).length;
   const trialBox=B.status==='trialing'&&!locked?`<div class="trialbar"><div class="tb-top"><span>${sv18(V4I.gift,18)} <b>${B.days_left} day${B.days_left===1?'':'s'} left</b> in your free trial</span><button class="mini" data-tab="plan">See plan</button></div><div class="pbar"><i style="width:${Math.max(6,100-Math.min(100,B.days_left/7*100))}%"></i></div>
      ${B.is_owner&&!B.bonus_claimed?`<details class="bonus"><summary><b>Get 7 more days free</b><span>${ckDone} of ${ckItems.length} done</span></summary><ul>${ckItems.map(([k,t])=>`<li class="${ck[k]?'dn':''}">${ck[k]?V4I.check:'<i></i>'}${t}</li>`).join('')}</ul>${ckDone===ckItems.length?'<button class="pri wide" data-vbonus>Add my 7 free days</button>':'<button class="wide" data-tab="profile">Finish my profile</button>'}</details>`:''}</div>`:'';
-  return `<div class="dhead"><div><span class="note">${greet}${me?', '+esc(firstName(me.display_name)):''}</span><h1>${esc(S.shop.name)}</h1></div>
+  return `<div class="dhead"><div><span class="note">${greet}, ${esc(firstName(S.profile?.full_name||me?.display_name||'there'))}</span><h1>${esc(S.shop.name)}</h1></div>
     ${me?`<button class="stpill" data-vstatus>${stDot(late?'busy':stv)}<span>${late?'Running '+late+' min late':esc(STATUS[stv][0])}</span>${IC.chev.replace('<svg','<svg width="14" height="14" style="transform:rotate(90deg)"')}</button>`:''}</div>
    ${trialBox}
    <div class="rangehead"><h2>Overview</h2><div class="rangeseg" role="group">${[['today','Today'],['week','Week'],['month','Month']].map(([v,n])=>`<button data-hr="${v}" aria-pressed="${r===v}">${n}</button>`).join('')}</div></div>
@@ -302,7 +296,7 @@ async function pHome(){
    <div class="chartcard"><div class="cc-h"><h3>Busy hours</h3>${top[1]?`<span class="tchip up">Peak ${hl(top[0])}</span>`:''}</div>
     <div class="bars" id="bars">${hrs.map(([h,n])=>`<button class="bcol" data-bar="${hl(h)} · ${n} client${n===1?'':'s'}" aria-label="${hl(h)}: ${n}"><span class="track"><span class="fill" style="height:${n?Math.max(8,n/mx*100):0}%"></span></span><small>${h%3===1?hl(h):''}</small></button>`).join('')}<div class="btip" id="btip" hidden></div></div>
     ${cur.cuts?'':'<p class="note small" style="margin:8px 0 0">Your chart fills in as you mark appointments Done.</p>'}</div>
-   ${locked?`<div class="lockcard">${sv18(V4I.crown,28)}<h3>Your free trial has ended</h3><p>Subscribe to see your numbers, take new online bookings and stay listed in search.</p><button class="pri" data-vupgrade>See plan · ${usd(B.founding?PRICE.founding:PRICE.month)}/mo</button></div>`:''}</div>
+   ${locked?`<div class="lockcard">${sv18(V4I.crown,28)}<h3>Your free trial has ended</h3><p>Subscribe to see your numbers, take new online bookings and stay listed in search.</p>${IOS_APP?'':`<button class="pri" data-vupgrade>See plan · ${usd(B.founding?PRICE.founding:PRICE.month)}/mo</button>`}</div>`:''}</div>
    ${(N||[]).length?`<h2 class="sh">Next up</h2>${N.slice(0,1).map(a=>`<button class="nextup" data-ptab2="today"><div><span class="note">${esc(dayLabel(ymd(a.starts_at)))}, ${tl(a.starts_at)}${!UI.view&&a.staff?' · '+esc(a.staff.display_name):''}</span><b>${esc(a.client?.name||'Client')}</b><span>${esc(a.service_name)} · ${money(a.price_jmd)}</span></div>${IC.chev}</button>`).join('')}`:''}
    ${UI.proUnread||openQ||pend?`<h2 class="sh">Needs you</h2><div class="group">${pend?`<button class="rowlink" data-ptab2="today"><span><b>${pend} booking${pend>1?'s':''} to confirm</b></span>${IC.chev}</button>`:''}${openQ?`<button class="rowlink" data-ptab2="inbox"><span><b>${openQ} photo quote${openQ>1?'s':''} waiting</b><span class="note small">Clients waiting for a price</span></span>${IC.chev}</button>`:''}${UI.proUnread?`<button class="rowlink" data-ptab2="inbox"><span><b>${UI.proUnread} unread message${UI.proUnread>1?'s':''}</b></span>${IC.chev}</button>`:''}</div>`:''}
    <div class="minigrid"><div class="mcard"><span class="note small">On-time score</span><b>${ontime!=null?ontime+'%':'New'}</b><span class="note small">${ontime!=null?'Clients see this on your profile':'Shows after 5 appointments'}</span></div><div class="mcard"><span class="note small">Average ticket</span><b>${money(cur.avg_ticket)}</b><span class="note small">${cur.returning_clients||0} returning client${cur.returning_clients===1?'':'s'}</span></div></div>
@@ -407,7 +401,7 @@ function pricing(){
     <div class="pl-price"><b>${usd(PRICE.month)}</b><span>/month</span></div><span class="founding">${sv18(V4I.star,14)} First 50 businesses: ${usd(PRICE.founding)}/month for life</span>
     <a class="btn pri wide" href="#join">Start your 7-day free trial</a><span class="note small" style="display:block;margin-top:8px;color:rgba(255,255,255,.8)">No card needed to start.</span></div>
    <h2 class="sh">What's included</h2><div class="featgrid">${FEATS.map(([i,t])=>`<div><i>${sv18(i,20)}</i><span>${t}</span></div>`).join('')}</div>
-   <div class="faq"><h2>Questions</h2>${[['Do clients pay to use '+BRAND.name+'?','No. Booking is free for clients. They pay you at your shop as usual.'],['What happens after the 7-day trial?','Subscribe to keep taking online bookings and stay listed. If you don\'t, your account and data are kept and existing bookings still happen. Your page is just hidden from search until you subscribe.'],['Can I get more free days?','Yes. Finish your profile (photos, bio, 3+ services, hours) for 7 more days. Refer another business and you both get a free month.'],['Is my whole team included?','Yes. One price covers everyone at your shop, each with their own login and calendar.'],['How do I pay?','Card payments in the app are coming soon. For now, tap Subscribe and we\'ll WhatsApp you to pay by bank transfer or Lynk.']].map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></section>`;
+   <div class="faq"><h2>Questions</h2>${[['Do clients pay to use '+BRAND.name+'?','No. Booking is free for clients. They pay you at your shop as usual.'],['What happens after the 7-day trial?','Subscribe to keep taking online bookings and stay listed. If you don\'t, your account and data are kept and existing bookings still happen. Your page is just hidden from search until you subscribe.'],['Can I get more free days?','Yes. Finish your profile (photos, bio, 3+ services, hours) for 7 more days. Refer another business and you both get a free month.'],['Is my whole team included?','Yes. One price covers everyone at your shop, each with their own login and calendar.'],['How do I pay?','Card payments in the app are coming soon. For now, tap Subscribe and we\'ll WhatsApp you to pay by bank transfer or Lynk.']].map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div>${FOOT()}</section>`;
 }
 
 /* ---------- Booking sheet: 3 clear steps, sticky summary ---------- */
@@ -522,6 +516,7 @@ async function route(){
   else if(h==='pricing')pricing();
   else if(h==='join')join();
   else if(h.startsWith('jointeam'))await joinTeamView(h.slice(9));
+  else if(h==='admin')await adminView();
   else if(h==='signin')authView('signin');
   else if(h==='signup')authView('signup');
   else if(h==='account')await accountView();
@@ -576,7 +571,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
 
 /* ---------- Sign in: Google, Microsoft, Facebook, email. Pick "book" or "business" when signing up ---------- */
-const OAUTH={google:['Google','<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>'],
+const OAUTH={apple:['Apple','<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>'],google:['Google','<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>'],
  azure:['Microsoft','<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="#F25022" d="M1 1h10.5v10.5H1z"/><path fill="#7FBA00" d="M12.5 1H23v10.5H12.5z"/><path fill="#00A4EF" d="M1 12.5h10.5V23H1z"/><path fill="#FFB900" d="M12.5 12.5H23V23H12.5z"/></svg>'],
  facebook:['Facebook','<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M15.4 15.5l.5-3.5h-3.3V9.8c0-1 .5-1.9 2-1.9h1.5v-3s-1.4-.2-2.7-.2c-2.8 0-4.6 1.7-4.6 4.7V12H5.7v3.5h3.1V24a12.4 12.4 0 0 0 3.8 0v-8.5z"/></svg>']};
 let PROVIDERS=null;
@@ -644,3 +639,99 @@ document.addEventListener('click',async e=>{
   if(d.vcalreset!==undefined){const me=S.staff.find(x=>x.id===chair());await rpc('my_calendar_link',{p_staff:me.id,p_reset:true});toast('New link made. The old one has stopped working.');closeV();syncSheet();return}
   }catch(x){toast(x.message||'Something went wrong. Try again.')}
 });
+
+/* ---------- Avatars: always fill the circle ---------- */
+function avatar(name,url,id){
+  if(url)return `<img src="${esc(url)}" alt="${esc(name)}" loading="lazy">`;
+  const h=hueOf(id||name);
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(name)}"><rect width="100" height="100" fill="hsl(${h} 28% 88%)"/><circle cx="50" cy="40" r="17" fill="hsl(${h} 22% 62%)"/><path d="M16 104c3-24 17-36 34-36s31 12 34 36z" fill="hsl(${h} 22% 62%)"/></svg>`;
+}
+
+/* ---------- Footer ---------- */
+function FOOT(){return `<footer class="sitefoot"><nav><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#pricing">For businesses</a>${BRAND.supportEmail?`<a href="mailto:${esc(BRAND.supportEmail)}">Contact</a>`:SUPPORT_WHATSAPP?`<a href="https://wa.me/${SUPPORT_WHATSAPP}" target="_blank" rel="noopener">Contact</a>`:''}</nav><span>© ${new Date().getFullYear()} ${esc(BRAND.name)} · Made in Jamaica</span></footer>`}
+
+/* ---------- Privacy and terms ---------- */
+function legal(kind){
+  const N=esc(BRAND.name);
+  const P=`<p>${N} is a booking platform that connects clients with barbers, hairdressers, braiders, nail, lash and beauty professionals in Jamaica. This policy explains what personal data we collect, why, and the choices you have. We handle personal data in line with Jamaica's Data Protection Act, 2020.</p>
+  <h3>What we collect</h3><ul><li><b>Account details:</b> your name, email, phone or WhatsApp number and password (stored encrypted by our provider, never visible to us).</li><li><b>Bookings:</b> the services you book, times, prices, notes, messages and photos you send to a business, and reviews you leave.</li><li><b>Business details:</b> for businesses, your shop name, location, services, prices, hours, team members and client records you keep.</li><li><b>Location:</b> only if you tap Near me or Use my location, and only to show nearby businesses or save your shop's position.</li><li><b>Device data:</b> basic technical logs needed to keep the service secure and working.</li></ul>
+  <h3>How we use it</h3><ul><li>To make, change and remind you about bookings.</li><li>To let you message the business you booked with.</li><li>To show businesses the clients and bookings they need to serve.</li><li>To keep the service safe, prevent abuse and fix problems.</li><li>To send offers, only if you turn that on.</li></ul>
+  <h3>Who we share it with</h3><p>The business you book with sees your name, number and booking details. We use trusted providers to run the service: Supabase (secure database and file hosting), and Apple, Google, Microsoft or Facebook only if you choose to sign in with them. If you sign in that way, we receive only your name and email. Every provider we use must protect your data at least as well as this policy does. We do not sell your personal data, use it for advertising, or share it with AI services.</p>
+  <h3>How long we keep it</h3><p>We keep your data while your account is open. When you delete your account, we remove your personal data, except records we must keep by law.</p>
+  <h3>Your rights and choices</h3><ul><li>See, download or correct your data in the app under Profile.</li><li>Delete your account and data at any time under Profile, Delete my account.</li><li>Withdraw consent: turn off location or notifications in your phone settings, or turn off offers under Profile. The app still works without them.</li><li>If you signed in with Apple, Google, Microsoft or Facebook, you can also remove ${N}'s access in that account's settings.</li><li>Ask us what data we hold, or object to how we use it, by contacting us.</li></ul>
+  <h3>Children</h3><p>${N} is not meant for anyone under 18 without a parent or guardian.</p>
+  <h3>Contact</h3><p>${BRAND.supportEmail?`Email <a href="mailto:${esc(BRAND.supportEmail)}">${esc(BRAND.supportEmail)}</a>.`:''}${SUPPORT_WHATSAPP?` WhatsApp <a href="https://wa.me/${SUPPORT_WHATSAPP}">+${SUPPORT_WHATSAPP}</a>.`:''}</p><h3>Changes</h3><p>If we change this policy, we will update the date above and let you know in the app for important changes.</p>`;
+  const T=`<p>These terms are an agreement between you and ${N}. By using the app or website you agree to them.</p>
+  <h3>Using ${N}</h3><ul><li>Give accurate details and keep your login private.</li><li>Do not misuse the service, harass anyone, send offensive messages or photos, or post false reviews. We filter abusive language, and you can report or block anyone from a conversation or review.</li><li>We review reports, usually within 24 hours, and may remove content or suspend accounts that break these terms.</li></ul>
+  <h3>For clients</h3><ul><li>Booking is free. You pay the business directly for your service unless the business asks for a deposit.</li><li>Prices shown when you book are the prices the business agreed to. A photo quote price is locked once you book it.</li><li>Arrive on time, or cancel within the business's cancelling window. Businesses may ask for confirmation, or stop online booking, after repeated no-shows.</li></ul>
+  <h3>For businesses</h3><ul><li>Keep your services, prices, hours and availability accurate, and honour bookings you accept.</li><li>New businesses get a free trial. After that, ${N} Pro costs the price shown in the app, billed monthly or yearly. You can cancel any time. Your data stays and your page is hidden from search while unpaid.</li><li>If you join the On-Time Promise, you agree to give the stated credit when you start more than 15 minutes late or cancel late.</li><li>You are responsible for your services and for following the law, including how you use your clients' data.</li></ul>
+  <h3>Our role</h3><p>${N} provides the booking platform. The service itself is between you and the business. We are not responsible for the quality of a service, but we will help sort out problems reported to us.</p>
+  <h3>Liability</h3><p>We work hard to keep ${N} running, but we cannot promise it will always be available or error free. To the extent the law allows, our liability is limited to the fees you paid us in the last three months.</p>
+  <h3>Law</h3><p>These terms are governed by the laws of Jamaica.</p>`;
+  const [h,body]=kind==='privacy'?['Privacy policy',P]:['Terms and conditions',T];
+  app.innerHTML=`<section class="view wrap"><div class="legal-wrap"><h1>${h}</h1><p class="note">Last updated ${esc(dayLabel(ymd()))}</p><div class="legal">${body}</div></div>${FOOT()}</section>`;
+}
+
+/* ---------- Admin console (admins only) ---------- */
+async function adminView(){
+  if(!S.session||S.profile?.role!=='admin'){app.innerHTML=`<section class="view wrap">${errBox('Admins only.',false)}</section>`;return}
+  app.innerHTML=`<section class="view wrap">${loading()}</section>`;
+  let D,R=[];try{D=await rpc('admin_overview');R=await rpc('admin_reports').catch(()=>[])}catch(e){app.innerHTML=`<section class="view wrap">${errBox(e.message,true)}</section>`;return}
+  const M=D.metrics||{},B=D.businesses||[],f=UI.adf||'all';
+  const L=B.filter(b=>f==='all'||(f==='requests'&&(b.wants_sub||b.wants_verify))||(f==='trial'&&b.subscription==='trialing')||(f==='paid'&&b.subscription==='active')||(f==='lapsed'&&b.tier!=='pro'));
+  const st=b=>b.tier!=='pro'?['Lapsed','warn']:b.subscription==='active'?[b.paid_until?'Paid to '+dayLabel(ymd(b.paid_until)):'Free forever','ok']:['Trial to '+dayLabel(ymd(b.trial_ends)),''];
+  app.innerHTML=`<section class="view wrap"><h1 class="onb-h" style="margin-top:4px">Admin</h1>
+   <div class="kgrid">${[['Businesses',M.businesses],['Paying',M.pro_paying],['On trial',M.trialing],['Clients',M.customers]].map(([l,n])=>`<div class="kcard"><span class="kc-l">${l}</span><b class="kc-v">${n??0}</b></div>`).join('')}</div>
+   ${R.length?`<h2 class="sh">Reports to review <em class="tag warn">${R.length}</em></h2><div class="adlist">${R.map(r=>`<div class="adrow"><div class="ad-top"><div><b>${esc(r.reason)}</b><span class="note small">${esc([r.kind,r.business,dayLabel(ymd(r.created_at))].filter(Boolean).join(' · '))}</span></div></div>${r.text?`<p class="ad-req">${esc(r.text)}</p>`:''}<div class="ad-acts"><button class="sec small" data-adrep="${r.id}" data-hide="${r.review_id?1:0}">${r.review_id?'Hide review':'Resolved'}</button><button class="sec small" data-adrep="${r.id}" data-dismiss="1">Dismiss</button></div></div>`).join('')}</div>`:''}<div class="adfilter">${[['all','All'],['requests','Requests'],['trial','Trial'],['paid','Paid'],['lapsed','Lapsed']].map(([k,n])=>`<button data-adf="${k}" aria-pressed="${f===k}">${n}${k==='requests'?` <em>${B.filter(b=>b.wants_sub||b.wants_verify).length}</em>`:''}</button>`).join('')}</div>
+   <div class="adlist">${L.map(b=>{const [t,c]=st(b);return `<div class="adrow"><div class="ad-top"><div><b>${esc(b.name)}</b><span class="note small">${esc([b.area,b.owner_email].filter(Boolean).join(' · '))}</span></div><span class="tag ${c}">${esc(t)}</span></div>
+     <div class="ad-meta"><span>${b.team} team</span><span>${b.bookings} bookings</span>${b.verified?'<span>Verified</span>':''}${b.founding?'<span>Founding</span>':''}${b.status!=='approved'?`<span class="warn">${esc(b.status)}</span>`:''}</div>
+     ${b.wants_sub||b.wants_verify?`<div class="ad-req">${b.wants_sub?`Wants Pro, ${b.wants_sub==='year'?'yearly':'monthly'}. `:''}${b.wants_verify?'Asked for the verified badge.':''}</div>`:''}
+     <div class="ad-acts"><button class="mini" data-adact="month" data-b="${b.id}">+1 month</button><button class="mini" data-adact="year" data-b="${b.id}">+1 year</button><button class="mini" data-adact="forever" data-b="${b.id}">Free forever</button>
+      <button class="mini" data-adver="${b.verified?0:1}" data-b="${b.id}">${b.verified?'Remove badge':'Verify'}</button><button class="mini" data-adst="${b.status==='suspended'?'approved':'suspended'}" data-b="${b.id}">${b.status==='suspended'?'Restore':'Suspend'}</button><a class="btn mini" href="/b/${esc(b.slug)}" target="_blank" rel="noopener">View</a></div></div>`}).join('')||'<div class="empty">Nothing here.</div>'}</div>${FOOT()}</section>`;
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  try{
+  if(d.adf){UI.adf=d.adf;adminView();return}
+  if(d.adact){busy(t,true);await rpc('admin_activate',{p_business:d.b,p_billing:d.adact});toast('Subscription updated.');adminView();return}
+  if(d.adver){busy(t,true);await rpc('admin_verify',{p_business:d.b,p_ok:d.adver==='1'});toast(d.adver==='1'?'Verified.':'Badge removed.');adminView();return}
+  if(d.adst){if(d.adst==='suspended'&&!confirm('Suspend this business? It will be hidden from clients.'))return;busy(t,true);await rpc('admin_set_business',{p_business:d.b,p_status:d.adst,p_plan:null,p_subscription:null,p_paid_until:null});toast('Updated.');adminView();return}
+  }catch(x){toast(x.message);busy(t,false)}
+});
+
+/* ---------- Safety: report and block (App Store 1.2) ---------- */
+function threadBar(t,pro){
+  const mine=t.blocked_by===(pro?'pro':'client');
+  return `<div class="tbar">${t.blocked_by?`<div class="blocked">${mine?'You blocked this conversation.':'This conversation is closed.'}${mine?' <button class="linkbtn" data-vblock="0">Unblock</button>':''}</div>`:''}
+   <div class="tbar-acts"><button class="linkbtn small" data-report="thread">Report</button>${t.blocked_by?'':'<button class="linkbtn small" data-vblock="1">Block</button>'}</div></div>`;
+}
+function reportSheet(kind,target){
+  UI.rep={kind,target};
+  vsheet(`<h2>Report</h2><p class="note">Tell us what's wrong. Our team reviews every report, usually within 24 hours.</p>
+   <div class="stlist">${['Abusive or offensive','Spam or scam','Fake or misleading','Something else'].map(r=>`<button class="stopt" data-vrep="${r}"><span><b>${r}</b></span></button>`).join('')}</div>
+   <label for="rep-note">More detail <span class="note">(optional)</span></label><textarea id="rep-note" rows="3" maxlength="400"></textarea>`);
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  try{
+  if(d.report){if(!S.session){toast('Sign in to report.');return}
+    if(d.report==='thread'){const T=UI.thread,other=[...(T?.msgs||[])].reverse().find(m=>m.sender_id!==uid());reportSheet(other?'message':'business',other?other.id:T.t.business_id)}
+    else reportSheet(d.report,d.target);return}
+  if(d.vrep){busy(t,true);const note=document.getElementById('rep-note')?.value.trim();await rpc('report_content',{p_kind:UI.rep.kind,p_target:UI.rep.target,p_reason:d.vrep+(note?': '+note:'')});closeV();toast('Thanks. We\'ll look into it.');return}
+  if(d.vblock){const on=d.vblock==='1';if(on&&!confirm('Block this conversation? Neither of you will be able to send messages.'))return;busy(t,true);await rpc('block_thread',{p_thread:UI.thread.t.id,p_block:on});toast(on?'Blocked.':'Unblocked.');threadView(UI.thread.t.id);return}
+  }catch(x){toast(x.message);busy(t,false)}
+});
+
+/* ---------- App Store mode: no outside payments inside the iPhone app (guideline 3.1.1) ---------- */
+const IOS_APP=!!(window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='ios')||/QueuelyiOS/.test(navigator.userAgent)||LS.get('lineup.iosmode',0)===1;
+if(IOS_APP){
+  const _plan=pPlan;
+  pPlan=async function(){const B=await billing();const st=B.tier!=='pro'?'Inactive':B.status==='trialing'?`Free trial, ${B.days_left} day${B.days_left===1?'':'s'} left`:'Active';
+    return `<div class="planhero"><span class="pl-st">${esc(BRAND.name)} Pro</span><h1>${st}</h1><p>Your plan covers your whole team, bookings, calendar, messages and dashboard.</p></div>
+     <h2 class="sh">What's included</h2><div class="featgrid">${FEATS.map(([i,t])=>`<div><i>${sv18(i,20)}</i><span>${t}</span></div>`).join('')}</div>`};
+  paywallSheet=function(){vsheet(`<h2 class="center">This business account is inactive</h2><p class="note center">Online bookings and the dashboard are paused. Existing bookings are kept.</p><button class="pri wide" data-vclose>OK</button>`)};
+  pricing=function(){location.hash='#join'};
+}
+
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-adrep]');if(!t)return;
+  try{busy(t,true);await rpc('admin_resolve_report',{p_report:t.dataset.adrep,p_status:t.dataset.dismiss?'dismissed':'resolved',p_hide_review:t.dataset.hide==='1'});toast('Done.');adminView()}catch(x){toast(x.message);busy(t,false)}});

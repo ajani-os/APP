@@ -71,7 +71,7 @@ async function loadMe(){
   S.shops=(rows||[]).filter(r=>r.business).map(r=>({role:r.role,shop:r.business}));
 }
 async function loadShop(id){
-  const pick=S.shops.find(x=>x.shop.id===id)||S.shops.find(x=>x.shop.id===LS.get('lineup.shop',null))||S.shops.find(x=>x.role==='owner')||S.shops[0];
+  const pick=S.shops.find(x=>x.shop.id===id)||S.shops.find(x=>x.role==='owner')||S.shops.find(x=>x.shop.id===LS.get('lineup.shop',null))||S.shops[0];
   if(!pick){S.shop=null;return}
   S.shop=pick.shop;S.role=pick.role;LS.set('lineup.shop',S.shop.id);
   const [staff,services,tier]=await Promise.all([
@@ -500,7 +500,7 @@ function shellFor(h){
   if(h==='dashboard'){const sub=SUBTABS.includes(UI.tab);bar(S.shop?(sub?PRO_TITLES[UI.tab]:UI.tab==='today'?S.shop.name:PRO_TITLES[UI.tab]):'Pro mode',{back:sub,trail:S.shop?`<a class="ab-link" href="/b/${esc(S.shop.slug)}" target="_blank" rel="noopener">My page</a>`:''});return}
   if(h.startsWith('b-')||h.startsWith('s-')||h==='welcome'){document.getElementById('appbar').innerHTML='';document.getElementById('appbar').style.display='none';return}
   document.getElementById('appbar').style.display='';
-  const T={jointeam:'Join a team',pricing:'Pricing',join:'Set up your business',signin:'Sign in',signup:'Create account',privacy:'Privacy',terms:'Terms','delete-account':'Delete account'};
+  const T={admin:'Admin',jointeam:'Join a team',pricing:'Pricing',join:'Set up your business',signin:'Sign in',signup:'Create account',privacy:'Privacy',terms:'Terms','delete-account':'Delete account'};
   bar(T[h]||(h.startsWith('quote-')?'Get a quote':h.startsWith('q-')?'Your quote':''),{back:true});
 }
 
@@ -516,6 +516,7 @@ function welcome(){
    <div style="height:26px"></div>
    <button class="getstarted" id="getstarted"><span class="gs">${I2.arrow}</span><span class="t">Get started</span><span class="chev">›››</span></button>
    <p class="note center small" style="margin-top:12px">Free for clients. <a href="#signin">I have an account</a></p>
+   <p class="note center small wfoot"><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></p>
   </div></section>`;
 }
 function art(name,id,big){
@@ -533,14 +534,14 @@ async function home(){
    <div class="hhead"><span class="av">${avatar(pr.full_name||'Guest',pr.photo_url,uid()||'guest')}</span><div><b>${S.session?'Hello, '+esc(name||'there'):'Welcome'}</b><span class="note">${S.session?'What are you getting done?':'Sign in to save your favourites'}</span></div>
     </div>
    <h1 class="bigtitle">Who's <span class="hl">free</span> today?</h1>
-   <form class="sbar" id="homesearch" role="search">${I2.search}<input id="hq" type="search" placeholder="Search a style, stylist or shop" aria-label="Search" enterkeyhint="search"><button type="button" class="locchip" id="homeloc">${I2.pin}${esc(area||'Near me')}</button></form>
+   <form class="sbar" id="homesearch" role="search">${I2.search}<input id="hq" type="search" placeholder="Search styles, pros or shops" aria-label="Search" enterkeyhint="search"><button type="button" class="locchip" id="homeloc">${I2.pin}${esc(area||'Near me')}</button></form>
    <div class="cats" role="group" aria-label="Categories">${CATS.map(([v,n])=>`<button class="cat" data-hcat="${v}"><i>${CAT_IC[v]}</i>${n}</button>`).join('')}</div>
    <div id="hometop"></div>
    <div class="sechead"><h3>Live right now</h3><a href="#explore">See all</a></div><div class="hscroll2" id="livestrip">${[0,1,2].map(()=>'<div class="skel" style="flex:none;width:210px;height:72px"></div>').join('')}</div>
    <div class="sechead"><h3>Recommended</h3></div><div id="reco"><div class="skel" style="height:360px"></div></div>
    <div class="sechead"><h3>More near you</h3><a href="#explore">See all</a></div><div class="cards" id="morecards"></div>
    <a class="rowlink pro" href="${S.shops?.length?'#dashboard':'#join'}" style="margin-top:26px"><span class="ic">${CAT_IC.barber}</span><span><b>${S.shops?.length?'Open pro mode':'Do hair, nails or lashes?'}</b><span class="note small">${S.shops?.length?'Today\'s chair, inbox and money':'Set up your shop in 3 minutes. No commission, ever.'}</span></span>${IC.chev}</a>
-   <div data-install-slot="slim">${installCard('slim')}</div>
+   ${FOOT()}
   </section>`;
   homeTop();homeLists(area);
 }
@@ -593,7 +594,7 @@ async function homeTop(){
 /* ---- Explore ---- */
 function explore(){
   app.innerHTML=`<section class="view wrap">
-   <form class="sbar" id="exsearch" role="search">${I2.search}<input id="q" type="search" placeholder="Search a style, stylist or shop" value="${esc(UI.q)}" aria-label="Search" enterkeyhint="search"><select id="sort" aria-label="Sort" style="width:auto;border:0;background:transparent;min-height:40px"><option value="best">Best</option><option value="price">Price</option><option value="rating">Rating</option><option value="ontime">On time</option>${UI.near?'<option value="near">Nearest</option>':''}</select></form>
+   <form class="sbar" id="exsearch" role="search">${I2.search}<input id="q" type="search" placeholder="Search styles, pros or shops" value="${esc(UI.q)}" aria-label="Search" enterkeyhint="search"><select id="sort" aria-label="Sort" style="width:auto;border:0;background:transparent;min-height:40px"><option value="best">Best</option><option value="price">Price</option><option value="rating">Rating</option><option value="ontime">On time</option>${UI.near?'<option value="near">Nearest</option>':''}</select></form>
    <div class="cats" role="group" aria-label="Categories"><button class="cat" data-cat="" aria-pressed="${!UI.cat}"><i>${GRID}</i>All</button>${CATS.map(([v,n])=>`<button class="cat" data-cat="${v}" aria-pressed="${UI.cat===v}"><i>${CAT_IC[v]}</i>${n}</button>`).join('')}</div>
    <div class="chips" role="group" aria-label="Area"><button class="near" id="near" aria-pressed="${!!UI.near}">${PIN}Near me</button><button data-area="" aria-pressed="${!UI.area}">Anywhere</button>${AREAS.map(a=>`<button data-area="${esc(a)}" aria-pressed="${UI.area===a}">${esc(a)}</button>`).join('')}</div>
    <div class="chips" role="group" aria-label="Filters" style="margin-top:-4px"><button data-flt="open" aria-pressed="${UI.f==='open'}">Open now</button><button data-flt="verified" aria-pressed="${UI.f==='verified'}">Verified</button><button data-flt="walkins" aria-pressed="${UI.f==='walkins'}">Short wait</button></div>
@@ -660,7 +661,7 @@ async function profileView(staffId){
     ${P.loyalty.length?`<h2 class="sh">Perks</h2>${P.loyalty.map(l=>`<div class="rowlink" style="margin-top:0"><span><b>${esc(l.reward)}</b><span class="note small">${S.session?`You have ${l.visits} of ${l.visits_required} visits`:`After ${l.visits_required} visits`}</span></span></div>`).join('')}`:''}
     ${P.team.length>1?`<h2 class="sh">The team</h2>${P.team.filter(x=>x.id!==s.id).map(x=>`<a class="teamrow" href="#b-${esc(x.id)}"><span class="av">${avatar(x.display_name,x.photo_url,x.id)}</span><div><b>${esc(x.display_name)}</b><span class="w">${esc(x.title||'')}</span></div>${IC.chev.replace('<svg','<svg width="18" height="18" style="color:#c7c2bc"')}</a>`).join('')}<a class="lnk" href="#s-${esc(b.slug)}">See the whole shop ›</a>`:''}
     <h2 class="sh">Location</h2><div class="rowlink" style="margin-top:0"><span><b>${esc([b.address,b.area].filter(Boolean).join(', ')||'Ask the shop')}</b><span class="note small">${b.cancel_window_hours?'Free cancelling up to '+b.cancel_window_hours+' hr before':'Free cancelling any time before'}</span></span><a class="btn mini" href="${esc(mapUrl(b))}" target="_blank" rel="noopener">Directions</a></div>
-    ${P.reviews.length?`<h2 class="sh">Reviews</h2>${P.reviews.slice(0,5).map(r=>`<div class="box" style="margin:0 0 10px"><span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>${r.body?`<p style="margin:4px 0 0">${esc(r.body)}</p>`:''}<p class="note small" style="margin:2px 0 0">${esc(dayLabel(ymd(r.created_at)))}</p></div>`).join('')}`:''}
+    ${P.reviews.length?`<h2 class="sh">Reviews</h2>${P.reviews.slice(0,5).map(r=>`<div class="box" style="margin:0 0 10px"><span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>${r.body?`<p style="margin:4px 0 0">${esc(r.body)}</p>`:''}<p class="note small" style="margin:2px 0 0">${esc(dayLabel(ymd(r.created_at)))}</p><button class="linkbtn small rep" data-report="review" data-target="${esc(r.id)}">Report</button></div>`).join('')}`:''}
     <p style="margin:18px 0 90px"><button class="mini" data-report="${esc(s.id)}" style="border:0;background:none;color:var(--mute)">Report a problem</button></p>
    </div>
    <div class="bsheet${UI.resched&&UI.resched.staff_id===staffId?' open':''}" id="bsheet"><div class="bs-bg" data-closesheet></div><div class="bs-card" role="dialog" aria-label="Book ${esc(s.display_name)}"><div class="grab" data-closesheet></div><button class="bs-close" data-closesheet aria-label="Close">${XI}</button><div id="bookp"></div></div></div></section>
@@ -856,8 +857,8 @@ async function threadView(id){
   let title=t.business.name;
   if(pro){const L=await rpc('shop_threads',{p_business:t.business_id}).catch(()=>[]);const me=L.find(x=>x.id===t.id);if(me){title=me.client_name;UI.thread.client=me}}
   setTitle(title);shellFor('t-'+id);setTitle(title);
-  app.innerHTML=`<section class="view wrap">${pro&&UI.thread.client?`<p class="note center small" style="margin:0 0 10px">${UI.thread.client.visits} visits · ${UI.thread.client.noshows} no-shows</p>`:`<p class="center" style="margin:0 0 10px"><a class="lnk" href="#s-${esc(t.business.slug)}" style="font-size:14px">View ${esc(t.business.name)} ›</a></p>`}<div class="chatwrap" id="chat">${loading()}</div></section>
-   <form class="composer" id="composer"><label class="iconbtn" aria-label="Send a photo" style="display:grid;place-items:center;cursor:pointer">${I2.camera}<input type="file" accept="image/*" id="chatfile" style="display:none"></label><input type="text" id="chatin" placeholder="Message" autocomplete="off" maxlength="1000" enterkeyhint="send"><button class="iconbtn send" type="submit" aria-label="Send">${I2.send}</button></form>`;
+  app.innerHTML=`<section class="view wrap">${pro&&UI.thread.client?`<p class="note center small" style="margin:0 0 10px">${UI.thread.client.visits} visits · ${UI.thread.client.noshows} no-shows</p>`:`<p class="center" style="margin:0 0 10px"><a class="lnk" href="#s-${esc(t.business.slug)}" style="font-size:14px">View ${esc(t.business.name)} ›</a></p>`}${threadBar(t,pro)}<div class="chatwrap" id="chat">${loading()}</div></section>
+   <form class="composer" id="composer" ${t.blocked_by?'hidden':''}><label class="iconbtn" aria-label="Send a photo" style="display:grid;place-items:center;cursor:pointer">${I2.camera}<input type="file" accept="image/*" id="chatfile" style="display:none"></label><input type="text" id="chatin" placeholder="Message" autocomplete="off" maxlength="1000" enterkeyhint="send"><button class="iconbtn send" type="submit" aria-label="Send">${I2.send}</button></form>`;
   await loadMsgs();rpc('mark_thread_read',{p_thread:id}).catch(()=>{});
   try{RT=sb.channel('t-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'thread_id=eq.'+id},()=>loadMsgs(true)).subscribe()}catch(e){}
   UI.poll=setInterval(()=>{if(location.hash==='#t-'+id)loadMsgs(true);else stopRT()},12000);
@@ -1143,13 +1144,13 @@ app.addEventListener('click',async e=>{
   else if(st&&t.id==='fav'){const on=t.getAttribute('aria-pressed')!=='true';if(on)await q(sb.from('favourites').insert({profile_id:uid(),staff_id:st}));else await q(sb.from('favourites').delete().eq('profile_id',uid()).eq('staff_id',st));t.setAttribute('aria-pressed',on);t.innerHTML=on?I2.heartf:I2.heart;toast(on?'Saved. You\'ll hear when they have an open chair.':'Removed from saved.')}
   else if(st&&t.id==='sharebarber'){const P=UI.bk[st].P,url=location.origin+'/#b-'+st,txt='Book '+P.staff.display_name+' at '+P.business.name+': '+url;if(navigator.share)navigator.share({title:P.staff.display_name,text:txt,url}).catch(()=>{});else{await navigator.clipboard.writeText(url);toast('Link copied.')}}
   else if(d.report){const why=prompt('What\'s wrong? (e.g. fake reviews, wrong details)');if(why){if(!uid()){toast('Sign in to report a problem.');return}await q(sb.from('reports').insert({reporter_id:uid(),business_id:UI.bk[d.report].P.business.id,reason:why.slice(0,500)}));toast('Thanks. We\'ll take a look.')}}
-  else if(t.id==='gcal')ics(UI.gb);
+  else if(t.id==='gcal')addCalSheet(UI.gb);
   else if(t.id==='gcancel'){if(await confirmDialog('Cancel this booking?','The shop will see that you cancelled.','Cancel booking',true)){busy(t,true);try{await rpc('cancel_guest_booking',{p_token:d.token});toast('Booking cancelled.');guestView(d.token)}catch(x){document.getElementById('gerr').textContent=x.message;busy(t,false)}}}
   else if(t.id==='forgot'){const em=document.getElementById('u-email').value.trim();if(!em){document.getElementById('uerr').textContent='Enter your email first.';return}await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+'/#reset'});toast('If that email has an account, a reset link is on the way.')}
   else if(t.id==='signout'){await sb.auth.signOut();toast('Signed out.');location.hash='#home'}
   else if(d.cancel){if(await confirmDialog('Cancel this booking?','The barber will see that you cancelled.','Cancel booking',true)){busy(t,true);await rpc('cancel_my_appointment',{p_id:d.cancel});toast('Booking cancelled.');bookingsView()}}
   else if(d.move){const a=UI.home.upcoming.find(x=>x.id===d.move);UI.resched=a;UI.bk[a.staff_id]=null;delete UI.bk[a.staff_id];location.hash='#b-'+a.staff_id}
-  else if(d.cal){ics(UI.home.upcoming.find(x=>x.id===d.cal))}
+  else if(d.cal){addCalSheet(UI.home.upcoming.find(x=>x.id===d.cal))}
   else if(d.rate){const n=+d.n;t.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n<=n));const body=n<=3?prompt('Thanks. What could have been better? (optional)'):'';await rpc('rate_appointment',{p_id:d.rate,p_rating:n,p_body:body||null,p_photo:null});toast('Thanks for rating.');setTimeout(()=>{if(location.hash==='#bookings')bookingsView()},700)}
   else if(t.id==='saveme'){busy(t,true);await q(sb.from('profiles').update({full_name:document.getElementById('s-name').value.trim(),phone:document.getElementById('s-phone').value.replace(/\D/g,'')||null,home_area:document.getElementById('s-area').value||null}).eq('id',uid()));await loadMe();tabbar('account');busy(t,false,'Saved');toast('Saved.')}
   else if(t.id==='export'){const data=await rpc('export_my_data');const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download='my-lineup-data.json';l.click()}
