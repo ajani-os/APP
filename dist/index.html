@@ -1215,6 +1215,59 @@ footer.sitefoot{display:flex!important;background:none!important;padding-block:2
 .linkbtn.small{font-size:13px;color:var(--mute)}.rep{margin-top:4px}
 .composer[hidden]{display:none!important}
 .vs textarea{width:100%;min-height:80px}
+
+/* ---------- v4.3 refine: booking sheet ---------- */
+.bhead{margin:4px 0 12px}.bhead>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bh-shop{font-size:12.5px;color:var(--mute);letter-spacing:.02em;text-transform:uppercase}
+.bhead b{font-size:19px;letter-spacing:-.01em}
+.whorow{gap:16px;padding:4px 2px 14px}
+.whorow .av{width:52px!important;height:52px!important;padding:3px;border:2px solid transparent;background:var(--card);box-sizing:content-box}
+.whorow a.on .av{border-color:var(--accent)}
+.bsteps.slim{gap:6px;margin:2px 0 4px}
+.bsteps.slim button{min-height:0;background:none;border-radius:0;padding:10px 0 0;border-top:3px solid var(--line);justify-content:flex-start;font-size:12.5px;color:var(--mute)}
+.bsteps.slim .on{background:none;color:var(--ink);border-top-color:var(--accent)}
+.bsteps.slim .dn{color:var(--accent-ink);border-top-color:var(--accent)}
+.bh{font-size:19px;margin:16px 0 10px}
+.svlist{gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.svitem{border:0;border-radius:0;background:none;border-top:1px solid var(--line)}.svitem:first-child{border-top:0}
+.svitem.on{background:var(--tealsoft)}
+.svitem>button{padding:14px 16px;min-height:62px}
+.rad{width:18px;height:18px;border-width:1.5px}.svitem.on .rad{border:5px solid var(--accent);background:#fff}
+.sv-t b{font-size:15.5px}.sv-t small{font-size:13px}.sv-p{font-size:15px}
+.svvars{padding:0 16px 14px}
+.dstrip button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ticket,.trust{border-radius:18px}
+@media (prefers-color-scheme:dark){.svitem.on{background:rgba(47,163,155,.14)}.svitem.on .rad{background:var(--card)}}
+
+/* ---------- Client bookings cards ---------- */
+.bkc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 12px}
+.bkc-top{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:start}
+.bkc-date{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--tealsoft);color:var(--accent-ink);border-radius:14px;padding:7px 0;line-height:1.1}
+.bkc-date small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}.bkc-date b{font-size:21px;font-weight:600;margin:1px 0}
+.bkc-main{display:flex;flex-direction:column;gap:2px;min-width:0}.bkc-main b{font-size:16px;font-weight:600}.bkc-main>span{font-size:14px}
+.bkc-top .chip{align-self:start;white-space:nowrap;margin:0;font-size:12px;padding:4px 9px}
+.bkc-note{margin:10px 0 0;font-size:13.5px;color:var(--accent-ink)}
+.bkc-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.bkc-acts>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:500;text-decoration:none;padding:6px}
+.bkc-acts svg{display:block;color:var(--accent)}
+.bkc-links{display:flex;justify-content:center;gap:22px;margin-top:10px}
+.bkc-links button{background:none;border:0;padding:6px 2px;min-height:0;font-size:13.5px;font-weight:500;color:var(--ink)}.bkc-links .danger{color:#B3261E}
+.bkc-prep{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.bkc-prep summary{cursor:pointer;font-size:13.5px;font-weight:500;color:var(--accent-ink);list-style:none;padding:4px 0}.bkc-prep summary::-webkit-details-marker{display:none}
+.bkc-prep summary::after{content:' +';}.bkc-prep[open] summary::after{content:' −'}
+.bkc-prep ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.bkc.past{opacity:.85}.bkc-again{display:block;text-align:center;margin-top:12px;padding:10px;border-radius:14px;border:1px solid var(--line);font-weight:500;font-size:14px;color:var(--ink);text-decoration:none}
+@media (prefers-color-scheme:dark){.bkc-date{background:rgba(47,163,155,.16);color:#7FD3CC}.bkc-links .danger{color:#F2938C}}
+
+/* ---------- Owner preview bar, admin ---------- */
+.ownerbar{position:sticky;top:8px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 8px 8px 16px;margin:6px 0 12px;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.ownerbar button{background:var(--accent);color:#fff;border:0;border-radius:12px;min-height:36px;padding:0 14px;font-size:13.5px;font-weight:500}
+.admanage{margin-top:10px;width:100%}
+/* More page: icons centred in tiles */
+.rowlink{align-items:center}.rowlink .mic{align-self:center;display:grid!important;place-items:center!important;width:40px!important;height:40px!important;padding:0!important}
+.rowlink .mic svg{width:20px;height:20px}
+.group>.rowlink{border-radius:0!important;border:0!important;border-top:1px solid var(--line)!important;margin:0!important}
+.group>.rowlink:first-child{border-top:0!important}
 </style>
 <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1222,7 +1275,7 @@ footer.sitefoot{display:flex!important;background:none!important;padding-block:2
 <script>
 {
 /* ============ Settings ============ */
-const BRAND=/*BRAND*/{"name": "Queuely", "tagline": "Barbers, hair, nails and more.", "supportEmail": "", "supportWhatsApp": ""}/*END*/;  // filled from brand.json when the app is built
+const BRAND=/*BRAND*/{"name": "Queuely", "tagline": "Barbers, hair, nails and more.", "supportEmail": "", "supportWhatsApp": "", "stripeMonthly": "", "stripeYearly": ""}/*END*/;  // filled from brand.json when the app is built
 const SB_URL='https://munukhhnnvokwkkfdrue.supabase.co';
 const SB_KEY='sb_publishable_oB3EGMvQc69L00Ltl6pOGA_UrF-L233'; // publishable key: safe to be public. Never put a secret key here.
 const SUPPORT_WHATSAPP=BRAND.supportWhatsApp||''; // e.g. '18765550100'. Shown on the Plan tab for upgrades. Leave blank to hide.
@@ -1300,7 +1353,7 @@ async function loadShop(id){
     q(sb.from('staff').select('*').eq('business_id',S.shop.id).order('sort').order('created_at')),
     q(sb.from('services').select('*').eq('business_id',S.shop.id).order('sort').order('created_at')),
     rpc('biz_tier',{b:S.shop.id})]);
-  S.staff=staff;S.services=services;S.tier=tier==='pro'?'pro':'free';
+  S.staff=staff;S.services=services;S.tier=tier==='pro'||S.profile?.role==='admin'?'pro':'free';
   S.me=staff.find(s=>s.user_id===uid())||null;
   if(UI.view===null||!staff.some(s=>s.id===UI.view))UI.view=S.me?S.me.id:(staff.length===1?staff[0].id:'');
 }
@@ -1719,7 +1772,7 @@ function shellFor(h){
   document.body.classList.toggle('promode',h==='dashboard'||(h.startsWith('t-')&&S.mode==='pro'));
   if(h==='home'){bar('',{trail:!S.session?'<a class="ab-link" href="#signin">Sign in</a>':S.shops?.length?'<a class="ab-link" href="#dashboard">Pro mode</a>':''});return}
   if(ROOTS[h]){bar(ROOTS[h]);return}
-  if(h==='dashboard'){const sub=SUBTABS.includes(UI.tab);bar(S.shop?(sub?PRO_TITLES[UI.tab]:UI.tab==='today'?S.shop.name:PRO_TITLES[UI.tab]):'Pro mode',{back:sub,trail:S.shop?`<a class="ab-link" href="/b/${esc(S.shop.slug)}" target="_blank" rel="noopener">My page</a>`:''});return}
+  if(h==='dashboard'){const sub=SUBTABS.includes(UI.tab);bar(S.shop?(sub?PRO_TITLES[UI.tab]:UI.tab==='today'?S.shop.name:PRO_TITLES[UI.tab]):'Pro mode',{back:sub,trail:S.shop?`<a class="ab-link" href="#s-${esc(S.shop.slug)}" data-mypage="1">My page</a>`:''});return}
   if(h.startsWith('b-')||h.startsWith('s-')||h==='welcome'){document.getElementById('appbar').innerHTML='';document.getElementById('appbar').style.display='none';return}
   document.getElementById('appbar').style.display='';
   const T={admin:'Admin',jointeam:'Join a team',pricing:'Pricing',join:'Set up your business',signin:'Sign in',signup:'Create account',privacy:'Privacy',terms:'Terms','delete-account':'Delete account'};
@@ -2124,12 +2177,15 @@ async function bookingsView(){
   let H,P;
   try{[H,P]=await Promise.all([rpc('my_home'),rpc('my_history',{p_limit:30})])}catch(e){app.innerHTML=`<section class="view wrap">${errBox(e.message,true)}</section>`;return}
   UI.home=H;
-  const upRow=a=>{const canCancel=new Date(a.starts_at).getTime()-Date.now()>(a.cancel_window_hours||0)*36e5;return `<div class="appt" style="grid-template-columns:90px minmax(0,1fr)"><div class="t">${esc(dayLabel(ymd(a.starts_at)))}<div class="note">${tl(a.starts_at)}</div></div>
-    <div class="nm"><b>${esc(a.service)}</b><span class="chip c-${a.status}">${{pending:'Waiting to confirm',booked:'Booked',arrived:'In the shop'}[a.status]||a.status}</span>${a.from_quote?'<span class="chip c-booked">Price locked</span>':''}<span>with ${esc(a.staff_name)} · ${esc(a.business_name)}. ${money(a.price_jmd)}, pay at the shop.</span>
-    ${a.running_late_min?`<span style="color:var(--accent-ink)">${esc(firstName(a.staff_name))} is running about ${a.running_late_min} min behind.</span>`:''}</div>
-    <div class="acts" style="grid-column:1/-1;justify-content:flex-start"><button class="mini" data-cal="${esc(a.id)}">Calendar</button><a class="btn mini" href="${esc(mapUrl(a))}" target="_blank" rel="noopener">Directions</a><button class="mini" id="msgpro" data-biz="${esc(a.business_id)}">Message</button>${a.status!=='arrived'?(canCancel?`<button class="mini" data-move="${esc(a.id)}">Change time</button><button class="mini" data-cancel="${esc(a.id)}">Cancel</button>`:'<span class="note small">Too close to cancel here. Message the shop.</span>'):''}</div>
-    ${a.prep?`<div style="grid-column:1/-1">${prepList(a.prep)}</div>`:''}</div>`};
-  const pastRow=a=>`<div class="appt off"><div class="t">${esc(dayLabel(ymd(a.starts_at)))}<div class="note">${tl(a.starts_at)}</div></div><div class="nm"><b>${esc(a.service)} with ${esc(a.staff_name)}</b><span class="chip c-${a.status}">${{done:'Done',noshow:'Missed',cancelled:'Cancelled',booked:'Past'}[a.status]||a.status}</span><span>${esc(a.business_name)}. ${money(a.price_jmd)}</span></div><div class="acts"><a class="btn mini" href="#b-${esc(a.staff_id)}">Book again</a></div></div>`;
+  const dparts=t=>{const d=ymd(t);return `<div class="bkc-date"><small>${WD[dow(d)]}</small><b>${dnum(d)}</b><small>${MO[+d.slice(5,7)-1]}</small></div>`};
+  const stl={pending:'Waiting to confirm',booked:'Booked',arrived:'In the shop',done:'Done',noshow:'Missed',cancelled:'Cancelled'};
+  const upRow=a=>{const canCancel=new Date(a.starts_at).getTime()-Date.now()>(a.cancel_window_hours||0)*36e5;return `<article class="bkc">
+    <div class="bkc-top">${dparts(a.starts_at)}<div class="bkc-main"><b>${esc(a.service)}</b><span>${tl(a.starts_at)} with ${esc(a.staff_name)}</span><span class="note small">${esc(a.business_name)} · ${money(a.price_jmd)}, pay at the shop</span></div><span class="chip c-${a.status}">${stl[a.status]||esc(a.status)}</span></div>
+    ${a.from_quote?'<p class="bkc-note">Price locked from your quote.</p>':''}${a.running_late_min?`<p class="bkc-note">${esc(firstName(a.staff_name))} is running about ${a.running_late_min} min behind. No need to rush.</p>`:''}
+    <div class="bkc-acts"><button data-cal="${esc(a.id)}">${sv18(IC.bookings,18)}<span>Calendar</span></button><a href="${esc(mapUrl(a))}" target="_blank" rel="noopener">${sv18(IC.explore,18)}<span>Directions</span></a><button id="msgpro" data-biz="${esc(a.business_id)}">${sv18(I2.chat,18)}<span>Message</span></button></div>
+    ${a.status!=='arrived'?(canCancel?`<div class="bkc-links"><button data-move="${esc(a.id)}">Change time</button><button data-cancel="${esc(a.id)}" class="danger">Cancel booking</button></div>`:'<p class="bkc-note center">Too close to cancel here. Message the shop.</p>'):''}
+    ${a.prep?`<details class="bkc-prep"><summary>Before you come</summary><ul>${String(a.prep).split(/\n+/).filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details>`:''}</article>`};
+  const pastRow=a=>`<article class="bkc past"><div class="bkc-top">${dparts(a.starts_at)}<div class="bkc-main"><b>${esc(a.service)}</b><span>with ${esc(a.staff_name)}</span><span class="note small">${esc(a.business_name)} · ${money(a.price_jmd)}</span></div><span class="chip c-${a.status}">${{done:'Done',noshow:'Missed',cancelled:'Cancelled',booked:'Past'}[a.status]||esc(a.status)}</span></div><a class="bkc-again" href="#b-${esc(a.staff_id)}">Book again</a></article>`;
   const cr=H.credits||[];
   app.innerHTML=`<section class="view wrap">
    ${cr.length?`<div class="promise" style="margin-top:0"><i>${I2.shield}</i><div><b>${money(cr.reduce((a,c)=>a+c.amount_jmd,0))} in On-Time Promise credit</b><span class="note small">${cr.map(c=>esc(c.business_name)+' '+esc(c.reason)).join('. ')}. It comes off your next visit there.</span></div></div>`:''}
@@ -2827,6 +2883,9 @@ function paywallSheet(){
 }
 async function subscribe(btn){
   busy(btn,true);
+  const link=UI.billcycle==='year'?BRAND.stripeYearly:BRAND.stripeMonthly;
+  if(link){try{await rpc('request_subscription',{p_business:S.shop.id,p_billing:UI.billcycle==='year'?'year':'month'})}catch(e){}
+    const u=new URL(link);u.searchParams.set('client_reference_id',S.shop.id);if(S.session?.user?.email)u.searchParams.set('prefilled_email',S.session.user.email);location.href=u.toString();return}
   try{await rpc('request_subscription',{p_business:S.shop.id,p_billing:UI.billcycle==='year'?'year':'month'});
     const msg=encodeURIComponent(`Hi ${BRAND.name}, I'd like to subscribe ${S.shop.name} (${S.shop.slug}) to Pro, ${UI.billcycle==='year'?'yearly':'monthly'}.`);
     vsheet(`<div class="party">${V4I.check.replace('width="18" height="18"','width="34" height="34"')}</div><h2 class="center">Request received</h2><p class="note center">We'll WhatsApp you within 24 hours to take payment by bank transfer or Lynk, then switch you on. Nothing is charged until then.</p>
@@ -2885,9 +2944,10 @@ async function bookPanel(staffId,reveal){
   const vSel=vars.find(v=>v.label===BK.variant),price=vSel?+vSel.price_jmd:sv.price_jmd,dur=vSel?+vSel.duration_min:sv.duration_min,svcOK=!vars.length||!!vSel;
   if(!BK.step)BK.step=R?2:1;if(BK.step>1&&!svcOK)BK.step=1;if(BK.step>2&&!BK.time)BK.step=2;
   const stv=effStatus(s),late=P.wait.running_late_min||0;
-  const head=`<div class="bhead"><span class="av">${avatar(s.display_name,s.photo_url,s.id)}</span><div><b>${esc(s.display_name)}</b><span class="note small">${stDot(late?'busy':stv)}${esc(statusTxt(P.wait.waiting,late,stv,P.openNow,s.status_until))}</span></div></div>
-   ${P.team.length>1&&!R?`<div class="whorow">${P.team.map(x=>`<a href="#b-${esc(x.id)}" class="${x.id===s.id?'on':''}" data-vswitch="${esc(x.id)}"><span class="av">${avatar(x.display_name,x.photo_url,x.id)}</span><small>${esc(firstName(x.display_name))}</small></a>`).join('')}</div>`:''}
-   <div class="bsteps">${['Service','Time','Confirm'].map((n,i)=>`<button data-bstep="${i+1}" class="${BK.step===i+1?'on':BK.step>i+1?'dn':''}" ${i+1>BK.step||(R&&i===0)?'disabled':''}><i>${BK.step>i+1?V4I.check.replace('width="18" height="18"','width="12" height="12"'):i+1}</i>${n}</button>`).join('')}</div>
+  const multi=P.team.length>1&&!R;
+  const head=`<div class="bhead">${multi?'':`<span class="av">${avatar(s.display_name,s.photo_url,s.id)}</span>`}<div><span class="bh-shop">${esc(b.name)}</span><b>${esc(s.display_name)}</b><span class="note small">${stDot(late?'busy':stv)}${esc(statusTxt(P.wait.waiting,late,stv,P.openNow,s.status_until))}</span></div></div>
+   ${multi?`<div class="whorow">${P.team.map(x=>`<a href="#b-${esc(x.id)}" class="${x.id===s.id?'on':''}" data-vswitch="${esc(x.id)}"><span class="av">${avatar(x.display_name,x.photo_url,x.id)}</span><small>${esc(firstName(x.display_name))}</small></a>`).join('')}</div>`:''}
+   <div class="bsteps slim">${['Service','Time','Confirm'].map((n,i)=>`<button data-bstep="${i+1}" class="${BK.step===i+1?'on':BK.step>i+1?'dn':''}" ${i+1>BK.step||(R&&i===0)?'disabled':''}><span>${i+1}. ${n}</span></button>`).join('')}</div>
    ${R?`<div class="banner" style="margin:10px 0">Changing your ${esc(R.service)} on ${esc(when(R.starts_at))}. <button class="mini" id="stopres" style="margin-left:6px">Keep current time</button></div>`:''}`;
   const foot=(l1,l2,btn)=>`<div class="bfoot"><div><b>${l1}</b><span class="note small">${l2}</span></div>${btn}</div>`;
   if(BK.step===1){
@@ -2962,7 +3022,7 @@ async function route(){
   shellFor(h.startsWith('jointeam')?'jointeam':h);
   const push=!ROOTS[h]&&h!=='dashboard'&&h!=='welcome';
   if(h.startsWith('b-'))await profileView(h.slice(2));
-  else if(h.startsWith('s-'))await shopView(h.slice(2));
+  else if(h.startsWith('s-')){await shopView(h.slice(2));ownerBar(h.slice(2))}
   else if(h.startsWith('g-'))await guestView(h.slice(2));
   else if(h==='explore')explore();
   else if(h==='bookings')await bookingsView();
@@ -3100,9 +3160,9 @@ document.addEventListener('click',async e=>{
 
 /* ---------- Avatars: always fill the circle ---------- */
 function avatar(name,url,id){
-  if(url)return `<img src="${esc(url)}" alt="${esc(name)}" loading="lazy">`;
+  if(url)return `<img src="${esc(url)}" alt="${esc(name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">`;
   const h=hueOf(id||name);
-  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(name)}"><rect width="100" height="100" fill="hsl(${h} 28% 88%)"/><circle cx="50" cy="40" r="17" fill="hsl(${h} 22% 62%)"/><path d="M16 104c3-24 17-36 34-36s31 12 34 36z" fill="hsl(${h} 22% 62%)"/></svg>`;
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;border-radius:50%;display:block" role="img" aria-label="${esc(name)}"><rect width="100" height="100" fill="hsl(${h} 28% 88%)"/><circle cx="50" cy="40" r="17" fill="hsl(${h} 22% 62%)"/><path d="M16 104c3-24 17-36 34-36s31 12 34 36z" fill="hsl(${h} 22% 62%)"/></svg>`;
 }
 
 /* ---------- Footer ---------- */
@@ -3142,7 +3202,7 @@ async function adminView(){
    <div class="kgrid">${[['Businesses',M.businesses],['Paying',M.pro_paying],['On trial',M.trialing],['Clients',M.customers]].map(([l,n])=>`<div class="kcard"><span class="kc-l">${l}</span><b class="kc-v">${n??0}</b></div>`).join('')}</div>
    ${R.length?`<h2 class="sh">Reports to review <em class="tag warn">${R.length}</em></h2><div class="adlist">${R.map(r=>`<div class="adrow"><div class="ad-top"><div><b>${esc(r.reason)}</b><span class="note small">${esc([r.kind,r.business,dayLabel(ymd(r.created_at))].filter(Boolean).join(' · '))}</span></div></div>${r.text?`<p class="ad-req">${esc(r.text)}</p>`:''}<div class="ad-acts"><button class="sec small" data-adrep="${r.id}" data-hide="${r.review_id?1:0}">${r.review_id?'Hide review':'Resolved'}</button><button class="sec small" data-adrep="${r.id}" data-dismiss="1">Dismiss</button></div></div>`).join('')}</div>`:''}<div class="adfilter">${[['all','All'],['requests','Requests'],['trial','Trial'],['paid','Paid'],['lapsed','Lapsed']].map(([k,n])=>`<button data-adf="${k}" aria-pressed="${f===k}">${n}${k==='requests'?` <em>${B.filter(b=>b.wants_sub||b.wants_verify).length}</em>`:''}</button>`).join('')}</div>
    <div class="adlist">${L.map(b=>{const [t,c]=st(b);return `<div class="adrow"><div class="ad-top"><div><b>${esc(b.name)}</b><span class="note small">${esc([b.area,b.owner_email].filter(Boolean).join(' · '))}</span></div><span class="tag ${c}">${esc(t)}</span></div>
-     <div class="ad-meta"><span>${b.team} team</span><span>${b.bookings} bookings</span>${b.verified?'<span>Verified</span>':''}${b.founding?'<span>Founding</span>':''}${b.status!=='approved'?`<span class="warn">${esc(b.status)}</span>`:''}</div>
+     <div class="ad-meta"><span>${b.team} team</span><span>${b.bookings} bookings</span>${b.verified?'<span>Verified</span>':''}${b.founding?'<span>Founding</span>':''}${b.status!=='approved'?`<span class="warn">${esc(b.status)}</span>`:''}</div><button class="sec small admanage" data-admanage="${b.id}">Open dashboard</button>
      ${b.wants_sub||b.wants_verify?`<div class="ad-req">${b.wants_sub?`Wants Pro, ${b.wants_sub==='year'?'yearly':'monthly'}. `:''}${b.wants_verify?'Asked for the verified badge.':''}</div>`:''}
      <div class="ad-acts"><button class="mini" data-adact="month" data-b="${b.id}">+1 month</button><button class="mini" data-adact="year" data-b="${b.id}">+1 year</button><button class="mini" data-adact="forever" data-b="${b.id}">Free forever</button>
       <button class="mini" data-adver="${b.verified?0:1}" data-b="${b.id}">${b.verified?'Remove badge':'Verify'}</button><button class="mini" data-adst="${b.status==='suspended'?'approved':'suspended'}" data-b="${b.id}">${b.status==='suspended'?'Restore':'Suspend'}</button><a class="btn mini" href="/b/${esc(b.slug)}" target="_blank" rel="noopener">View</a></div></div>`}).join('')||'<div class="empty">Nothing here.</div>'}</div>${FOOT()}</section>`;
@@ -3193,6 +3253,19 @@ if(IOS_APP){
 
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-adrep]');if(!t)return;
   try{busy(t,true);await rpc('admin_resolve_report',{p_report:t.dataset.adrep,p_status:t.dataset.dismiss?'dismissed':'resolved',p_hide_review:t.dataset.hide==='1'});toast('Done.');adminView()}catch(x){toast(x.message);busy(t,false)}});
+
+/* ---------- Owner preview bar on their public page ---------- */
+function ownerBar(slug){
+  const mine=(S.shops||[]).find(x=>x.shop.slug===slug);if(!mine)return;
+  const el=document.createElement('div');el.className='ownerbar';
+  el.innerHTML=`<span>This is what clients see</span><button data-ownerback>Back to dashboard</button>`;
+  app.querySelector('.view')?.prepend(el);
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-ownerback],[data-admanage]');if(!t)return;
+  if(t.dataset.ownerback!==undefined){S.mode='pro';location.hash='#dashboard';return}
+  try{busy(t,true);const id=t.dataset.admanage;await rpc('admin_manage',{p_business:id});S.shops=null;await loadMe();await loadShop(id);S.mode='pro';UI.tab='home';UI.view=null;location.hash='#dashboard';toast('You can manage this business now.')}catch(x){toast(x.message);busy(t,false)}
+});
 
 /* ============ Start ============ */
 window.addEventListener('hashchange',route);

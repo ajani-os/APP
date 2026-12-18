@@ -41,3 +41,4 @@ man={"name":name,"short_name":name[:12],"description":"Book barbers, braiders, h
 json.dump(man,open(out+'manifest.webmanifest','w'),indent=2)
 sw=open(out+'sw.js').read(); sw=re.sub(r"const VERSION='[^']*'","const VERSION='app-v5'",sw); open(out+'sw.js','w').write(sw)
 print('built',name,len(html))
+open('dist/vercel.json','w').write('{"rewrites":[{"source":"/b/:slug","destination":"/index.html"}],"headers":[{"source":"/sw.js","headers":[{"key":"Cache-Control","value":"no-cache"}]}]}')

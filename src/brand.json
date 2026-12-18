@@ -1,6 +1,8 @@
 {
-  "name": "Queuely",
-  "tagline": "Barbers, hair, nails and more.",
-  "supportEmail": "",
-  "supportWhatsApp": ""
+ "name": "Queuely",
+ "tagline": "Barbers, hair, nails and more.",
+ "supportEmail": "",
+ "supportWhatsApp": "",
+ "stripeMonthly": "",
+ "stripeYearly": ""
 }

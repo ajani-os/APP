@@ -369,6 +369,9 @@ function paywallSheet(){
 }
 async function subscribe(btn){
   busy(btn,true);
+  const link=UI.billcycle==='year'?BRAND.stripeYearly:BRAND.stripeMonthly;
+  if(link){try{await rpc('request_subscription',{p_business:S.shop.id,p_billing:UI.billcycle==='year'?'year':'month'})}catch(e){}
+    const u=new URL(link);u.searchParams.set('client_reference_id',S.shop.id);if(S.session?.user?.email)u.searchParams.set('prefilled_email',S.session.user.email);location.href=u.toString();return}
   try{await rpc('request_subscription',{p_business:S.shop.id,p_billing:UI.billcycle==='year'?'year':'month'});
     const msg=encodeURIComponent(`Hi ${BRAND.name}, I'd like to subscribe ${S.shop.name} (${S.shop.slug}) to Pro, ${UI.billcycle==='year'?'yearly':'monthly'}.`);
     vsheet(`<div class="party">${V4I.check.replace('width="18" height="18"','width="34" height="34"')}</div><h2 class="center">Request received</h2><p class="note center">We'll WhatsApp you within 24 hours to take payment by bank transfer or Lynk, then switch you on. Nothing is charged until then.</p>
@@ -427,9 +430,10 @@ async function bookPanel(staffId,reveal){
   const vSel=vars.find(v=>v.label===BK.variant),price=vSel?+vSel.price_jmd:sv.price_jmd,dur=vSel?+vSel.duration_min:sv.duration_min,svcOK=!vars.length||!!vSel;
   if(!BK.step)BK.step=R?2:1;if(BK.step>1&&!svcOK)BK.step=1;if(BK.step>2&&!BK.time)BK.step=2;
   const stv=effStatus(s),late=P.wait.running_late_min||0;
-  const head=`<div class="bhead"><span class="av">${avatar(s.display_name,s.photo_url,s.id)}</span><div><b>${esc(s.display_name)}</b><span class="note small">${stDot(late?'busy':stv)}${esc(statusTxt(P.wait.waiting,late,stv,P.openNow,s.status_until))}</span></div></div>
-   ${P.team.length>1&&!R?`<div class="whorow">${P.team.map(x=>`<a href="#b-${esc(x.id)}" class="${x.id===s.id?'on':''}" data-vswitch="${esc(x.id)}"><span class="av">${avatar(x.display_name,x.photo_url,x.id)}</span><small>${esc(firstName(x.display_name))}</small></a>`).join('')}</div>`:''}
-   <div class="bsteps">${['Service','Time','Confirm'].map((n,i)=>`<button data-bstep="${i+1}" class="${BK.step===i+1?'on':BK.step>i+1?'dn':''}" ${i+1>BK.step||(R&&i===0)?'disabled':''}><i>${BK.step>i+1?V4I.check.replace('width="18" height="18"','width="12" height="12"'):i+1}</i>${n}</button>`).join('')}</div>
+  const multi=P.team.length>1&&!R;
+  const head=`<div class="bhead">${multi?'':`<span class="av">${avatar(s.display_name,s.photo_url,s.id)}</span>`}<div><span class="bh-shop">${esc(b.name)}</span><b>${esc(s.display_name)}</b><span class="note small">${stDot(late?'busy':stv)}${esc(statusTxt(P.wait.waiting,late,stv,P.openNow,s.status_until))}</span></div></div>
+   ${multi?`<div class="whorow">${P.team.map(x=>`<a href="#b-${esc(x.id)}" class="${x.id===s.id?'on':''}" data-vswitch="${esc(x.id)}"><span class="av">${avatar(x.display_name,x.photo_url,x.id)}</span><small>${esc(firstName(x.display_name))}</small></a>`).join('')}</div>`:''}
+   <div class="bsteps slim">${['Service','Time','Confirm'].map((n,i)=>`<button data-bstep="${i+1}" class="${BK.step===i+1?'on':BK.step>i+1?'dn':''}" ${i+1>BK.step||(R&&i===0)?'disabled':''}><span>${i+1}. ${n}</span></button>`).join('')}</div>
    ${R?`<div class="banner" style="margin:10px 0">Changing your ${esc(R.service)} on ${esc(when(R.starts_at))}. <button class="mini" id="stopres" style="margin-left:6px">Keep current time</button></div>`:''}`;
   const foot=(l1,l2,btn)=>`<div class="bfoot"><div><b>${l1}</b><span class="note small">${l2}</span></div>${btn}</div>`;
   if(BK.step===1){
@@ -504,7 +508,7 @@ async function route(){
   shellFor(h.startsWith('jointeam')?'jointeam':h);
   const push=!ROOTS[h]&&h!=='dashboard'&&h!=='welcome';
   if(h.startsWith('b-'))await profileView(h.slice(2));
-  else if(h.startsWith('s-'))await shopView(h.slice(2));
+  else if(h.startsWith('s-')){await shopView(h.slice(2));ownerBar(h.slice(2))}
   else if(h.startsWith('g-'))await guestView(h.slice(2));
   else if(h==='explore')explore();
   else if(h==='bookings')await bookingsView();
@@ -642,9 +646,9 @@ document.addEventListener('click',async e=>{
 
 /* ---------- Avatars: always fill the circle ---------- */
 function avatar(name,url,id){
-  if(url)return `<img src="${esc(url)}" alt="${esc(name)}" loading="lazy">`;
+  if(url)return `<img src="${esc(url)}" alt="${esc(name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">`;
   const h=hueOf(id||name);
-  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(name)}"><rect width="100" height="100" fill="hsl(${h} 28% 88%)"/><circle cx="50" cy="40" r="17" fill="hsl(${h} 22% 62%)"/><path d="M16 104c3-24 17-36 34-36s31 12 34 36z" fill="hsl(${h} 22% 62%)"/></svg>`;
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;border-radius:50%;display:block" role="img" aria-label="${esc(name)}"><rect width="100" height="100" fill="hsl(${h} 28% 88%)"/><circle cx="50" cy="40" r="17" fill="hsl(${h} 22% 62%)"/><path d="M16 104c3-24 17-36 34-36s31 12 34 36z" fill="hsl(${h} 22% 62%)"/></svg>`;
 }
 
 /* ---------- Footer ---------- */
@@ -684,7 +688,7 @@ async function adminView(){
    <div class="kgrid">${[['Businesses',M.businesses],['Paying',M.pro_paying],['On trial',M.trialing],['Clients',M.customers]].map(([l,n])=>`<div class="kcard"><span class="kc-l">${l}</span><b class="kc-v">${n??0}</b></div>`).join('')}</div>
    ${R.length?`<h2 class="sh">Reports to review <em class="tag warn">${R.length}</em></h2><div class="adlist">${R.map(r=>`<div class="adrow"><div class="ad-top"><div><b>${esc(r.reason)}</b><span class="note small">${esc([r.kind,r.business,dayLabel(ymd(r.created_at))].filter(Boolean).join(' · '))}</span></div></div>${r.text?`<p class="ad-req">${esc(r.text)}</p>`:''}<div class="ad-acts"><button class="sec small" data-adrep="${r.id}" data-hide="${r.review_id?1:0}">${r.review_id?'Hide review':'Resolved'}</button><button class="sec small" data-adrep="${r.id}" data-dismiss="1">Dismiss</button></div></div>`).join('')}</div>`:''}<div class="adfilter">${[['all','All'],['requests','Requests'],['trial','Trial'],['paid','Paid'],['lapsed','Lapsed']].map(([k,n])=>`<button data-adf="${k}" aria-pressed="${f===k}">${n}${k==='requests'?` <em>${B.filter(b=>b.wants_sub||b.wants_verify).length}</em>`:''}</button>`).join('')}</div>
    <div class="adlist">${L.map(b=>{const [t,c]=st(b);return `<div class="adrow"><div class="ad-top"><div><b>${esc(b.name)}</b><span class="note small">${esc([b.area,b.owner_email].filter(Boolean).join(' · '))}</span></div><span class="tag ${c}">${esc(t)}</span></div>
-     <div class="ad-meta"><span>${b.team} team</span><span>${b.bookings} bookings</span>${b.verified?'<span>Verified</span>':''}${b.founding?'<span>Founding</span>':''}${b.status!=='approved'?`<span class="warn">${esc(b.status)}</span>`:''}</div>
+     <div class="ad-meta"><span>${b.team} team</span><span>${b.bookings} bookings</span>${b.verified?'<span>Verified</span>':''}${b.founding?'<span>Founding</span>':''}${b.status!=='approved'?`<span class="warn">${esc(b.status)}</span>`:''}</div><button class="sec small admanage" data-admanage="${b.id}">Open dashboard</button>
      ${b.wants_sub||b.wants_verify?`<div class="ad-req">${b.wants_sub?`Wants Pro, ${b.wants_sub==='year'?'yearly':'monthly'}. `:''}${b.wants_verify?'Asked for the verified badge.':''}</div>`:''}
      <div class="ad-acts"><button class="mini" data-adact="month" data-b="${b.id}">+1 month</button><button class="mini" data-adact="year" data-b="${b.id}">+1 year</button><button class="mini" data-adact="forever" data-b="${b.id}">Free forever</button>
       <button class="mini" data-adver="${b.verified?0:1}" data-b="${b.id}">${b.verified?'Remove badge':'Verify'}</button><button class="mini" data-adst="${b.status==='suspended'?'approved':'suspended'}" data-b="${b.id}">${b.status==='suspended'?'Restore':'Suspend'}</button><a class="btn mini" href="/b/${esc(b.slug)}" target="_blank" rel="noopener">View</a></div></div>`}).join('')||'<div class="empty">Nothing here.</div>'}</div>${FOOT()}</section>`;
@@ -735,3 +739,16 @@ if(IOS_APP){
 
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-adrep]');if(!t)return;
   try{busy(t,true);await rpc('admin_resolve_report',{p_report:t.dataset.adrep,p_status:t.dataset.dismiss?'dismissed':'resolved',p_hide_review:t.dataset.hide==='1'});toast('Done.');adminView()}catch(x){toast(x.message);busy(t,false)}});
+
+/* ---------- Owner preview bar on their public page ---------- */
+function ownerBar(slug){
+  const mine=(S.shops||[]).find(x=>x.shop.slug===slug);if(!mine)return;
+  const el=document.createElement('div');el.className='ownerbar';
+  el.innerHTML=`<span>This is what clients see</span><button data-ownerback>Back to dashboard</button>`;
+  app.querySelector('.view')?.prepend(el);
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-ownerback],[data-admanage]');if(!t)return;
+  if(t.dataset.ownerback!==undefined){S.mode='pro';location.hash='#dashboard';return}
+  try{busy(t,true);const id=t.dataset.admanage;await rpc('admin_manage',{p_business:id});S.shops=null;await loadMe();await loadShop(id);S.mode='pro';UI.tab='home';UI.view=null;location.hash='#dashboard';toast('You can manage this business now.')}catch(x){toast(x.message);busy(t,false)}
+});

@@ -299,3 +299,56 @@ footer.sitefoot{display:flex!important;background:none!important;padding-block:2
 .linkbtn.small{font-size:13px;color:var(--mute)}.rep{margin-top:4px}
 .composer[hidden]{display:none!important}
 .vs textarea{width:100%;min-height:80px}
+
+/* ---------- v4.3 refine: booking sheet ---------- */
+.bhead{margin:4px 0 12px}.bhead>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bh-shop{font-size:12.5px;color:var(--mute);letter-spacing:.02em;text-transform:uppercase}
+.bhead b{font-size:19px;letter-spacing:-.01em}
+.whorow{gap:16px;padding:4px 2px 14px}
+.whorow .av{width:52px!important;height:52px!important;padding:3px;border:2px solid transparent;background:var(--card);box-sizing:content-box}
+.whorow a.on .av{border-color:var(--accent)}
+.bsteps.slim{gap:6px;margin:2px 0 4px}
+.bsteps.slim button{min-height:0;background:none;border-radius:0;padding:10px 0 0;border-top:3px solid var(--line);justify-content:flex-start;font-size:12.5px;color:var(--mute)}
+.bsteps.slim .on{background:none;color:var(--ink);border-top-color:var(--accent)}
+.bsteps.slim .dn{color:var(--accent-ink);border-top-color:var(--accent)}
+.bh{font-size:19px;margin:16px 0 10px}
+.svlist{gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.svitem{border:0;border-radius:0;background:none;border-top:1px solid var(--line)}.svitem:first-child{border-top:0}
+.svitem.on{background:var(--tealsoft)}
+.svitem>button{padding:14px 16px;min-height:62px}
+.rad{width:18px;height:18px;border-width:1.5px}.svitem.on .rad{border:5px solid var(--accent);background:#fff}
+.sv-t b{font-size:15.5px}.sv-t small{font-size:13px}.sv-p{font-size:15px}
+.svvars{padding:0 16px 14px}
+.dstrip button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ticket,.trust{border-radius:18px}
+@media (prefers-color-scheme:dark){.svitem.on{background:rgba(47,163,155,.14)}.svitem.on .rad{background:var(--card)}}
+
+/* ---------- Client bookings cards ---------- */
+.bkc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 12px}
+.bkc-top{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:start}
+.bkc-date{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--tealsoft);color:var(--accent-ink);border-radius:14px;padding:7px 0;line-height:1.1}
+.bkc-date small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}.bkc-date b{font-size:21px;font-weight:600;margin:1px 0}
+.bkc-main{display:flex;flex-direction:column;gap:2px;min-width:0}.bkc-main b{font-size:16px;font-weight:600}.bkc-main>span{font-size:14px}
+.bkc-top .chip{align-self:start;white-space:nowrap;margin:0;font-size:12px;padding:4px 9px}
+.bkc-note{margin:10px 0 0;font-size:13.5px;color:var(--accent-ink)}
+.bkc-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.bkc-acts>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:500;text-decoration:none;padding:6px}
+.bkc-acts svg{display:block;color:var(--accent)}
+.bkc-links{display:flex;justify-content:center;gap:22px;margin-top:10px}
+.bkc-links button{background:none;border:0;padding:6px 2px;min-height:0;font-size:13.5px;font-weight:500;color:var(--ink)}.bkc-links .danger{color:#B3261E}
+.bkc-prep{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.bkc-prep summary{cursor:pointer;font-size:13.5px;font-weight:500;color:var(--accent-ink);list-style:none;padding:4px 0}.bkc-prep summary::-webkit-details-marker{display:none}
+.bkc-prep summary::after{content:' +';}.bkc-prep[open] summary::after{content:' −'}
+.bkc-prep ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.bkc.past{opacity:.85}.bkc-again{display:block;text-align:center;margin-top:12px;padding:10px;border-radius:14px;border:1px solid var(--line);font-weight:500;font-size:14px;color:var(--ink);text-decoration:none}
+@media (prefers-color-scheme:dark){.bkc-date{background:rgba(47,163,155,.16);color:#7FD3CC}.bkc-links .danger{color:#F2938C}}
+
+/* ---------- Owner preview bar, admin ---------- */
+.ownerbar{position:sticky;top:8px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 8px 8px 16px;margin:6px 0 12px;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.ownerbar button{background:var(--accent);color:#fff;border:0;border-radius:12px;min-height:36px;padding:0 14px;font-size:13.5px;font-weight:500}
+.admanage{margin-top:10px;width:100%}
+/* More page: icons centred in tiles */
+.rowlink{align-items:center}.rowlink .mic{align-self:center;display:grid!important;place-items:center!important;width:40px!important;height:40px!important;padding:0!important}
+.rowlink .mic svg{width:20px;height:20px}
+.group>.rowlink{border-radius:0!important;border:0!important;border-top:1px solid var(--line)!important;margin:0!important}
+.group>.rowlink:first-child{border-top:0!important}

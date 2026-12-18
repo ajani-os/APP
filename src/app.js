@@ -78,7 +78,7 @@ async function loadShop(id){
     q(sb.from('staff').select('*').eq('business_id',S.shop.id).order('sort').order('created_at')),
     q(sb.from('services').select('*').eq('business_id',S.shop.id).order('sort').order('created_at')),
     rpc('biz_tier',{b:S.shop.id})]);
-  S.staff=staff;S.services=services;S.tier=tier==='pro'?'pro':'free';
+  S.staff=staff;S.services=services;S.tier=tier==='pro'||S.profile?.role==='admin'?'pro':'free';
   S.me=staff.find(s=>s.user_id===uid())||null;
   if(UI.view===null||!staff.some(s=>s.id===UI.view))UI.view=S.me?S.me.id:(staff.length===1?staff[0].id:'');
 }
@@ -497,7 +497,7 @@ function shellFor(h){
   document.body.classList.toggle('promode',h==='dashboard'||(h.startsWith('t-')&&S.mode==='pro'));
   if(h==='home'){bar('',{trail:!S.session?'<a class="ab-link" href="#signin">Sign in</a>':S.shops?.length?'<a class="ab-link" href="#dashboard">Pro mode</a>':''});return}
   if(ROOTS[h]){bar(ROOTS[h]);return}
-  if(h==='dashboard'){const sub=SUBTABS.includes(UI.tab);bar(S.shop?(sub?PRO_TITLES[UI.tab]:UI.tab==='today'?S.shop.name:PRO_TITLES[UI.tab]):'Pro mode',{back:sub,trail:S.shop?`<a class="ab-link" href="/b/${esc(S.shop.slug)}" target="_blank" rel="noopener">My page</a>`:''});return}
+  if(h==='dashboard'){const sub=SUBTABS.includes(UI.tab);bar(S.shop?(sub?PRO_TITLES[UI.tab]:UI.tab==='today'?S.shop.name:PRO_TITLES[UI.tab]):'Pro mode',{back:sub,trail:S.shop?`<a class="ab-link" href="#s-${esc(S.shop.slug)}" data-mypage="1">My page</a>`:''});return}
   if(h.startsWith('b-')||h.startsWith('s-')||h==='welcome'){document.getElementById('appbar').innerHTML='';document.getElementById('appbar').style.display='none';return}
   document.getElementById('appbar').style.display='';
   const T={admin:'Admin',jointeam:'Join a team',pricing:'Pricing',join:'Set up your business',signin:'Sign in',signup:'Create account',privacy:'Privacy',terms:'Terms','delete-account':'Delete account'};
@@ -902,12 +902,15 @@ async function bookingsView(){
   let H,P;
   try{[H,P]=await Promise.all([rpc('my_home'),rpc('my_history',{p_limit:30})])}catch(e){app.innerHTML=`<section class="view wrap">${errBox(e.message,true)}</section>`;return}
   UI.home=H;
-  const upRow=a=>{const canCancel=new Date(a.starts_at).getTime()-Date.now()>(a.cancel_window_hours||0)*36e5;return `<div class="appt" style="grid-template-columns:90px minmax(0,1fr)"><div class="t">${esc(dayLabel(ymd(a.starts_at)))}<div class="note">${tl(a.starts_at)}</div></div>
-    <div class="nm"><b>${esc(a.service)}</b><span class="chip c-${a.status}">${{pending:'Waiting to confirm',booked:'Booked',arrived:'In the shop'}[a.status]||a.status}</span>${a.from_quote?'<span class="chip c-booked">Price locked</span>':''}<span>with ${esc(a.staff_name)} · ${esc(a.business_name)}. ${money(a.price_jmd)}, pay at the shop.</span>
-    ${a.running_late_min?`<span style="color:var(--accent-ink)">${esc(firstName(a.staff_name))} is running about ${a.running_late_min} min behind.</span>`:''}</div>
-    <div class="acts" style="grid-column:1/-1;justify-content:flex-start"><button class="mini" data-cal="${esc(a.id)}">Calendar</button><a class="btn mini" href="${esc(mapUrl(a))}" target="_blank" rel="noopener">Directions</a><button class="mini" id="msgpro" data-biz="${esc(a.business_id)}">Message</button>${a.status!=='arrived'?(canCancel?`<button class="mini" data-move="${esc(a.id)}">Change time</button><button class="mini" data-cancel="${esc(a.id)}">Cancel</button>`:'<span class="note small">Too close to cancel here. Message the shop.</span>'):''}</div>
-    ${a.prep?`<div style="grid-column:1/-1">${prepList(a.prep)}</div>`:''}</div>`};
-  const pastRow=a=>`<div class="appt off"><div class="t">${esc(dayLabel(ymd(a.starts_at)))}<div class="note">${tl(a.starts_at)}</div></div><div class="nm"><b>${esc(a.service)} with ${esc(a.staff_name)}</b><span class="chip c-${a.status}">${{done:'Done',noshow:'Missed',cancelled:'Cancelled',booked:'Past'}[a.status]||a.status}</span><span>${esc(a.business_name)}. ${money(a.price_jmd)}</span></div><div class="acts"><a class="btn mini" href="#b-${esc(a.staff_id)}">Book again</a></div></div>`;
+  const dparts=t=>{const d=ymd(t);return `<div class="bkc-date"><small>${WD[dow(d)]}</small><b>${dnum(d)}</b><small>${MO[+d.slice(5,7)-1]}</small></div>`};
+  const stl={pending:'Waiting to confirm',booked:'Booked',arrived:'In the shop',done:'Done',noshow:'Missed',cancelled:'Cancelled'};
+  const upRow=a=>{const canCancel=new Date(a.starts_at).getTime()-Date.now()>(a.cancel_window_hours||0)*36e5;return `<article class="bkc">
+    <div class="bkc-top">${dparts(a.starts_at)}<div class="bkc-main"><b>${esc(a.service)}</b><span>${tl(a.starts_at)} with ${esc(a.staff_name)}</span><span class="note small">${esc(a.business_name)} · ${money(a.price_jmd)}, pay at the shop</span></div><span class="chip c-${a.status}">${stl[a.status]||esc(a.status)}</span></div>
+    ${a.from_quote?'<p class="bkc-note">Price locked from your quote.</p>':''}${a.running_late_min?`<p class="bkc-note">${esc(firstName(a.staff_name))} is running about ${a.running_late_min} min behind. No need to rush.</p>`:''}
+    <div class="bkc-acts"><button data-cal="${esc(a.id)}">${sv18(IC.bookings,18)}<span>Calendar</span></button><a href="${esc(mapUrl(a))}" target="_blank" rel="noopener">${sv18(IC.explore,18)}<span>Directions</span></a><button id="msgpro" data-biz="${esc(a.business_id)}">${sv18(I2.chat,18)}<span>Message</span></button></div>
+    ${a.status!=='arrived'?(canCancel?`<div class="bkc-links"><button data-move="${esc(a.id)}">Change time</button><button data-cancel="${esc(a.id)}" class="danger">Cancel booking</button></div>`:'<p class="bkc-note center">Too close to cancel here. Message the shop.</p>'):''}
+    ${a.prep?`<details class="bkc-prep"><summary>Before you come</summary><ul>${String(a.prep).split(/\n+/).filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></details>`:''}</article>`};
+  const pastRow=a=>`<article class="bkc past"><div class="bkc-top">${dparts(a.starts_at)}<div class="bkc-main"><b>${esc(a.service)}</b><span>with ${esc(a.staff_name)}</span><span class="note small">${esc(a.business_name)} · ${money(a.price_jmd)}</span></div><span class="chip c-${a.status}">${{done:'Done',noshow:'Missed',cancelled:'Cancelled',booked:'Past'}[a.status]||esc(a.status)}</span></div><a class="bkc-again" href="#b-${esc(a.staff_id)}">Book again</a></article>`;
   const cr=H.credits||[];
   app.innerHTML=`<section class="view wrap">
    ${cr.length?`<div class="promise" style="margin-top:0"><i>${I2.shield}</i><div><b>${money(cr.reduce((a,c)=>a+c.amount_jmd,0))} in On-Time Promise credit</b><span class="note small">${cr.map(c=>esc(c.business_name)+' '+esc(c.reason)).join('. ')}. It comes off your next visit there.</span></div></div>`:''}
