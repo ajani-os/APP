@@ -1,13 +1,13 @@
 {
-  "name": "LineUp",
-  "short_name": "LineUp",
+  "name": "Queuely",
+  "short_name": "Queuely",
   "description": "Book barbers, braiders, hairdressers, nail and lash techs across Jamaica.",
   "id": "/",
   "start_url": "/?source=app#home",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F6F5F1",
+  "background_color": "#071816",
   "theme_color": "#F6F5F1",
   "categories": [
     "lifestyle",

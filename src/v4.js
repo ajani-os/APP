@@ -27,6 +27,9 @@ const V4I={
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>'};
 const XI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const PIN='<svg class="pin" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z"/><circle cx="12" cy="9" r="2.6"/></svg>';
+const WORDPATH=/*WORDMARK*/''/*END*/;
+const MARK=(h=28)=>`<img class="bmark" src="/brand/mark.svg" alt="" width="${Math.round(h*238/228)}" height="${h}">`;
+const WORD=(h=22)=>WORDPATH?`<svg class="bword" viewBox="270 38 662 172" height="${h}" width="${Math.round(h*662/172)}" fill="currentColor" role="img" aria-label="${esc(BRAND.name)}"><path d="${WORDPATH}"/></svg>`:`<b>${esc(BRAND.name)}</b>`;
 const sv18=(s,w=18)=>s.replace('<svg','<svg width="'+w+'" height="'+w+'"');
 
 /* ---------- Light / dark / system ---------- */
@@ -95,7 +98,7 @@ function installCard(kind){
   if(standalone()||LS.get('lineup.hideinstall',0)>Date.now())return '';
   const btn=deferredInstall?`<button class="pri" id="doinstall">Install free</button>`:`<button class="pri" data-vhowinstall>${isIOS()?'Show me how':'How to install'}</button>`;
   return `<div class="getapp${kind==='slim'?' slim':''}"><button class="x" id="hideinstall" aria-label="Not now">${XI}</button>
-   <div class="ga-top"><div class="ga-icon"><i>${esc(BRAND.name[0]||'')}</i></div><div><b>Put ${esc(BRAND.name)} on your phone</b><span>Free. No app store needed.</span></div></div>
+   <div class="ga-top"><div class="ga-icon"><img src="/icons/icon-192.png" alt=""></div><div><b>Put ${esc(BRAND.name)} on your phone</b><span>Free. No app store needed.</span></div></div>
    <ul class="ga-list"><li>${sv18(I2.clock)}<span>Get reminded before appointments</span></li><li>${sv18(I2.chat)}<span>Message your stylist and send photos</span></li></ul>
    <div class="ga-foot">${btn}</div></div>`;
 }
@@ -103,7 +106,7 @@ function howInstall(){
   const ios=isIOS();
   const steps=ios?[[V4I.share,'Tap the Share button','At the bottom of Safari (or top right on iPad).'],[V4I.plus,'Tap "Add to Home Screen"','Scroll down the list a little to find it.'],[V4I.check,'Tap "Add"','The '+BRAND.name+' icon appears on your home screen.']]
    :[[IC.more.replace('<svg','<svg style="transform:rotate(90deg)"'),'Open your browser menu','The three dots at the top right in Chrome.'],[V4I.phone,'Tap "Install app" or "Add to Home screen"','The wording depends on your phone.'],[V4I.check,'Confirm','The '+BRAND.name+' icon appears with your other apps.']];
-  vsheet(`<div class="ga-icon big"><i>${esc(BRAND.name[0]||'')}</i></div><h2 class="center">Add ${esc(BRAND.name)} to your home screen</h2>
+  vsheet(`<div class="ga-icon big"><img src="/icons/icon-192.png" alt=""></div><h2 class="center">Add ${esc(BRAND.name)} to your home screen</h2>
    <ol class="howlist">${steps.map(([i,t,s],n)=>`<li><span class="hn">${n+1}</span><span class="hi">${sv18(i,22)}</span><div><b>${t}</b><small>${s}</small></div></li>`).join('')}</ol>
    ${ios&&!/safari/i.test(navigator.userAgent)||/crios|fxios/i.test(navigator.userAgent)?'<p class="note small center">On iPhone this works in Safari. Open this page in Safari first.</p>':''}
    <button class="pri wide" data-vclose>Got it</button>`);
@@ -139,7 +142,7 @@ async function accountView(){
 J.kind=J.kind||'shop';
 const JSTEPS=['Get started','About you','Where to find you','Services','Hours'];
 function join(){
-  if(!S.session){UI.authNext='#join';app.innerHTML=`<section class="view wrap"><div class="onb-intro"><div class="ga-icon big"><i>${esc(BRAND.name[0]||'')}</i></div><h1>Open your business on ${esc(BRAND.name)}.</h1><p class="lead">Create your free account first. Then set up takes about 3 minutes, and your first 7 days are free.</p><a class="btn pri wide" href="#signup">Create account</a><a class="btn wide" href="#signin" style="margin-top:10px">I already have an account</a></div></section>`;return}
+  if(!S.session){UI.authNext='#join';app.innerHTML=`<section class="view wrap"><div class="onb-intro"><div class="ga-icon big"><img src="/icons/icon-192.png" alt=""></div><h1>Open your business on ${esc(BRAND.name)}.</h1><p class="lead">Create your free account first. Then set up takes about 3 minutes, and your first 7 days are free.</p><a class="btn pri wide" href="#signup">Create account</a><a class="btn wide" href="#signin" style="margin-top:10px">I already have an account</a></div></section>`;return}
   if(S.shops?.length&&!UI.another){location.hash='#dashboard';return}
   if(!J.name&&S.profile?.full_name)J.name=S.profile.full_name;if(!J.phone&&S.profile?.phone)J.phone=S.profile.phone;
   const ref=new URLSearchParams(location.search).get('ref');if(ref&&!J.ref)J.ref=ref;

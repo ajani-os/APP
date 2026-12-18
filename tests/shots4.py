@@ -13,6 +13,9 @@ async def main():
       async def handle(route):
         u=route.request.url
         if u.endswith('/mock.js'):await route.fulfill(body=mock,content_type='text/javascript')
+        elif u.startswith('https://app.test/brand/') or u.startswith('https://app.test/icons/'):
+          import os;p='../dist'+u.split('app.test',1)[1].split('?')[0]
+          await route.fulfill(path=p) if os.path.exists(p) else await route.fulfill(status=404,body='')
         elif u.startswith('https://app.test'):await route.fulfill(body=html,content_type='text/html')
         else:await route.fulfill(status=404,body='')
       await pg.route('**/*',handle)
@@ -36,6 +39,8 @@ async def main():
     pg=await page(True,False,"window.__noShop=1")
     await pg.goto('https://app.test/#join');await pg.wait_for_timeout(800);await shot(pg,'14-join-1')
     await pg.click('[data-jkind="shop"]');await pg.fill('#j-shop','Fresh Cuts Studio');await pg.fill('#j-name','Dwayne');await shot(pg,'15-join-2')
+    pg=await page(False,False,"localStorage.removeItem('lineup.welcomed')")
+    await pg.goto('https://app.test/#home');await pg.wait_for_timeout(800);await shot(pg,'00-welcome')
     pg=await page(False)
     await pg.goto('https://app.test/#signup');await pg.wait_for_timeout(700);await shot(pg,'18-signup')
     await pg.goto('https://app.test/#explore');await pg.wait_for_timeout(900);await shot(pg,'19-explore')

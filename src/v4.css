@@ -242,3 +242,10 @@ svg.pin{vertical-align:-3px;margin-right:6px;flex:none}
 .ga-top{padding-right:34px}
 .calopts>button{justify-content:flex-start}
 .upkind button{white-space:nowrap}
+/* Queuely brand */
+.logo{display:inline-flex;align-items:center}.logo .bmark{display:block;height:30px;width:auto}
+.bmark{display:inline-block;flex:none}
+.bword{display:block;color:var(--ink)}
+.wlogo{display:flex;align-items:center;gap:10px}
+.ga-icon{background:none!important;box-shadow:0 6px 16px rgba(0,0,0,.18);overflow:hidden;padding:0!important;border:0!important}
+.ga-icon img{width:100%;height:100%;display:block}

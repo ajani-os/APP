@@ -1,6 +1,6 @@
 // LineUp service worker: makes the app open fast and work as an installed app.
 // Live data (bookings, slots) always comes from the network and is never cached.
-const VERSION='app-v4';
+const VERSION='app-v5';
 const SHELL=['/','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png'];
 const CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll([...SHELL,CDN]).catch(()=>c.addAll(SHELL))));self.skipWaiting()});

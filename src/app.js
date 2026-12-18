@@ -476,7 +476,7 @@ const PRO_MAP={home:'dash',insights:'dash',today:'cal',availability:'more',inbox
 const PRO_TITLES={home:'Dashboard',today:'Calendar',inbox:'Inbox',availability:'Hours and time off',insights:'Dashboard',more:'More',services:'Services',profile:'Profile and shop',plan:'Your plan',team:'Team'};
 function rootOf(h){if(h.startsWith('b-')||h.startsWith('s-')||h==='pricing'||h==='join')return 'explore';if(h.startsWith('g-'))return 'bookings';if(h.startsWith('t-')||h.startsWith('q-')||h.startsWith('quote-'))return S.mode==='pro'&&h.startsWith('t-')?'dashboard':'inbox';if(ROOTS[h])return h;if(h==='dashboard')return 'dashboard';if(h==='welcome')return 'home';return 'account'}
 function bar(title,{back=false,trail=''}={}){
-  document.getElementById('appbar').style.display='';document.getElementById('appbar').innerHTML=`<div class="ab-lead">${back?`<button class="ab-back" id="goback" aria-label="Back">${IC.back}<span>Back</span></button>`:`<a class="logo" href="#home" aria-label="${esc(BRAND.name)} home"><i>${esc(BRAND.name[0]||'')}</i></a>`}</div>
+  document.getElementById('appbar').style.display='';document.getElementById('appbar').innerHTML=`<div class="ab-lead">${back?`<button class="ab-back" id="goback" aria-label="Back">${IC.back}<span>Back</span></button>`:`<a class="logo" href="#home" aria-label="${esc(BRAND.name)} home">${MARK()}</a>`}</div>
    <div class="ab-title" id="abtitle">${esc(title)}</div><div class="ab-trail">${trail}</div>`;
 }
 function tabbar(h){
@@ -508,7 +508,7 @@ function shellFor(h){
 function welcome(){
   document.body.classList.add('nochrome');
   app.innerHTML=`<section class="view wrap"><div class="welcome">
-   <div class="row"><span class="mark-logo">${esc(BRAND.name[0]||'')}</span><b style="font-size:19px;font-weight:500">${esc(BRAND.name)}</b></div>
+   <div class="row wlogo">${MARK(34)}${WORD(26)}</div>
    <h1>See who's free.<br><span class="hl">Book</span> them.</h1>
    <p class="sub">Barbers, braiders, locticians, nail and lash techs in Jamaica. See the price and the wait before you leave home.</p>
    <div class="wpills"><span>${CAT_IC.barber.replace('<svg','<svg width="18" height="18"')}Barbers</span><span>${CAT_IC.braids.replace('<svg','<svg width="18" height="18"')}Braids</span><span>${CAT_IC.nails.replace('<svg','<svg width="18" height="18"')}Nails</span><span>${CAT_IC.lashes.replace('<svg','<svg width="18" height="18"')}Lashes</span></div>
