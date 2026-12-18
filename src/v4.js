@@ -25,6 +25,8 @@ const V4I={
  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg>',
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>'};
+const XI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const PIN='<svg class="pin" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z"/><circle cx="12" cy="9" r="2.6"/></svg>';
 const sv18=(s,w=18)=>s.replace('<svg','<svg width="'+w+'" height="'+w+'"');
 
 /* ---------- Light / dark / system ---------- */
@@ -44,7 +46,7 @@ applyTheme();
 /* ---------- Generic bottom sheet (used for every pop-up: one card, one main button) ---------- */
 function vsheet(html,cls=''){
   closeV();const d=document.createElement('div');d.className='vs '+cls;
-  d.innerHTML=`<div class="vs-bg" data-vclose></div><div class="vs-card" role="dialog" aria-modal="true"><div class="grab"></div><button class="vs-x" data-vclose aria-label="Close">✕</button><div class="vs-in">${html}</div></div>`;
+  d.innerHTML=`<div class="vs-bg" data-vclose></div><div class="vs-card" role="dialog" aria-modal="true"><div class="grab"></div><button class="vs-x" data-vclose aria-label="Close">${XI}</button><div class="vs-in">${html}</div></div>`;
   document.body.appendChild(d);document.body.classList.add('sheet-open');requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('open')));buzz();return d;
 }
 function closeV(){document.querySelectorAll('.vs').forEach(x=>x.remove());if(!document.getElementById('bsheet')?.classList.contains('open'))document.body.classList.remove('sheet-open')}
@@ -92,10 +94,10 @@ async function setStatus(v,minArg,btn){
 function installCard(kind){
   if(standalone()||LS.get('lineup.hideinstall',0)>Date.now())return '';
   const btn=deferredInstall?`<button class="pri" id="doinstall">Install free</button>`:`<button class="pri" data-vhowinstall>${isIOS()?'Show me how':'How to install'}</button>`;
-  return `<div class="getapp${kind==='slim'?' slim':''}"><button class="x" id="hideinstall" aria-label="Not now">✕</button>
-   <div class="ga-top"><div class="ga-icon"><i>${esc(BRAND.name[0]||'')}</i></div><div><b>Get the ${esc(BRAND.name)} app</b><span>Free · Takes 10 seconds · No app store</span></div></div>
-   <ul class="ga-list"><li>${sv18(I2.clock)}<span>Reminders before every appointment</span></li><li>${sv18(V4I.bolt)}<span>Book again in one tap</span></li><li>${sv18(I2.chat)}<span>Message your stylist and send photos</span></li></ul>
-   <div class="ga-foot">${btn}<span class="note small">Opens full screen, like any app</span></div></div>`;
+  return `<div class="getapp${kind==='slim'?' slim':''}"><button class="x" id="hideinstall" aria-label="Not now">${XI}</button>
+   <div class="ga-top"><div class="ga-icon"><i>${esc(BRAND.name[0]||'')}</i></div><div><b>Put ${esc(BRAND.name)} on your phone</b><span>Free. No app store needed.</span></div></div>
+   <ul class="ga-list"><li>${sv18(I2.clock)}<span>Get reminded before appointments</span></li><li>${sv18(I2.chat)}<span>Message your stylist and send photos</span></li></ul>
+   <div class="ga-foot">${btn}</div></div>`;
 }
 function howInstall(){
   const ios=isIOS();
@@ -110,26 +112,24 @@ function howInstall(){
 /* ---------- Account (Profile tab) ---------- */
 async function accountView(){
   const legalRows=`<a class="rowlink" href="#pricing"><span><b>Pricing for businesses</b></span>${IC.chev}</a><a class="rowlink" href="#privacy"><span><b>Privacy</b></span>${IC.chev}</a><a class="rowlink" href="#terms"><span><b>Terms</b></span>${IC.chev}</a>`;
-  const bizCard=`<div class="bizcard"><span class="eyebrow">For salons, barbers and beauty pros</span><h2>Run your business on ${esc(BRAND.name)}.</h2>
-    <ul><li>${V4I.check}Bookings, calendar and live queue</li><li>${V4I.check}Your whole team, each with a login</li><li>${V4I.check}Dashboard, messages and photo quotes</li></ul>
-    <div class="row"><a class="btn pri" href="#join">Start 7-day free trial</a><a class="btn ghost" href="#jointeam">Join my team</a></div><span class="note small">Then ${usd(PRICE.month)}/month. No commission on your bookings.</span></div>`;
+  const bizCard=`<div class="group" style="margin-top:22px"><a class="rowlink" href="#join"><span class="mic">${sv18(V4I.shop,20)}</span><span><b>Do hair, nails or lashes?</b><span class="note small">List your business on ${esc(BRAND.name)}</span></span>${IC.chev}</a><a class="rowlink" href="#jointeam"><span class="mic">${sv18(V4I.key,20)}</span><span><b>Join the shop you work at</b><span class="note small">Use the code from your shop owner</span></span>${IC.chev}</a></div>`;
   const looks=`<h2 class="sh">Appearance</h2>${themeSeg()}`;
   if(!S.session){
     app.innerHTML=`<section class="view wrap"><div class="signcard"><h2>Sign in to ${esc(BRAND.name)}</h2><p class="note">Keep your bookings in one place, save your favourite pros and message them.</p><div class="row"><a class="btn pri" href="#signin">Sign in</a><a class="btn" href="#signup">Create account</a></div></div>
-     <div data-install-slot="card">${installCard('card')}</div>${bizCard}${looks}
+     <div data-install-slot="card">${installCard('card')}</div>${looks}${bizCard}
      <h2 class="sh">About</h2><div class="group">${legalRows}</div><p class="note center" style="margin-top:24px">${esc(BRAND.name)} · Made in Jamaica</p></section>`;return;
   }
   const pr=S.profile||{};
   app.innerHTML=`<section class="view wrap">
    <div class="me-card"><span class="av">${avatar(pr.full_name||S.session.user.email,pr.photo_url,uid())}</span><div><b>${esc(pr.full_name||'Your account')}</b><span class="note small">${esc(S.session.user.email)}</span></div></div>
    <div data-install-slot="card">${installCard('card')}</div>
-   ${S.shops?.length?`<a class="rowlink pro" href="#dashboard"><span class="ic">${IC.dash}</span><span><b>Business mode</b><span class="note small">${esc(S.shops.map(x=>x.shop.name).join(', '))}</span></span>${IC.chev}</a>`:bizCard}
+   ${S.shops?.length?`<a class="rowlink pro" href="#dashboard"><span class="ic">${IC.dash}</span><span><b>Business mode</b><span class="note small">${esc(S.shops.map(x=>x.shop.name).join(', '))}</span></span>${IC.chev}</a>`:''}
    <h2 class="sh">Your details</h2><div class="box" style="margin-top:0"><div class="two"><div><label for="s-name" style="margin-top:0">Full name</label><input id="s-name" value="${esc(pr.full_name||'')}" autocomplete="name"></div><div><label for="s-phone" style="margin-top:0">WhatsApp number</label><input id="s-phone" inputmode="tel" value="${esc(pr.phone||'')}" autocomplete="tel"></div>
     <div><label for="s-area">Your area</label><select id="s-area"><option value="">Not set</option>${AREAS.map(a=>`<option ${pr.home_area===a?'selected':''}>${a}</option>`).join('')}</select></div></div>
     <button class="pri" id="saveme" style="margin-top:16px">Save</button></div>
    ${looks}
    <h2 class="sh">Notifications</h2><div class="box" style="margin-top:0;padding-block:6px">${[['notif_reminders','Booking reminders','Before each booking'],['notif_due_cut','Time to rebook','A nudge when you\'re usually due, at most once a cycle'],['notif_open_chair','Open slot alerts','When a pro you saved has a gap today'],['notif_marketing','News and offers','Off unless you turn it on']].map(([k,l,s])=>`<div class="setrow"><div><b>${l}</b><span class="note">${s}</span></div><label class="sw"><input type="checkbox" data-pref="${k}" ${pr[k]?'checked':''} aria-label="${l}"><span></span></label></div>`).join('')}</div>
-   ${S.shops?.length?'':`<div class="group" style="margin-top:22px"><a class="rowlink" href="#jointeam"><span><b>Have a team invite code?</b><span class="note small">Join the shop you work at</span></span>${IC.chev}</a></div>`}
+   ${S.shops?.length?'':bizCard}
    <h2 class="sh">About</h2><div class="group">${legalRows}</div>
    <h2 class="sh">Your data</h2><div class="group"><button class="rowlink" id="export"><span><b>Download my data</b></span>${IC.chev}</button><button class="rowlink" id="signout"><span><b>Sign out</b></span></button><button class="rowlink" id="delacct"><span><b style="color:var(--warn)">Delete my account</b></span></button></div>
    <p class="note center" style="margin-top:24px">${esc(BRAND.name)} · Made in Jamaica</p></section>`;
@@ -153,7 +153,7 @@ function jbody(){
   document.getElementById('jbar').style.width=(st/5*100)+'%';document.getElementById('jlbl').textContent=`Step ${st} of 5 · ${JSTEPS[st-1]}`;
   document.querySelector('.onb .side').style.display=st===1?'none':'';
   const solo=J.kind==='solo';
-  if(st===1)el.innerHTML=`<h1 class="onb-h">How do you work?</h1><p class="lead">This sets up the right tools for you. You can add a team later.</p>
+  if(st===1)el.innerHTML=`<h1 class="onb-h">How do you work?</h1><p class="lead">You can add a team later.</p>
     <div class="kindlist">
      <button class="kindopt" data-jkind="shop" aria-pressed="${J.kind==='shop'}"><i>${V4I.shop}</i><span><b>I own a shop or salon</b><small>Add your team. Each person gets their own calendar and login.</small></span></button>
      <button class="kindopt" data-jkind="solo" aria-pressed="${J.kind==='solo'}"><i>${V4I.me}</i><span><b>I work for myself</b><small>From home, a rented chair, or I go to clients.</small></span></button>
@@ -166,7 +166,7 @@ function jbody(){
     <label for="j-phone">WhatsApp number</label><input id="j-phone" data-j="phone" inputmode="tel" value="${esc(J.phone)}" placeholder="876 555 0123">
     <label for="j-area">Area</label><select id="j-area" data-j="area"><option value="">Pick your area</option>${AREAS.map(a=>`<option ${a===J.area?'selected':''}>${a}</option>`).join('')}</select>
     <label for="j-addr">Address <span class="note">(optional)</span></label><input id="j-addr" data-j="addr" value="${esc(J.addr)}" placeholder="Shop 6, Papine Square">
-    <div class="row" style="margin-top:12px"><button type="button" class="mini" id="jloc">${J.lat?'📍 Location saved':'📍 Use my location'}</button><span class="note small" id="jlocmsg">Helps people nearby find you.</span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="mini" id="jloc">${PIN}${J.lat?'Location saved':'Use my location'}</button><span class="note small" id="jlocmsg">Helps people nearby find you.</span></div>
     <div class="setrow"><div><b>I also go to clients</b><span class="note">House calls, hotels and events</span></div><label class="sw"><input type="checkbox" id="j-mobile" ${J.mobile?'checked':''} aria-label="I also go to clients"><span></span></label></div>
     <label for="j-ref">Referral code <span class="note">(optional)</span></label><input id="j-ref" data-j="ref" value="${esc(J.ref)}" placeholder="From the shop that sent you" style="text-transform:uppercase">`;
   if(st===4)el.innerHTML=`<h1 class="onb-h">Your services and prices</h1><p class="lead">We filled in common ones for ${esc((CATS.find(c=>c[0]===J.cat)||['',''])[1].toLowerCase())}. Edit, remove or add your own. Add length and size options later.</p>${SVH}<div id="svs">${svRow(J.services)}</div><button type="button" id="addsv" class="mini" style="margin-top:10px">+ Add a service</button>`;
@@ -331,6 +331,7 @@ function pMore(){
   const plan=S.tier!=='pro'?'Trial ended · Subscribe to stay listed':trial?`Free trial · ${Math.max(0,Math.ceil((new Date(sh.trial_ends)-Date.now())/864e5))} days left`:'Pro · Active';
   return `${owner?`<button class="plancard" data-tab="plan"><span>${sv18(V4I.crown,22)}</span><span><b>${esc(BRAND.name)} Pro</b><small>${plan}</small></span>${IC.chev}</button>`:''}
    <h2 class="sh">Business</h2><div class="group">${row('services',IC.bookings,'Services and prices',S.services.filter(s=>s.active).length+' on your menu')}${row('team',V4I.users,'Team',S.staff.filter(s=>s.active).length+' member'+(S.staff.length===1?'':'s')+' · invites and logins')}${row('availability',IC.schedule,'Hours and time off','Working days, breaks, days away')}${row('profile',V4I.star,'Profile and shop','Photos, verified badge, On-Time Promise')}</div>
+   <h2 class="sh">Calendar</h2><div class="group"><button class="rowlink" data-vsync><span class="mic">${sv18(IC.bookings,20)}</span><span><b>Sync to my phone's calendar</b><span class="note small">Google, Apple or Outlook</span></span>${IC.chev}</button></div>
    <h2 class="sh">Get more clients</h2><div class="group"><button class="rowlink" data-vqr><span class="mic">${sv18(V4I.qr,20)}</span><span><b>QR poster for your shop</b><span class="note small">Print it. Clients scan and book.</span></span>${IC.chev}</button><button class="rowlink" id="copyshop"><span class="mic">${sv18(V4I.share,20)}</span><span><b>Copy booking link</b><span class="note small">${esc(shopLink(sh.slug))}</span></span></button><a class="rowlink" href="/b/${esc(sh.slug)}" target="_blank" rel="noopener"><span class="mic">${sv18(IC.explore,20)}</span><span><b>See my page as clients do</b></span>${IC.chev}</a></div>
    ${S.shops.length>1?`<h2 class="sh">Switch business</h2><select id="shopsel" aria-label="Switch business">${S.shops.map(x=>`<option value="${x.shop.id}" ${x.shop.id===sh.id?'selected':''}>${esc(x.shop.name)}</option>`).join('')}</select>`:''}
    <h2 class="sh">Appearance</h2>${themeSeg()}
@@ -344,7 +345,7 @@ async function pPlan(){
   const code=await rpc('my_referral_code',{p_business:sh.id}).catch(()=>null);UI.refcode=code;
   const mo=f?PRICE.founding:PRICE.month,y=f?+(PRICE.founding*10).toFixed(2):PRICE.year;
   const st=B.tier!=='pro'?'<span class="pl-st warn">Trial ended</span>':B.status==='trialing'?`<span class="pl-st">${B.days_left} day${B.days_left===1?'':'s'} left in your trial</span>`:'<span class="pl-st ok">Active</span>';
-  return `<div class="planhero">${st}<h1>Everything your business needs. One price.</h1><p>No commission. No per-booking fees. Your whole team included.</p>
+  return `<div class="planhero">${st}<h1>One plan for your whole business.</h1><p>No commission and no booking fees. Everyone on your team is included.</p>
     <div class="cycle" role="group"><button data-vcycle="month" aria-pressed="${!yr}">Monthly</button><button data-vcycle="year" aria-pressed="${yr}">Yearly <em>2 months free</em></button></div>
     <div class="pl-price">${f&&!yr?`<s>${usd(PRICE.month)}</s>`:''}<b>${usd(yr?y:mo)}</b><span>/${yr?'year':'month'}</span></div>
     ${f?`<span class="founding">${sv18(V4I.star,14)} Founding shop price, locked in for life</span>`:''}
@@ -398,7 +399,7 @@ async function qrPoster(){
 
 /* ---------- Public pricing page ---------- */
 function pricing(){
-  app.innerHTML=`<section class="view wrap"><div class="planhero" style="margin-top:4px"><span class="pl-st">For salons, barbers and beauty pros</span><h1>One plan. Everything included.</h1><p>Clients book free. You pay one flat price and keep every dollar of your service.</p>
+  app.innerHTML=`<section class="view wrap"><div class="planhero" style="margin-top:4px"><span class="pl-st">For salons, barbers and beauty pros</span><h1>One plan for your whole business.</h1><p>Clients book for free. You pay one flat price and keep what you charge.</p>
     <div class="pl-price"><b>${usd(PRICE.month)}</b><span>/month</span></div><span class="founding">${sv18(V4I.star,14)} First 50 businesses: ${usd(PRICE.founding)}/month for life</span>
     <a class="btn pri wide" href="#join">Start your 7-day free trial</a><span class="note small" style="display:block;margin-top:8px;color:rgba(255,255,255,.8)">No card needed to start.</span></div>
    <h2 class="sh">What's included</h2><div class="featgrid">${FEATS.map(([i,t])=>`<div><i>${sv18(i,20)}</i><span>${t}</span></div>`).join('')}</div>
@@ -417,7 +418,7 @@ async function bookPanel(staffId,reveal){
      <div class="ticket"><div class="tk-who"><span class="av">${avatar(s.display_name,s.photo_url,s.id)}</span><div><b>${esc(s.display_name)}</b><span class="note small">${esc(b.name)}</span></div></div>
       <div class="tk-row"><span>When</span><b>${esc(dayLabel(ymd(a.starts_at)))}, ${tl(a.starts_at)}</b></div><div class="tk-row"><span>Service</span><b>${esc(a.service)}</b></div><div class="tk-row"><span>Time needed</span><b>${dLabel(a.duration_min)}</b></div>
       <div class="tk-row tot2"><span>Price (locked)</span><b>${money(a.price_jmd)}</b></div><div class="tk-row"><span>Where</span><b>${esc([b.address,b.area].filter(Boolean).join(', ')||'Ask the shop')}</b></div></div>
-     <div class="bactions"><button id="addcal">${sv18(IC.bookings,20)}<span>Calendar</span></button><a href="${esc(mapUrl(b))}" target="_blank" rel="noopener">${sv18(IC.explore,20)}<span>Directions</span></a>${S.session?`<button id="msgpro" data-biz="${esc(b.id)}">${sv18(I2.chat,20)}<span>Message</span></button>`:''}</div>
+     <div class="bactions"><button data-vaddcal>${sv18(IC.bookings,20)}<span>Calendar</span></button><a href="${esc(mapUrl(b))}" target="_blank" rel="noopener">${sv18(IC.explore,20)}<span>Directions</span></a>${S.session?`<button id="msgpro" data-biz="${esc(b.id)}">${sv18(I2.chat,20)}<span>Message</span></button>`:''}</div>
      <div style="text-align:left">${prepList(sv?.prep)}${b.deposit_note?`<div class="banner">${esc(b.deposit_note)}</div>`:''}</div>
      ${a.token?`<p class="note small">Save your booking link to change or cancel: <a href="#g-${esc(a.token)}">open it</a>. It's also kept on this phone.</p><a class="btn wide" href="#signup">Create a free account to track bookings</a>`:`<a class="btn wide" href="#bookings">View my bookings</a>`}
      <button class="wide ghostb" id="again">Book another time</button></div>`;return;
@@ -430,7 +431,7 @@ async function bookPanel(staffId,reveal){
   const stv=effStatus(s),late=P.wait.running_late_min||0;
   const head=`<div class="bhead"><span class="av">${avatar(s.display_name,s.photo_url,s.id)}</span><div><b>${esc(s.display_name)}</b><span class="note small">${stDot(late?'busy':stv)}${esc(statusTxt(P.wait.waiting,late,stv,P.openNow,s.status_until))}</span></div></div>
    ${P.team.length>1&&!R?`<div class="whorow">${P.team.map(x=>`<a href="#b-${esc(x.id)}" class="${x.id===s.id?'on':''}" data-vswitch="${esc(x.id)}"><span class="av">${avatar(x.display_name,x.photo_url,x.id)}</span><small>${esc(firstName(x.display_name))}</small></a>`).join('')}</div>`:''}
-   <div class="bsteps">${['Service','Time','Confirm'].map((n,i)=>`<button data-bstep="${i+1}" class="${BK.step===i+1?'on':BK.step>i+1?'dn':''}" ${i+1>BK.step||(R&&i===0)?'disabled':''}><i>${BK.step>i+1?'✓':i+1}</i>${n}</button>`).join('')}</div>
+   <div class="bsteps">${['Service','Time','Confirm'].map((n,i)=>`<button data-bstep="${i+1}" class="${BK.step===i+1?'on':BK.step>i+1?'dn':''}" ${i+1>BK.step||(R&&i===0)?'disabled':''}><i>${BK.step>i+1?V4I.check.replace('width="18" height="18"','width="12" height="12"'):i+1}</i>${n}</button>`).join('')}</div>
    ${R?`<div class="banner" style="margin:10px 0">Changing your ${esc(R.service)} on ${esc(when(R.starts_at))}. <button class="mini" id="stopres" style="margin-left:6px">Keep current time</button></div>`:''}`;
   const foot=(l1,l2,btn)=>`<div class="bfoot"><div><b>${l1}</b><span class="note small">${l2}</span></div>${btn}</div>`;
   if(BK.step===1){
@@ -569,3 +570,73 @@ document.addEventListener('click',async e=>{
   }catch(x){toast(x.message||'Something went wrong. Try again.');if(t.querySelector?.('.spin'))busy(t,false)}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
+
+/* ---------- Sign in: Google, Microsoft, Facebook, email. Pick "book" or "business" when signing up ---------- */
+const OAUTH={google:['Google','<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>'],
+ azure:['Microsoft','<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="#F25022" d="M1 1h10.5v10.5H1z"/><path fill="#7FBA00" d="M12.5 1H23v10.5H12.5z"/><path fill="#00A4EF" d="M1 12.5h10.5V23H1z"/><path fill="#FFB900" d="M12.5 12.5H23V23H12.5z"/></svg>'],
+ facebook:['Facebook','<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M15.4 15.5l.5-3.5h-3.3V9.8c0-1 .5-1.9 2-1.9h1.5v-3s-1.4-.2-2.7-.2c-2.8 0-4.6 1.7-4.6 4.7V12H5.7v3.5h3.1V24a12.4 12.4 0 0 0 3.8 0v-8.5z"/></svg>']};
+let PROVIDERS=null;
+async function providers(){if(PROVIDERS)return PROVIDERS;try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}});PROVIDERS=(await r.json()).external||{}}catch(e){PROVIDERS={}}return PROVIDERS}
+function authView(mode){
+  if(S.session){location.hash=UI.authNext||'#account';return}
+  UI.authMode=mode;const up=mode==='signup',biz=UI.upkind==='biz'||/join/.test(UI.authNext||'');
+  app.innerHTML=`<section class="view wrap"><div class="auth"><h1>${up?'Create your account':'Welcome back'}</h1><p class="lead">${up?(biz?'Set up your business after this. Your first 7 days are free.':'Keep your bookings in one place and message your pros.'):'Sign in to see your bookings and your business.'}</p>
+   ${up?`<div class="seg upkind" role="group" aria-label="I'm here to"><button type="button" data-upkind="client" aria-pressed="${!biz}">I'm booking</button><button type="button" data-upkind="biz" aria-pressed="${biz}">I run a business</button></div>`:''}
+   <div class="oauth">${Object.entries(OAUTH).map(([k,[n,i]])=>`<button type="button" class="oabtn" data-oauth="${k}">${i}<span>Continue with ${n}</span></button>`).join('')}</div>
+   <div class="or">or use email</div>
+   <form class="form" id="authf" novalidate>
+   ${up?`<label for="u-name" style="margin-top:0">Full name</label><input id="u-name" autocomplete="name" placeholder="Your name" required>
+   <label for="u-phone">WhatsApp number</label><input id="u-phone" inputmode="tel" autocomplete="tel" placeholder="876 555 0123">`:''}
+   <label for="u-email" ${up?'':'style="margin-top:0"'}>Email</label><input id="u-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+   <label for="u-pass">Password</label><input id="u-pass" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'At least 6 characters':''}" required>
+   ${up?`<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px"><input type="checkbox" id="u-terms" style="width:22px;min-height:22px;margin-top:2px"> <span class="note">I agree to the <a href="#terms" target="_blank">terms</a> and <a href="#privacy" target="_blank">privacy policy</a>.</span></label>`:''}
+   <button class="pri wide" type="submit" id="authgo">${up?'Create account':'Sign in'}</button><p class="err" id="uerr" role="alert"></p>
+   ${up?'':'<button type="button" id="forgot" style="border:0;color:var(--blue);margin-top:4px">Forgot password?</button>'}
+   ${up?'<a class="btn wide" href="#signin" style="margin-top:14px">I already have an account</a>':'<a class="btn wide" href="#signup" style="margin-top:14px">Create an account</a>'}
+   ${biz?'':'<p class="note center" style="margin-top:14px">You can also book as a guest without an account.</p>'}</form></div></section>`;
+  if(up&&biz&&!UI.authNext)UI.authNext='#join';
+}
+async function oauth(p,btn){
+  const P=await providers();
+  if(!P[p]){toast(OAUTH[p][0]+' sign-in is being switched on. Use email for now.');return}
+  if(UI.authNext)LS.set('lineup.next',UI.authNext);
+  busy(btn,true);
+  const {error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+'/',scopes:p==='azure'?'email openid profile':undefined}});
+  if(error){busy(btn,false);toast(nice(error.message))}
+}
+
+/* ---------- Calendars ---------- */
+const gstamp=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+function addCalSheet(a){
+  const start=a.starts_at,end=new Date(new Date(a.starts_at).getTime()+(a.duration_min||30)*6e4).toISOString();
+  const title=a.service+' with '+a.staff_name,loc=[a.business_name,a.address,a.area].filter(Boolean).join(', ');
+  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+gstamp(start)+'/'+gstamp(end)+'&location='+encodeURIComponent(loc)+'&details='+encodeURIComponent('Booked on '+BRAND.name);
+  const o='https://outlook.live.com/calendar/0/action/compose?subject='+encodeURIComponent(title)+'&startdt='+encodeURIComponent(start)+'&enddt='+encodeURIComponent(end)+'&location='+encodeURIComponent(loc);
+  UI.calA=a;
+  vsheet(`<h2>Add to your calendar</h2><p class="note">${esc(dayLabel(ymd(start)))}, ${tl(start)} · ${esc(a.service)}</p>
+   <div class="calopts"><a href="${esc(g)}" target="_blank" rel="noopener">${OAUTH.google[1]}<span>Google Calendar</span></a>
+   <button data-vics>${sv18(IC.bookings,20)}<span>iPhone or Apple Calendar</span></button>
+   <a href="${esc(o)}" target="_blank" rel="noopener">${OAUTH.azure[1]}<span>Outlook</span></a></div>`);
+}
+async function syncSheet(btn){
+  const me=S.staff.find(x=>x.id===chair());if(!me){toast('Pick a team member first.');return}
+  busy(btn,true);let t;try{t=await rpc('my_calendar_link',{p_staff:me.id,p_reset:false})}catch(e){toast(e.message);busy(btn,false);return}busy(btn,false);
+  const https=SB_URL+'/functions/v1/calendar-feed?t='+t,webcal=https.replace(/^https:/,'webcal:');
+  vsheet(`<h2>Sync to your calendar</h2><p class="note">${esc(firstName(me.display_name))}'s bookings show up in your phone's calendar and update on their own. New bookings, changes and cancellations all come through.</p>
+   <div class="calopts"><a href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}" target="_blank" rel="noopener">${OAUTH.google[1]}<span>Google Calendar<small>Updates every few hours</small></span></a>
+   <a href="${esc(webcal)}">${sv18(IC.bookings,20)}<span>iPhone or Apple Calendar<small>Updates about every 15 minutes</small></span></a>
+   <a href="https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(https)}&name=${encodeURIComponent(me.display_name+' bookings')}" target="_blank" rel="noopener">${OAUTH.azure[1]}<span>Outlook<small>Updates every few hours</small></span></a>
+   <button data-vcopy="${esc(https)}">${sv18(V4I.share,20)}<span>Copy the link<small>For any other calendar app</small></span></button></div>
+   <p class="note small">Keep this link private. Anyone with it can see the bookings. <button class="linkbtn" data-vcalreset>Make a new link</button> to stop the old one.</p>`);
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  try{
+  if(d.oauth){oauth(d.oauth,t);return}
+  if(d.upkind){UI.upkind=d.upkind;UI.authNext=d.upkind==='biz'?'#join':null;const keep={};['u-name','u-phone','u-email','u-pass'].forEach(k=>keep[k]=document.getElementById(k)?.value);authView('signup');Object.entries(keep).forEach(([k,v])=>{const el=document.getElementById(k);if(el&&v)el.value=v});return}
+  if(d.vaddcal!==undefined){const st=curStaff();if(st&&UI.bk[st]?.done)addCalSheet(UI.bk[st].done);return}
+  if(d.vics!==undefined){ics(UI.calA);closeV();return}
+  if(d.vsync!==undefined){syncSheet(t);return}
+  if(d.vcalreset!==undefined){const me=S.staff.find(x=>x.id===chair());await rpc('my_calendar_link',{p_staff:me.id,p_reset:true});toast('New link made. The old one has stopped working.');closeV();syncSheet();return}
+  }catch(x){toast(x.message||'Something went wrong. Try again.')}
+});

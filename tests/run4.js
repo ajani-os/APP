@@ -14,8 +14,8 @@ async function boot(session,hash='',pre=''){
 const ok=(c,m)=>{console.log(c?'ok  ':'FAIL:',m);if(!c)process.exitCode=1};
 (async()=>{
   let A=await boot(null);
-  ok(A.text().includes('the fair way')&&A.d.getElementById('getstarted'),'first open shows the welcome screen');
-  await A.click('#getstarted');ok(A.text().includes('Find the perfect stylist'),'Get started goes to marketplace home');
+  ok(A.text().includes("See who's free")&&A.d.getElementById('getstarted'),'first open shows the welcome screen');
+  await A.click('#getstarted');ok(A.text().includes("Who's free today?"),'Get started goes to marketplace home');
   ok(A.d.querySelectorAll('.cat').length===10,'10 categories');ok(A.d.querySelectorAll('#tabbar a').length===5,'5 tabs in the pill bar');
   await sleep(200);ok(A.d.querySelector('.bento2')&&A.text().includes('Verified'),'recommended bento card with verified');
   ok(A.text().includes('2 in the queue')||A.text().includes('2 waiting'),'live wait strip');
@@ -33,8 +33,10 @@ const ok=(c,m)=>{console.log(c?'ok  ':'FAIL:',m);if(!c)process.exitCode=1};
   ok(A.d.querySelector('.ticket')&&A.text().includes('J$12,500')&&A.text().includes('Bring 6 packs')&&A.text().includes('Free cancelling'),'step 3: ticket, prep and trust block');
   A.d.getElementById('cp').value='8765551234';await A.click('#confirm');await sleep(150);
   ok(A.w.CALLS.some(c=>c[1]==='book_as_guest'&&c[2].p_variant==='Waist, medium'),'guest booking sends option');ok(A.text().includes("You're booked")&&A.d.querySelector('.bactions'),'booked with action buttons');
-  await A.go('#account');await sleep(150);ok(A.d.querySelector('.bizcard')&&A.text().includes('7-day free trial'),'profile shows the business offer');
-  await A.click('[data-theme-set="dark"]');ok(A.w.document.documentElement.dataset.theme==='dark'&&A.w.localStorage.getItem('lineup.theme')==='"dark"','dark mode switch');
+  await A.go('#account');await sleep(150);ok(!A.d.querySelector('.bizcard')&&!A.text().includes('free trial')&&A.text().includes('List your business'),'clients see a quiet business link, no sales pitch');
+  await A.go('#signup');ok(A.d.querySelectorAll('[data-oauth]').length===3&&A.d.querySelector('[data-upkind]'),'sign up has Google, Microsoft, Facebook and a book/business choice');
+  await A.click('[data-upkind="biz"]');ok(A.text().includes('first 7 days are free'),'business sign-up mentions the trial');
+  await A.go('#account');await sleep(150);await A.click('[data-theme-set="dark"]');ok(A.w.document.documentElement.dataset.theme==='dark'&&A.w.localStorage.getItem('lineup.theme')==='"dark"','dark mode switch');
   await A.click('[data-theme-set="system"]');
   await A.go('#pricing');ok(A.text().includes('US$24.99')&&A.text().includes('7-day free trial'),'pricing shows one plan');
   await A.go('#s-demo-barbershop');await sleep(200);ok(A.text().includes("Who's in today")&&A.text().includes('Prices'),'shop page with team and prices');
@@ -68,6 +70,7 @@ const ok=(c,m)=>{console.log(c?'ok  ':'FAIL:',m);if(!c)process.exitCode=1};
   await B.click('[data-ptab="cal"]');await sleep(300);ok(B.text().includes('J$500 credit'),'calendar day view shows client credit');
   const st=B.d.querySelector('[data-start]');if(st){await B.click(st);ok(B.w.CALLS.some(c=>c[1]==='start_service'),'start service')}
   await B.click('[data-vcal="week"]');await sleep(250);ok(B.d.querySelectorAll('.wkstrip button').length===7&&B.d.querySelector('.wkappt'),'week view');
+  await B.click('[data-ptab="more"]');await sleep(150);await B.click('[data-vsync]');await sleep(150);ok(B.w.CALLS.some(c=>c[1]==='my_calendar_link')&&B.d.querySelector('.vs .calopts a[href*="calendar.google.com"]'),'calendar sync sheet with Google, Apple, Outlook');await B.click('.vs [data-vclose]');
   await B.click('[data-ptab="more"]');await sleep(150);await B.click('[data-tab="team"]');await sleep(200);ok(B.text().includes('Has login')&&B.d.querySelector('[data-vinvite="s2"]'),'team list with login status');
   await B.click('[data-vinvite="s2"]');await sleep(150);ok(B.d.querySelector('.vs .bigcode')&&B.w.CALLS.some(c=>c[1]==='create_staff_invite'&&c[2].p_staff==='s2'),'login invite code for a team member');
   await B.click('.vs [data-vclose]');

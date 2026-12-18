@@ -952,8 +952,7 @@ body.home .appbar{display:none}
 .stpill.wide{display:flex;width:100%;justify-content:flex-start;min-height:50px}.stpill.wide .note{margin-left:auto}
 
 /* get the app */
-.getapp{position:relative;background:linear-gradient(150deg,var(--teal),#16615D);color:#fff;border-radius:24px;padding:20px;margin:16px 0 6px;overflow:hidden}
-.getapp::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07)}
+.getapp{position:relative;background:var(--teal);color:#fff;border-radius:24px;padding:20px;margin:16px 0 6px;overflow:hidden}
 .getapp .x{position:absolute;top:12px;right:12px;width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:13px;z-index:1}
 .ga-top{display:flex;gap:14px;align-items:center}.ga-top b{display:block;font-size:19px;font-weight:500;letter-spacing:-.02em}.ga-top span{font-size:13.5px;opacity:.8}
 .ga-icon{width:56px;height:56px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.15)}
@@ -1067,14 +1066,13 @@ body.home .appbar{display:none}
 .wkappt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:10px 12px;margin-bottom:6px;min-height:58px}
 .wkappt .t{font-size:13.5px;color:var(--mute);width:62px;flex:none}.wkappt>span:nth-child(2){flex:1;display:flex;flex-direction:column;min-width:0}.wkappt small{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wkappt .p{font-weight:500;font-size:14px}
 .wkappt.s-pending{border-left-color:#E3A11B}.wkappt.s-done{opacity:.6}.wkappt.s-noshow{border-left-color:var(--coral);opacity:.6}
-.plancard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(150deg,var(--teal),#16615D);color:#fff;border:0;border-radius:22px;padding:16px 18px;min-height:76px}
+.plancard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--teal);color:#fff;border:0;border-radius:22px;padding:16px 18px;min-height:76px}
 .plancard>span:first-child{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center}.plancard>span:nth-child(2){flex:1;display:flex;flex-direction:column}.plancard b{font-weight:500;font-size:17px}.plancard small{opacity:.85}.plancard svg:last-child{width:18px}
 .mic{width:36px;height:36px;border-radius:11px;background:var(--tealsoft);color:var(--accent);display:grid;place-items:center;flex:none}
 .rowlink .mic+span{flex:1}
 
 /* plan / value pack */
-.planhero{background:linear-gradient(160deg,#1F8A84,#12524E);color:#fff;border-radius:28px;padding:22px 20px 20px;position:relative;overflow:hidden}
-.planhero::after{content:"";position:absolute;right:-80px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.06)}
+.planhero{background:#1C7A75;color:#fff;border-radius:28px;padding:22px 20px 20px;position:relative;overflow:hidden}
 .planhero h1{font-size:clamp(27px,7.4vw,36px);line-height:1.05;letter-spacing:-.04em;margin:12px 0 8px;color:#fff}.planhero p{color:rgba(255,255,255,.82);margin:0 0 16px}
 .pl-st{display:inline-block;font-size:13px;background:rgba(255,255,255,.16);border-radius:99px;padding:5px 12px}.pl-st.warn{background:#F7D9A8;color:#6B4404}.pl-st.ok{background:#CDEFE0;color:#145A3B}
 .cycle{display:inline-flex;background:rgba(0,0,0,.2);border-radius:99px;padding:4px;margin-bottom:14px}.cycle button{border:0;background:none;color:rgba(255,255,255,.85);min-height:38px;padding:0 14px;border-radius:99px;font-size:14px;font-weight:500}
@@ -1143,6 +1141,23 @@ body.home .appbar{display:none}
 .bhead .av,.whorow .av,.tmrow .av,.tk-who .av{display:block;border-radius:50%;overflow:hidden}
 .whorow .av{width:46px;height:46px}
 .ticket .tk-row b{min-width:0}
+
+/* v4.1 */
+.ga-foot{margin-top:18px}.getapp.slim .ga-foot{margin-top:20px}.ga-list{margin:18px 0 0}
+svg.pin{vertical-align:-3px;margin-right:6px;flex:none}
+.near,.locchip,#jloc,#bloc{display:inline-flex;align-items:center}
+.upkind{margin:18px 0 4px}
+.oauth{display:grid;gap:10px;margin-top:18px}
+.oabtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:16px;color:var(--ink)}
+.oabtn svg{flex:none}
+.calopts{display:grid;gap:8px;margin:16px 0 12px}
+.calopts>*{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--soft);border:0;border-radius:16px;padding:12px 16px;min-height:60px;color:var(--ink);text-decoration:none;font-weight:500;font-size:16px}
+.calopts span{display:flex;flex-direction:column}.calopts small{font-weight:400;color:var(--mute);font-size:13px}.calopts svg{color:var(--accent);flex:none}
+.linkbtn{border:0;background:none;padding:0;min-height:0;color:var(--accent-ink);font:inherit;text-decoration:underline}
+.bsteps i svg{display:block}
+.ga-top{padding-right:34px}
+.calopts>button{justify-content:flex-start}
+.upkind button{white-space:nowrap}
 </style>
 <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1150,7 +1165,7 @@ body.home .appbar{display:none}
 <script>
 {
 /* ============ Settings ============ */
-const BRAND=/*BRAND*/{"name": "LineUp", "tagline": "Book beauty, the fair way.", "supportEmail": "", "supportWhatsApp": ""}/*END*/;  // filled from brand.json when the app is built
+const BRAND=/*BRAND*/{"name": "LineUp", "tagline": "Barbers, hair, nails and more.", "supportEmail": "", "supportWhatsApp": ""}/*END*/;  // filled from brand.json when the app is built
 const SB_URL='https://munukhhnnvokwkkfdrue.supabase.co';
 const SB_KEY='sb_publishable_oB3EGMvQc69L00Ltl6pOGA_UrF-L233'; // publishable key: safe to be public. Never put a secret key here.
 const SUPPORT_WHATSAPP=BRAND.supportWhatsApp||''; // e.g. '18765550100'. Shown on the Plan tab for upgrades. Leave blank to hide.
@@ -1246,7 +1261,7 @@ function installCard_old(kind){
   if(standalone()||LS.get('lineup.hideinstall',0)>Date.now())return '';
   const how=deferredInstall?`<button class="pri mini" id="doinstall">Install</button>`:isIOS()?`<span class="note small">Tap <b>Share</b> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg> then <b>Add to Home Screen</b>.</span>`:'';
   if(!how)return '';
-  return `<div class="install${kind==='slim'?' slim':''}"><div class="ic-app"><i></i></div><div><b>Get the ${esc(BRAND.name)} app</b><span class="note small">Opens full screen from your home screen. No app store needed.</span></div>${how}<button class="x" id="hideinstall" aria-label="Not now">✕</button></div>`;
+  return `<div class="install${kind==='slim'?' slim':''}"><div class="ic-app"><i></i></div><div><b>Get the ${esc(BRAND.name)} app</b><span class="note small">Opens full screen from your home screen. No app store needed.</span></div>${how}<button class="x" id="hideinstall" aria-label="Not now">${XI}</button></div>`;
 }
 
 /* Home: personal section above the landing page */
@@ -1285,7 +1300,7 @@ function nearMe(btn){
   m.textContent='We use your location once, only to sort barbers by distance. It isn\'t saved.';
   busy(btn,true);
   navigator.geolocation.getCurrentPosition(p=>{UI.near={lat:p.coords.latitude,lng:p.coords.longitude};UI.area=null;UI.sort='near';explore()},
-    ()=>{busy(btn,false,'📍 Near me');m.textContent='No problem. Pick your area instead.'},{enableHighAccuracy:false,timeout:10000,maximumAge:600000});
+    ()=>{busy(btn,false,PIN+'Near me');m.textContent='No problem. Pick your area instead.'},{enableHighAccuracy:false,timeout:10000,maximumAge:600000});
 }
 
 /* ============ Barber page and booking ============ */
@@ -1304,10 +1319,10 @@ async function guestView(token){
 }
 
 /* ============ Sign in ============ */
-function authView(mode){
+function authView_old(mode){
   if(S.session){location.hash=UI.authNext||'#account';return}
   UI.authMode=mode;const up=mode==='signup';
-  app.innerHTML=`<section class="view wrap"><div class="auth"><h1>${up?'Create your account.':'Welcome back.'}</h1><p class="lead">${up?'Book faster, keep your bookings in one place and earn perks at your barber.':'Sign in to see your bookings and your shop.'}</p>
+  app.innerHTML=`<section class="view wrap"><div class="auth"><h1>${up?'Create your account.':'Welcome back.'}</h1><p class="lead">${up?'Keep your bookings in one place and message your pros.':'Sign in to see your bookings and your shop.'}</p>
    <form class="form" id="authf" novalidate>
    ${up?`<label for="u-name" style="margin-top:0">Full name</label><input id="u-name" autocomplete="name" placeholder="Your name" required>
    <label for="u-phone">WhatsApp number</label><input id="u-phone" inputmode="tel" autocomplete="tel" placeholder="876 555 0123">`:''}
@@ -1380,7 +1395,7 @@ function join_old(){
    <div class="side"><p class="note" style="margin:0 0 10px">How customers will see you</p><div id="prev"></div></div></div></section>`;
   jbody();preview();
 }
-const svRow=(L)=>L.map((s,i)=>`<div class="svrow"><input data-sn="${i}" value="${esc(s.n)}" aria-label="Service name" placeholder="e.g. Skin fade"><input data-sp="${i}" value="${esc(s.p)}" inputmode="numeric" aria-label="Price in J$" placeholder="1500"><select data-sd="${i}" aria-label="How long it takes">${DURS.map(m=>`<option value="${m}" ${+s.d===m?'selected':''}>${dLabel(m)}</option>`).join('')}</select><button data-srm="${i}" aria-label="Remove service">✕</button></div>`).join('');
+const svRow=(L)=>L.map((s,i)=>`<div class="svrow"><input data-sn="${i}" value="${esc(s.n)}" aria-label="Service name" placeholder="e.g. Skin fade"><input data-sp="${i}" value="${esc(s.p)}" inputmode="numeric" aria-label="Price in J$" placeholder="1500"><select data-sd="${i}" aria-label="How long it takes">${DURS.map(m=>`<option value="${m}" ${+s.d===m?'selected':''}>${dLabel(m)}</option>`).join('')}</select><button data-srm="${i}" aria-label="Remove service">${XI}</button></div>`).join('');
 const SVH='<div class="svh"><span>Service</span><span>Price (J$)</span><span>Time</span><span></span></div>';
 const dayChips=(sel,attr)=>`<div class="dchk">${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" ${attr}="${d}" ${sel.includes(d)?'checked':''}>${WD[d]}</label>`).join('')}</div>`;
 function jbody_old(){
@@ -1391,7 +1406,7 @@ function jbody_old(){
     <div class="two"><div><label for="j-shop">Shop name</label><input id="j-shop" data-j="shop" value="${esc(J.shop)}" placeholder="Fresh Cuts"></div><div><label for="j-name">Your name (what customers see)</label><input id="j-name" data-j="name" value="${esc(J.name)}" autocomplete="name" placeholder="Dwayne"></div>
     <div><label for="j-phone">WhatsApp number</label><input id="j-phone" data-j="phone" inputmode="tel" value="${esc(J.phone)}" placeholder="876 555 0123"></div><div><label for="j-area">Area</label><select id="j-area" data-j="area"><option value="">Pick your area</option>${AREAS.map(a=>`<option ${a===J.area?'selected':''}>${a}</option>`).join('')}</select></div></div>
     <label for="j-addr">Shop address</label><input id="j-addr" data-j="addr" value="${esc(J.addr)}" placeholder="Shop 6, Papine Square">
-    <div class="row" style="margin-top:12px"><button type="button" class="mini" id="jloc">${J.lat?'📍 Location saved':'📍 Use my location'}</button><span class="note small" id="jlocmsg">Helps customers nearby find you. Optional.</span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="mini" id="jloc">${J.lat?PIN+'Location saved':PIN+'Use my location'}</button><span class="note small" id="jlocmsg">Helps customers nearby find you. Optional.</span></div>
     <div class="setrow"><div><b>I also go to clients</b><span class="note">House calls and events</span></div><label class="sw"><input type="checkbox" id="j-mobile" ${J.mobile?'checked':''} aria-label="I also go to clients"><span></span></label></div>
     <label for="j-ref">Referral code <span class="note">(optional)</span></label><input id="j-ref" data-j="ref" value="${esc(J.ref)}" placeholder="From the barber who sent you" style="text-transform:uppercase">`;
   if(st===2)el.innerHTML=`<h2>Services and prices</h2><p class="lead">Edit these to match your menu. You can change them any time.</p>${SVH}<div id="svs">${svRow(J.services)}</div><button type="button" id="addsv">+ Add a service</button>`;
@@ -1484,7 +1499,7 @@ async function pAvail(){
     <button class="pri" id="savewk" style="margin-top:16px">Save hours</button><p class="err" id="aerr" role="alert"></p></div>
    <div class="box"><h3>Days off and blocked time</h3><p class="note">Customers can't book these times.</p>
     <div class="addoff"><input id="o-date" type="date" min="${ymd()}" aria-label="Date"><select id="o-kind" style="width:auto"><option value="day">Whole day</option><option value="hours">A few hours</option></select><input id="o-from" type="time" value="12:00" aria-label="From" style="display:none;width:auto"><input id="o-to" type="time" value="14:00" aria-label="To" style="display:none;width:auto"><button class="pri" id="addoff">Block it</button></div>
-    <div class="offs">${O.filter(o=>o.reason!=='Paused').map(o=>{const whole=hm(o.starts_at)==='00:00'&&(new Date(o.ends_at)-new Date(o.starts_at))%864e5===0;return `<span>${esc(dayLabel(ymd(o.starts_at)))}${whole?'':' '+tl(o.starts_at)+' to '+tl(o.ends_at)}<button data-rmoff="${o.id}" aria-label="Remove">✕</button></span>`}).join('')||'<p class="note">Nothing blocked.</p>'}</div></div>`;
+    <div class="offs">${O.filter(o=>o.reason!=='Paused').map(o=>{const whole=hm(o.starts_at)==='00:00'&&(new Date(o.ends_at)-new Date(o.starts_at))%864e5===0;return `<span>${esc(dayLabel(ymd(o.starts_at)))}${whole?'':' '+tl(o.starts_at)+' to '+tl(o.ends_at)}<button data-rmoff="${o.id}" aria-label="Remove">${XI}</button></span>`}).join('')||'<p class="note">Nothing blocked.</p>'}</div></div>`;
 }
 const wkRows=()=>[1,2,3,4,5,6,0].map(d=>{const x=UI.wk[d];return `<div class="hrow"><b>${WDL[d]}</b><label class="sw"><input type="checkbox" data-wkon="${d}" ${x.on?'checked':''} aria-label="Working on ${WDL[d]}"><span></span></label>
   <div class="tm">${x.on?`<input type="time" step="1800" data-wks="${d}" value="${x.s}" aria-label="${WDL[d]} opens"> to <input type="time" step="1800" data-wke="${d}" value="${x.e}" aria-label="${WDL[d]} closes">
@@ -1496,7 +1511,7 @@ async function saveWeek(btn){
   busy(btn,true);
   try{await rpc('save_schedule',{p_staff:chair(),p_hours:days.map(([d,x])=>({weekday:+d,start:x.s,end:x.e})),p_breaks:days.filter(([,x])=>x.b).map(([d,x])=>({weekday:+d,start:x.bs,end:x.be})),p_buffer:+document.getElementById('a-buf').value,p_step:+document.getElementById('a-step').value});
     const st=S.staff.find(x=>x.id===chair());st.buffer_min=+document.getElementById('a-buf').value;st.slot_step_min=+document.getElementById('a-step').value;
-    busy(btn,false,'Saved ✓');toast('Hours saved. Your booking page is updated.')}
+    busy(btn,false,'Saved');toast('Hours saved. Your booking page is updated.')}
   catch(e){err.textContent=e.message;busy(btn,false)}
 }
 
@@ -1659,8 +1674,8 @@ function welcome(){
   document.body.classList.add('nochrome');
   app.innerHTML=`<section class="view wrap"><div class="welcome">
    <div class="row"><span class="mark-logo">${esc(BRAND.name[0]||'')}</span><b style="font-size:19px;font-weight:500">${esc(BRAND.name)}</b></div>
-   <h1>Book your<br>next <span class="hl">look</span>,<br>the fair way.</h1>
-   <p class="sub">Barbers, braiders, locticians, nail and lash techs across Jamaica. Real prices, live wait times and pros who keep time.</p>
+   <h1>See who's free.<br><span class="hl">Book</span> them.</h1>
+   <p class="sub">Barbers, braiders, locticians, nail and lash techs in Jamaica. See the price and the wait before you leave home.</p>
    <div class="wpills"><span>${CAT_IC.barber.replace('<svg','<svg width="18" height="18"')}Barbers</span><span>${CAT_IC.braids.replace('<svg','<svg width="18" height="18"')}Braids</span><span>${CAT_IC.nails.replace('<svg','<svg width="18" height="18"')}Nails</span><span>${CAT_IC.lashes.replace('<svg','<svg width="18" height="18"')}Lashes</span></div>
    <div class="wcard"><div class="img">${art('Shanice','welcome',true)}<span class="badge-float">${I2.star.replace('<svg','<svg width="15" height="15"')} 4.9</span></div><div class="foot"><div><b style="font-weight:500">Knotless braids</b><div class="note small">Price locked at booking</div></div><b style="font-size:20px;font-weight:500">J$10,000</b></div></div>
    <div style="height:26px"></div>
@@ -1679,9 +1694,9 @@ async function home(){
   const pr=S.profile||{},name=firstName(pr.full_name);
   const area=LS.get('lineup.area',pr.home_area||'');
   app.innerHTML=`<section class="view wrap">
-   <div class="hhead"><span class="av">${avatar(pr.full_name||'Guest',pr.photo_url,uid()||'guest')}</span><div><b>${S.session?'Hello, '+esc(name||'there'):'Welcome'}</b><span class="note">${S.session?'Let\'s find your next look':'Sign in to save your favourites'}</span></div>
+   <div class="hhead"><span class="av">${avatar(pr.full_name||'Guest',pr.photo_url,uid()||'guest')}</span><div><b>${S.session?'Hello, '+esc(name||'there'):'Welcome'}</b><span class="note">${S.session?'What are you getting done?':'Sign in to save your favourites'}</span></div>
     <a class="iconbtn" href="#inbox" aria-label="Inbox and alerts">${I2.bell}${UI.unreadAll?'<i class="dotn"></i>':''}</a></div>
-   <h1 class="bigtitle">Find the <span class="hl">perfect</span> stylist</h1>
+   <h1 class="bigtitle">Who's <span class="hl">free</span> today?</h1>
    <form class="sbar" id="homesearch" role="search">${I2.search}<input id="hq" type="search" placeholder="Search a style, stylist or shop" aria-label="Search" enterkeyhint="search"><button type="button" class="locchip" id="homeloc">${I2.pin}${esc(area||'Near me')}</button></form>
    <div class="cats" role="group" aria-label="Categories">${CATS.map(([v,n])=>`<button class="cat" data-hcat="${v}"><i>${CAT_IC[v]}</i>${n}</button>`).join('')}</div>
    <div id="hometop"></div>
@@ -1744,7 +1759,7 @@ function explore(){
   app.innerHTML=`<section class="view wrap">
    <form class="sbar" id="exsearch" role="search">${I2.search}<input id="q" type="search" placeholder="Search a style, stylist or shop" value="${esc(UI.q)}" aria-label="Search" enterkeyhint="search"><select id="sort" aria-label="Sort" style="width:auto;border:0;background:transparent;min-height:40px"><option value="best">Best</option><option value="price">Price</option><option value="rating">Rating</option><option value="ontime">On time</option>${UI.near?'<option value="near">Nearest</option>':''}</select></form>
    <div class="cats" role="group" aria-label="Categories"><button class="cat" data-cat="" aria-pressed="${!UI.cat}"><i>${I2.sparkle.replace('fill="currentColor"','fill="currentColor" width="26" height="26"')}</i>All</button>${CATS.map(([v,n])=>`<button class="cat" data-cat="${v}" aria-pressed="${UI.cat===v}"><i>${CAT_IC[v]}</i>${n}</button>`).join('')}</div>
-   <div class="chips" role="group" aria-label="Area"><button class="near" id="near" aria-pressed="${!!UI.near}">📍 Near me</button><button data-area="" aria-pressed="${!UI.area}">Anywhere</button>${AREAS.map(a=>`<button data-area="${esc(a)}" aria-pressed="${UI.area===a}">${esc(a)}</button>`).join('')}</div>
+   <div class="chips" role="group" aria-label="Area"><button class="near" id="near" aria-pressed="${!!UI.near}">${PIN}Near me</button><button data-area="" aria-pressed="${!UI.area}">Anywhere</button>${AREAS.map(a=>`<button data-area="${esc(a)}" aria-pressed="${UI.area===a}">${esc(a)}</button>`).join('')}</div>
    <div class="chips" role="group" aria-label="Filters" style="margin-top:-4px"><button data-flt="open" aria-pressed="${UI.f==='open'}">Open now</button><button data-flt="verified" aria-pressed="${UI.f==='verified'}">Verified</button><button data-flt="walkins" aria-pressed="${UI.f==='walkins'}">Short wait</button></div>
    <p class="note center" id="nearmsg" style="margin:0 0 10px">${UI.near?'Showing pros closest to you.':''}</p>
    <div class="cards" id="cards">${[0,1,2,3].map(()=>'<div class="skel" style="height:330px"></div>').join('')}</div></section>`;
@@ -1812,7 +1827,7 @@ async function profileView(staffId){
     ${P.reviews.length?`<h2 class="sh">Reviews</h2>${P.reviews.slice(0,5).map(r=>`<div class="box" style="margin:0 0 10px"><span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>${r.body?`<p style="margin:4px 0 0">${esc(r.body)}</p>`:''}<p class="note small" style="margin:2px 0 0">${esc(dayLabel(ymd(r.created_at)))}</p></div>`).join('')}`:''}
     <p style="margin:18px 0 90px"><button class="mini" data-report="${esc(s.id)}" style="border:0;background:none;color:var(--mute)">Report a problem</button></p>
    </div>
-   <div class="bsheet${UI.resched&&UI.resched.staff_id===staffId?' open':''}" id="bsheet"><div class="bs-bg" data-closesheet></div><div class="bs-card" role="dialog" aria-label="Book ${esc(s.display_name)}"><div class="grab" data-closesheet></div><button class="bs-close" data-closesheet aria-label="Close">✕</button><div id="bookp"></div></div></div></section>
+   <div class="bsheet${UI.resched&&UI.resched.staff_id===staffId?' open':''}" id="bsheet"><div class="bs-bg" data-closesheet></div><div class="bs-card" role="dialog" aria-label="Book ${esc(s.display_name)}"><div class="grab" data-closesheet></div><button class="bs-close" data-closesheet aria-label="Close">${XI}</button><div id="bookp"></div></div></div></section>
    <div class="cta"><div><b>${P.services.length?'From '+money(Math.min(...P.services.map(fromPrice))):'No services yet'}</b><span class="note small">${late?'Running '+late+' min behind':openNow?'Open now':'Book ahead'}</span></div><button class="pri" id="openbook" ${P.services.length?'':'disabled'}>Book</button></div>`;
   if(UI.resched&&UI.resched.staff_id===staffId)document.body.classList.add('sheet-open');
   bookPanel(staffId);
@@ -2091,13 +2106,13 @@ async function pToday(){
    ${UI.proUnread?`<button class="rowlink" data-ptab2="inbox" style="margin-bottom:14px;border:1px solid var(--line)"><span><b>${UI.proUnread} unread message${UI.proUnread>1?'s':''}</b><span class="note small">Quotes and questions from clients</span></span>${IC.chev}</button>`:''}
    ${isToday?`<div class="box" style="margin-top:0"><div class="row" style="justify-content:space-between"><h3>Walk-ins${queue.length?' ('+queue.length+')':''}</h3><button class="mini pri" id="addwalk">+ Add walk-in</button></div><div id="walkform"></div>
      ${queue.length?queue.map((e,i)=>{const sv=S.services.find(s=>s.id===e.service_id);return `<div class="q" style="box-shadow:none;background:var(--soft)"><em>${i+1}</em><div><b>${esc(e.display_name)}</b>${e.remote?' <span class="pill blue">joined online</span>':''}<div class="note small">${esc(sv?sv.name:'Service')} · waiting ${Math.max(1,Math.round((Date.now()-new Date(e.joined_at))/6e4))} min</div></div>
-      <div class="acts">${e.status==='waiting'?`<button class="mini" data-qs="called" data-q="${e.id}">Call up</button>`:''}${e.status==='called'?`<button class="mini" data-qs="in_chair" data-q="${e.id}">In the chair</button>`:''}${e.status==='in_chair'?`<button class="mini pri" data-qs="done" data-q="${e.id}">Done · Cash${sv?' '+money(sv.price_jmd):''}</button>`:''}<button class="mini" data-qs="removed" data-q="${e.id}" aria-label="Remove ${esc(e.display_name)}">✕</button></div></div>`}).join(''):'<p class="note" style="margin:6px 0 0">No one waiting. Add walk-ins so clients see the real wait.</p>'}</div>`:''}
+      <div class="acts">${e.status==='waiting'?`<button class="mini" data-qs="called" data-q="${e.id}">Call up</button>`:''}${e.status==='called'?`<button class="mini" data-qs="in_chair" data-q="${e.id}">In the chair</button>`:''}${e.status==='in_chair'?`<button class="mini pri" data-qs="done" data-q="${e.id}">Done · Cash${sv?' '+money(sv.price_jmd):''}</button>`:''}<button class="mini" data-qs="removed" data-q="${e.id}" aria-label="Remove ${esc(e.display_name)}">${XI}</button></div></div>`}).join(''):'<p class="note" style="margin:6px 0 0">No one waiting. Add walk-ins so clients see the real wait.</p>'}</div>`:''}
    <div class="row" style="justify-content:space-between;margin:22px 0 10px"><h3 style="font-size:19px;font-weight:500">Appointments</h3>${chair()?'<button class="mini" id="addappt">+ Add a booking</button>':''}</div><div id="apptform"></div>
    ${A.length?A.map(k=>{const c=k.client||{},credit=(c.credits||[]).find(x=>!x.used_at),due=k.price_jmd-(k.credit_used_jmd||0),fin=['done','noshow','cancelled'].includes(k.status);return `<div class="appt${fin?' off':''}"><div class="t">${tl(k.starts_at)}</div>
      <div class="nm"><b>${esc(c.name||'Walk-in')}</b>${c.visit_count===0?'<span class="chip c-booked">New</span>':''}<span class="chip c-${k.status}">${k.started_at&&k.status==='arrived'?'In the chair':L[k.status]}</span>${c.noshow_count?`<span class="chip c-pending">${c.noshow_count} no-show${c.noshow_count>1?'s':''}</span>`:''}${k.quote_id?'<span class="chip c-booked">From quote</span>':''}${credit&&!fin?`<span class="credit">${money(credit.amount_jmd)} credit</span>`:''}
       <span>${esc(k.service_name)}, ${dLabel(k.duration_min)}, ${money(k.price_jmd)}${k.credit_used_jmd?' − '+money(k.credit_used_jmd)+' credit':''}${!UI.view&&k.staff?' · '+esc(k.staff.display_name):''}${paid[k.id]?' · paid '+money(paid[k.id]):''}${k.late_min!=null?' · started '+(k.late_min>15?`<b style="color:var(--warn)">${k.late_min} min late</b>`:'on time'):''}${c.preferred_style?' · usually '+esc(c.preferred_style):''}</span></div>
      <div class="acts">${k.status==='pending'?`<button class="pri" data-act="booked" data-id="${k.id}">Confirm</button>`:''}
-      ${['pending','booked'].includes(k.status)?`${c.phone?`<a class="btn wa" href="${esc(wa(k))}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button data-act="arrived" data-id="${k.id}">Arrived</button><button data-act="noshow" data-id="${k.id}">No-show</button><button data-act="cancelled" data-id="${k.id}" aria-label="Cancel booking">✕</button>`:''}
+      ${['pending','booked'].includes(k.status)?`${c.phone?`<a class="btn wa" href="${esc(wa(k))}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button data-act="arrived" data-id="${k.id}">Arrived</button><button data-act="noshow" data-id="${k.id}">No-show</button><button data-act="cancelled" data-id="${k.id}" aria-label="Cancel booking">${XI}</button>`:''}
       ${['booked','arrived'].includes(k.status)&&!k.started_at&&isToday?`<button class="pri" data-start="${k.id}">Start</button>`:''}
       ${k.status==='arrived'?`${credit?`<button data-credit="${credit.id}" data-appt="${k.id}">Use ${money(credit.amount_jmd)} credit</button>`:''}<button class="${k.started_at?'pri':''}" data-act="done" data-pay="cash" data-id="${k.id}">Done · Cash ${money(due)}</button><button data-act="done" data-pay="card" data-id="${k.id}">Card</button>`:''}
       ${k.status==='done'?`<span class="note small">Rebook:</span>${[3,4,6].map(w=>`<button class="mini" data-rebook="${k.id}" data-w="${w}">${w} wk</button>`).join('')}`:''}
@@ -2135,7 +2150,7 @@ function svcEditor(id){
   const s=id?S.services.find(x=>x.id===id):{name:'',price_jmd:'',duration_min:30,variants:[],prep:'',active:true,staff_id:null};
   UI.se={id:id||null,variants:(s.variants||[]).map(v=>({...v}))};
   const d=document.createElement('dialog');d.id='svcdlg';
-  d.innerHTML=`<div class="in"><button class="closex" value="x" aria-label="Close">✕</button><h2>${id?'Edit service':'New service'}</h2>
+  d.innerHTML=`<div class="in"><button class="closex" value="x" aria-label="Close">${XI}</button><h2>${id?'Edit service':'New service'}</h2>
    <label for="se-name">Name</label><input id="se-name" value="${esc(s.name)}" placeholder="e.g. Knotless braids">
    <div class="two"><div><label for="se-price">Price (J$)</label><input id="se-price" inputmode="numeric" value="${esc(s.price_jmd)}"></div><div><label for="se-dur">Takes</label><select id="se-dur">${DURS.concat([240,300,360,420,480]).filter((v,i,a)=>a.indexOf(v)===i).map(m=>`<option value="${m}" ${+s.duration_min===m?'selected':''}>${dLabel(m)}</option>`).join('')}</select></div></div>
    ${S.staff.length>1?`<label for="se-staff">Who does it</label><select id="se-staff"><option value="">Everyone</option>${S.staff.map(x=>`<option value="${x.id}" ${s.staff_id===x.id?'selected':''}>${esc(x.display_name)}</option>`).join('')}</select>`:''}
@@ -2158,7 +2173,7 @@ function svcEditor(id){
   seVars();if(d.showModal)d.showModal();else d.setAttribute('open','');
 }
 function seRead(){document.querySelectorAll('[data-vl]').forEach(i=>{const v=UI.se.variants[+i.dataset.vl];if(v)v.label=i.value});document.querySelectorAll('[data-vp]').forEach(i=>{const v=UI.se.variants[+i.dataset.vp];if(v)v.price_jmd=i.value.replace(/\D/g,'')});document.querySelectorAll('[data-vd]').forEach(i=>{const v=UI.se.variants[+i.dataset.vd];if(v)v.duration_min=+i.value})}
-function seVars(){const el=document.getElementById('se-vars');if(!el)return;el.innerHTML=UI.se.variants.map((v,i)=>`<div class="svrow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 44px"><input data-vl="${i}" value="${esc(v.label)}" placeholder="Option" aria-label="Option name"><input data-vp="${i}" value="${esc(v.price_jmd)}" inputmode="numeric" placeholder="J$" aria-label="Price"><select data-vd="${i}" aria-label="Time">${[15,30,45,60,75,90,120,150,180,240,300,360,420,480,540,600].map(m=>`<option value="${m}" ${+v.duration_min===m?'selected':''}>${dLabel(m)}</option>`).join('')}</select><button type="button" data-rmvar="${i}" aria-label="Remove option">✕</button></div>`).join('')}
+function seVars(){const el=document.getElementById('se-vars');if(!el)return;el.innerHTML=UI.se.variants.map((v,i)=>`<div class="svrow" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 44px"><input data-vl="${i}" value="${esc(v.label)}" placeholder="Option" aria-label="Option name"><input data-vp="${i}" value="${esc(v.price_jmd)}" inputmode="numeric" placeholder="J$" aria-label="Price"><select data-vd="${i}" aria-label="Time">${[15,30,45,60,75,90,120,150,180,240,300,360,420,480,540,600].map(m=>`<option value="${m}" ${+v.duration_min===m?'selected':''}>${dLabel(m)}</option>`).join('')}</select><button type="button" data-rmvar="${i}" aria-label="Remove option">${XI}</button></div>`).join('')}
 
 async function pProfile(){
   const st=S.staff.find(x=>x.id===chair()),b=S.shop,owner=S.role==='owner';
@@ -2175,7 +2190,7 @@ async function pProfile(){
     <label>Also offer</label><div class="varrow">${CATS.map(([v,n])=>`<button type="button" data-bcat="${v}" aria-pressed="${(b.categories||[]).includes(v)}">${n}</button>`).join('')}</div>
     <label for="b-bio">About the shop</label><textarea id="b-bio" rows="2">${esc(b.bio||'')}</textarea>
     <label for="b-dep">Deposit note <span class="note">(optional)</span></label><input id="b-dep" value="${esc(b.deposit_note||'')}" placeholder="e.g. J$2,000 deposit by Lynk to @yourshop for styles over 3 hours">
-    <div class="row" style="margin-top:12px"><button class="mini" id="bloc">${b.lat?'📍 Update location to here':'📍 Set location to where I am'}</button><span class="note small" id="blocmsg">${b.lat?'Location set. Near Me uses it.':'Optional. Helps Near Me.'}</span></div>
+    <div class="row" style="margin-top:12px"><button class="mini" id="bloc">${PIN}${b.lat?'Update location to here':'Set location to where I am'}</button><span class="note small" id="blocmsg">${b.lat?'Location set. Near Me uses it.':'Optional. Helps Near Me.'}</span></div>
     <h3 style="margin-top:22px">On-Time Promise</h3><p class="note" style="margin:4px 0 0">Show clients you respect their time. If you start more than 15 minutes late, or cancel with under 24 hours' notice, they get a credit off their next visit. Shops with the promise get booked more.</p>
     ${swc('b-promise',b.ontime_promise!==false,'Offer the On-Time Promise','')}<div><label for="b-credit">Credit amount</label><select id="b-credit">${[300,500,1000,1500,2000].map(n=>`<option value="${n}" ${b.promise_credit_jmd===n?'selected':''}>${money(n)}</option>`).join('')}</select></div>
     <h3 style="margin-top:22px">Cancelling and no-shows</h3>
@@ -2300,13 +2315,13 @@ app.addEventListener('click',async e=>{
   else if(d.move){const a=UI.home.upcoming.find(x=>x.id===d.move);UI.resched=a;UI.bk[a.staff_id]=null;delete UI.bk[a.staff_id];location.hash='#b-'+a.staff_id}
   else if(d.cal){ics(UI.home.upcoming.find(x=>x.id===d.cal))}
   else if(d.rate){const n=+d.n;t.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n<=n));const body=n<=3?prompt('Thanks. What could have been better? (optional)'):'';await rpc('rate_appointment',{p_id:d.rate,p_rating:n,p_body:body||null,p_photo:null});toast('Thanks for rating.');setTimeout(()=>{if(location.hash==='#bookings')bookingsView()},700)}
-  else if(t.id==='saveme'){busy(t,true);await q(sb.from('profiles').update({full_name:document.getElementById('s-name').value.trim(),phone:document.getElementById('s-phone').value.replace(/\D/g,'')||null,home_area:document.getElementById('s-area').value||null}).eq('id',uid()));await loadMe();tabbar('account');busy(t,false,'Saved ✓');toast('Saved.')}
+  else if(t.id==='saveme'){busy(t,true);await q(sb.from('profiles').update({full_name:document.getElementById('s-name').value.trim(),phone:document.getElementById('s-phone').value.replace(/\D/g,'')||null,home_area:document.getElementById('s-area').value||null}).eq('id',uid()));await loadMe();tabbar('account');busy(t,false,'Saved');toast('Saved.')}
   else if(t.id==='export'){const data=await rpc('export_my_data');const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download='my-lineup-data.json';l.click()}
   else if(t.id==='delacct'){if(await confirmDialog('Delete your account?','This removes your login and personal details for good. Upcoming bookings are cancelled. Shops keep anonymous totals only. This can\'t be undone.','Delete my account',true)){busy(t,true);await rpc('delete_my_account');await sb.auth.signOut();toast('Your account has been deleted.');location.hash='#home'}}
   else if(t.id==='sendreq'){const em=document.getElementById('d-email').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){document.getElementById('derr').textContent='Enter the email on the account.';return}busy(t,true);await rpc('request_deletion',{p_email:em,p_phone:document.getElementById('d-phone').value||null,p_note:document.getElementById('d-note').value||null});app.querySelector('.form').innerHTML='<p>Request received. We\'ll delete the account within 30 days and email you when it\'s done.</p>'}
   /* set-up */
   else if(d.jcat){J.cat=d.jcat;J.services=PRESETS[J.cat].map(([n,p,du])=>({n,p,d:du}));document.querySelectorAll('[data-jcat]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.jcat===J.cat));preview()}
-  else if(t.id==='jloc'){const m=document.getElementById('jlocmsg');if(!navigator.geolocation)return;busy(t,true);navigator.geolocation.getCurrentPosition(p=>{J.lat=p.coords.latitude;J.lng=p.coords.longitude;busy(t,false,'📍 Location saved');m.textContent='Customers nearby will see you first.'},()=>{busy(t,false,'📍 Use my location');m.textContent='No problem. Your area is enough.'},{timeout:10000})}
+  else if(t.id==='jloc'){const m=document.getElementById('jlocmsg');if(!navigator.geolocation)return;busy(t,true);navigator.geolocation.getCurrentPosition(p=>{J.lat=p.coords.latitude;J.lng=p.coords.longitude;busy(t,false,PIN+'Location saved');m.textContent='Customers nearby will see you first.'},()=>{busy(t,false,PIN+'Use my location');m.textContent='No problem. Your area is enough.'},{timeout:10000})}
   else if(t.id==='jnext'){if(jcheck()){UI.jstep++;jbody()}}
   else if(t.id==='jback'){UI.jstep--;jbody()}
   else if(t.id==='addsv'){J.services.push({n:'',p:'',d:30});document.getElementById('svs').innerHTML=svRow(J.services)}
@@ -2333,10 +2348,10 @@ app.addEventListener('click',async e=>{
     if(new Date(e0)<=new Date(s0)){toast('The end time must be after the start.');return}
     busy(t,true);await q(sb.from('time_off').insert({staff_id:chair(),starts_at:s0,ends_at:e0,reason:kind==='day'?'Day off':'Blocked'}));toast(dayLabel(dt)+' blocked.');pane()}
   else if(d.rmoff){await q(sb.from('time_off').delete().eq('id',d.rmoff));pane()}
-  else if(t.id==='savestaff'){const s=S.staff.find(x=>x.id===chair()),patch={display_name:document.getElementById('p-dn').value.trim(),title:document.getElementById('p-title').value.trim()||null,bio:document.getElementById('p-bio').value.trim()||null};if(patch.display_name.length<2){toast('Add a name.');return}busy(t,true);await q(sb.from('staff').update(patch).eq('id',s.id));Object.assign(s,patch);busy(t,false,'Saved ✓');toast('Saved.')}
+  else if(t.id==='savestaff'){const s=S.staff.find(x=>x.id===chair()),patch={display_name:document.getElementById('p-dn').value.trim(),title:document.getElementById('p-title').value.trim()||null,bio:document.getElementById('p-bio').value.trim()||null};if(patch.display_name.length<2){toast('Add a name.');return}busy(t,true);await q(sb.from('staff').update(patch).eq('id',s.id));Object.assign(s,patch);busy(t,false,'Saved');toast('Saved.')}
   else if(t.id==='saveshop'){const v=id=>document.getElementById(id).value,num=x=>x===''?null:+x,patch={name:v('b-name').trim(),phone:v('b-phone').replace(/\D/g,'')||null,area:v('b-area')||null,address:v('b-addr').trim()||null,bio:v('b-bio').trim()||null,cancel_window_hours:+v('b-cw'),require_confirm_after_noshows:num(v('b-rc')),block_after_noshows:num(v('b-bl')),category:v('b-cat'),categories:[...document.querySelectorAll('[data-bcat][aria-pressed=true]')].map(x=>x.dataset.bcat).filter(c=>c!==v('b-cat')),deposit_note:v('b-dep').trim()||null,ontime_promise:document.getElementById('b-promise').checked,promise_credit_jmd:+v('b-credit')};
-    if(patch.name.length<2){document.getElementById('perr').textContent='Add the shop name.';return}busy(t,true);await q(sb.from('businesses').update(patch).eq('id',S.shop.id));Object.assign(S.shop,patch);busy(t,false,'Saved ✓');toast('Shop saved.')}
-  else if(t.id==='bloc'){const m=document.getElementById('blocmsg');busy(t,true);navigator.geolocation.getCurrentPosition(async p=>{await q(sb.from('businesses').update({lat:p.coords.latitude,lng:p.coords.longitude}).eq('id',S.shop.id));S.shop.lat=p.coords.latitude;S.shop.lng=p.coords.longitude;busy(t,false,'📍 Location saved');m.textContent='Near Me will use this spot.'},()=>{busy(t,false);m.textContent='Couldn\'t get your location. Check your browser\'s permission.'},{timeout:10000})}
+    if(patch.name.length<2){document.getElementById('perr').textContent='Add the shop name.';return}busy(t,true);await q(sb.from('businesses').update(patch).eq('id',S.shop.id));Object.assign(S.shop,patch);busy(t,false,'Saved');toast('Shop saved.')}
+  else if(t.id==='bloc'){const m=document.getElementById('blocmsg');busy(t,true);navigator.geolocation.getCurrentPosition(async p=>{await q(sb.from('businesses').update({lat:p.coords.latitude,lng:p.coords.longitude}).eq('id',S.shop.id));S.shop.lat=p.coords.latitude;S.shop.lng=p.coords.longitude;busy(t,false,PIN+'Location saved');m.textContent='Near Me will use this spot.'},()=>{busy(t,false);m.textContent='Couldn\'t get your location. Check your browser\'s permission.'},{timeout:10000})}
   else if(d.rng){UI.rng=+d.rng;pane()}
   else if(['copyshop','copyshop2','copyshop3'].includes(t.id)){await navigator.clipboard.writeText(shopLink(S.shop.slug));toast('Booking link copied.')}
   else if(t.id==='copyref'){await navigator.clipboard.writeText(location.origin+'/?ref='+(UI.refcode||'')+'#join');toast('Invite link copied.')}
@@ -2409,6 +2424,8 @@ const V4I={
  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg>',
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>'};
+const XI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const PIN='<svg class="pin" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z"/><circle cx="12" cy="9" r="2.6"/></svg>';
 const sv18=(s,w=18)=>s.replace('<svg','<svg width="'+w+'" height="'+w+'"');
 
 /* ---------- Light / dark / system ---------- */
@@ -2428,7 +2445,7 @@ applyTheme();
 /* ---------- Generic bottom sheet (used for every pop-up: one card, one main button) ---------- */
 function vsheet(html,cls=''){
   closeV();const d=document.createElement('div');d.className='vs '+cls;
-  d.innerHTML=`<div class="vs-bg" data-vclose></div><div class="vs-card" role="dialog" aria-modal="true"><div class="grab"></div><button class="vs-x" data-vclose aria-label="Close">✕</button><div class="vs-in">${html}</div></div>`;
+  d.innerHTML=`<div class="vs-bg" data-vclose></div><div class="vs-card" role="dialog" aria-modal="true"><div class="grab"></div><button class="vs-x" data-vclose aria-label="Close">${XI}</button><div class="vs-in">${html}</div></div>`;
   document.body.appendChild(d);document.body.classList.add('sheet-open');requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('open')));buzz();return d;
 }
 function closeV(){document.querySelectorAll('.vs').forEach(x=>x.remove());if(!document.getElementById('bsheet')?.classList.contains('open'))document.body.classList.remove('sheet-open')}
@@ -2476,10 +2493,10 @@ async function setStatus(v,minArg,btn){
 function installCard(kind){
   if(standalone()||LS.get('lineup.hideinstall',0)>Date.now())return '';
   const btn=deferredInstall?`<button class="pri" id="doinstall">Install free</button>`:`<button class="pri" data-vhowinstall>${isIOS()?'Show me how':'How to install'}</button>`;
-  return `<div class="getapp${kind==='slim'?' slim':''}"><button class="x" id="hideinstall" aria-label="Not now">✕</button>
-   <div class="ga-top"><div class="ga-icon"><i>${esc(BRAND.name[0]||'')}</i></div><div><b>Get the ${esc(BRAND.name)} app</b><span>Free · Takes 10 seconds · No app store</span></div></div>
-   <ul class="ga-list"><li>${sv18(I2.clock)}<span>Reminders before every appointment</span></li><li>${sv18(V4I.bolt)}<span>Book again in one tap</span></li><li>${sv18(I2.chat)}<span>Message your stylist and send photos</span></li></ul>
-   <div class="ga-foot">${btn}<span class="note small">Opens full screen, like any app</span></div></div>`;
+  return `<div class="getapp${kind==='slim'?' slim':''}"><button class="x" id="hideinstall" aria-label="Not now">${XI}</button>
+   <div class="ga-top"><div class="ga-icon"><i>${esc(BRAND.name[0]||'')}</i></div><div><b>Put ${esc(BRAND.name)} on your phone</b><span>Free. No app store needed.</span></div></div>
+   <ul class="ga-list"><li>${sv18(I2.clock)}<span>Get reminded before appointments</span></li><li>${sv18(I2.chat)}<span>Message your stylist and send photos</span></li></ul>
+   <div class="ga-foot">${btn}</div></div>`;
 }
 function howInstall(){
   const ios=isIOS();
@@ -2494,26 +2511,24 @@ function howInstall(){
 /* ---------- Account (Profile tab) ---------- */
 async function accountView(){
   const legalRows=`<a class="rowlink" href="#pricing"><span><b>Pricing for businesses</b></span>${IC.chev}</a><a class="rowlink" href="#privacy"><span><b>Privacy</b></span>${IC.chev}</a><a class="rowlink" href="#terms"><span><b>Terms</b></span>${IC.chev}</a>`;
-  const bizCard=`<div class="bizcard"><span class="eyebrow">For salons, barbers and beauty pros</span><h2>Run your business on ${esc(BRAND.name)}.</h2>
-    <ul><li>${V4I.check}Bookings, calendar and live queue</li><li>${V4I.check}Your whole team, each with a login</li><li>${V4I.check}Dashboard, messages and photo quotes</li></ul>
-    <div class="row"><a class="btn pri" href="#join">Start 7-day free trial</a><a class="btn ghost" href="#jointeam">Join my team</a></div><span class="note small">Then ${usd(PRICE.month)}/month. No commission on your bookings.</span></div>`;
+  const bizCard=`<div class="group" style="margin-top:22px"><a class="rowlink" href="#join"><span class="mic">${sv18(V4I.shop,20)}</span><span><b>Do hair, nails or lashes?</b><span class="note small">List your business on ${esc(BRAND.name)}</span></span>${IC.chev}</a><a class="rowlink" href="#jointeam"><span class="mic">${sv18(V4I.key,20)}</span><span><b>Join the shop you work at</b><span class="note small">Use the code from your shop owner</span></span>${IC.chev}</a></div>`;
   const looks=`<h2 class="sh">Appearance</h2>${themeSeg()}`;
   if(!S.session){
     app.innerHTML=`<section class="view wrap"><div class="signcard"><h2>Sign in to ${esc(BRAND.name)}</h2><p class="note">Keep your bookings in one place, save your favourite pros and message them.</p><div class="row"><a class="btn pri" href="#signin">Sign in</a><a class="btn" href="#signup">Create account</a></div></div>
-     <div data-install-slot="card">${installCard('card')}</div>${bizCard}${looks}
+     <div data-install-slot="card">${installCard('card')}</div>${looks}${bizCard}
      <h2 class="sh">About</h2><div class="group">${legalRows}</div><p class="note center" style="margin-top:24px">${esc(BRAND.name)} · Made in Jamaica</p></section>`;return;
   }
   const pr=S.profile||{};
   app.innerHTML=`<section class="view wrap">
    <div class="me-card"><span class="av">${avatar(pr.full_name||S.session.user.email,pr.photo_url,uid())}</span><div><b>${esc(pr.full_name||'Your account')}</b><span class="note small">${esc(S.session.user.email)}</span></div></div>
    <div data-install-slot="card">${installCard('card')}</div>
-   ${S.shops?.length?`<a class="rowlink pro" href="#dashboard"><span class="ic">${IC.dash}</span><span><b>Business mode</b><span class="note small">${esc(S.shops.map(x=>x.shop.name).join(', '))}</span></span>${IC.chev}</a>`:bizCard}
+   ${S.shops?.length?`<a class="rowlink pro" href="#dashboard"><span class="ic">${IC.dash}</span><span><b>Business mode</b><span class="note small">${esc(S.shops.map(x=>x.shop.name).join(', '))}</span></span>${IC.chev}</a>`:''}
    <h2 class="sh">Your details</h2><div class="box" style="margin-top:0"><div class="two"><div><label for="s-name" style="margin-top:0">Full name</label><input id="s-name" value="${esc(pr.full_name||'')}" autocomplete="name"></div><div><label for="s-phone" style="margin-top:0">WhatsApp number</label><input id="s-phone" inputmode="tel" value="${esc(pr.phone||'')}" autocomplete="tel"></div>
     <div><label for="s-area">Your area</label><select id="s-area"><option value="">Not set</option>${AREAS.map(a=>`<option ${pr.home_area===a?'selected':''}>${a}</option>`).join('')}</select></div></div>
     <button class="pri" id="saveme" style="margin-top:16px">Save</button></div>
    ${looks}
    <h2 class="sh">Notifications</h2><div class="box" style="margin-top:0;padding-block:6px">${[['notif_reminders','Booking reminders','Before each booking'],['notif_due_cut','Time to rebook','A nudge when you\'re usually due, at most once a cycle'],['notif_open_chair','Open slot alerts','When a pro you saved has a gap today'],['notif_marketing','News and offers','Off unless you turn it on']].map(([k,l,s])=>`<div class="setrow"><div><b>${l}</b><span class="note">${s}</span></div><label class="sw"><input type="checkbox" data-pref="${k}" ${pr[k]?'checked':''} aria-label="${l}"><span></span></label></div>`).join('')}</div>
-   ${S.shops?.length?'':`<div class="group" style="margin-top:22px"><a class="rowlink" href="#jointeam"><span><b>Have a team invite code?</b><span class="note small">Join the shop you work at</span></span>${IC.chev}</a></div>`}
+   ${S.shops?.length?'':bizCard}
    <h2 class="sh">About</h2><div class="group">${legalRows}</div>
    <h2 class="sh">Your data</h2><div class="group"><button class="rowlink" id="export"><span><b>Download my data</b></span>${IC.chev}</button><button class="rowlink" id="signout"><span><b>Sign out</b></span></button><button class="rowlink" id="delacct"><span><b style="color:var(--warn)">Delete my account</b></span></button></div>
    <p class="note center" style="margin-top:24px">${esc(BRAND.name)} · Made in Jamaica</p></section>`;
@@ -2537,7 +2552,7 @@ function jbody(){
   document.getElementById('jbar').style.width=(st/5*100)+'%';document.getElementById('jlbl').textContent=`Step ${st} of 5 · ${JSTEPS[st-1]}`;
   document.querySelector('.onb .side').style.display=st===1?'none':'';
   const solo=J.kind==='solo';
-  if(st===1)el.innerHTML=`<h1 class="onb-h">How do you work?</h1><p class="lead">This sets up the right tools for you. You can add a team later.</p>
+  if(st===1)el.innerHTML=`<h1 class="onb-h">How do you work?</h1><p class="lead">You can add a team later.</p>
     <div class="kindlist">
      <button class="kindopt" data-jkind="shop" aria-pressed="${J.kind==='shop'}"><i>${V4I.shop}</i><span><b>I own a shop or salon</b><small>Add your team. Each person gets their own calendar and login.</small></span></button>
      <button class="kindopt" data-jkind="solo" aria-pressed="${J.kind==='solo'}"><i>${V4I.me}</i><span><b>I work for myself</b><small>From home, a rented chair, or I go to clients.</small></span></button>
@@ -2550,7 +2565,7 @@ function jbody(){
     <label for="j-phone">WhatsApp number</label><input id="j-phone" data-j="phone" inputmode="tel" value="${esc(J.phone)}" placeholder="876 555 0123">
     <label for="j-area">Area</label><select id="j-area" data-j="area"><option value="">Pick your area</option>${AREAS.map(a=>`<option ${a===J.area?'selected':''}>${a}</option>`).join('')}</select>
     <label for="j-addr">Address <span class="note">(optional)</span></label><input id="j-addr" data-j="addr" value="${esc(J.addr)}" placeholder="Shop 6, Papine Square">
-    <div class="row" style="margin-top:12px"><button type="button" class="mini" id="jloc">${J.lat?'📍 Location saved':'📍 Use my location'}</button><span class="note small" id="jlocmsg">Helps people nearby find you.</span></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="mini" id="jloc">${PIN}${J.lat?'Location saved':'Use my location'}</button><span class="note small" id="jlocmsg">Helps people nearby find you.</span></div>
     <div class="setrow"><div><b>I also go to clients</b><span class="note">House calls, hotels and events</span></div><label class="sw"><input type="checkbox" id="j-mobile" ${J.mobile?'checked':''} aria-label="I also go to clients"><span></span></label></div>
     <label for="j-ref">Referral code <span class="note">(optional)</span></label><input id="j-ref" data-j="ref" value="${esc(J.ref)}" placeholder="From the shop that sent you" style="text-transform:uppercase">`;
   if(st===4)el.innerHTML=`<h1 class="onb-h">Your services and prices</h1><p class="lead">We filled in common ones for ${esc((CATS.find(c=>c[0]===J.cat)||['',''])[1].toLowerCase())}. Edit, remove or add your own. Add length and size options later.</p>${SVH}<div id="svs">${svRow(J.services)}</div><button type="button" id="addsv" class="mini" style="margin-top:10px">+ Add a service</button>`;
@@ -2715,6 +2730,7 @@ function pMore(){
   const plan=S.tier!=='pro'?'Trial ended · Subscribe to stay listed':trial?`Free trial · ${Math.max(0,Math.ceil((new Date(sh.trial_ends)-Date.now())/864e5))} days left`:'Pro · Active';
   return `${owner?`<button class="plancard" data-tab="plan"><span>${sv18(V4I.crown,22)}</span><span><b>${esc(BRAND.name)} Pro</b><small>${plan}</small></span>${IC.chev}</button>`:''}
    <h2 class="sh">Business</h2><div class="group">${row('services',IC.bookings,'Services and prices',S.services.filter(s=>s.active).length+' on your menu')}${row('team',V4I.users,'Team',S.staff.filter(s=>s.active).length+' member'+(S.staff.length===1?'':'s')+' · invites and logins')}${row('availability',IC.schedule,'Hours and time off','Working days, breaks, days away')}${row('profile',V4I.star,'Profile and shop','Photos, verified badge, On-Time Promise')}</div>
+   <h2 class="sh">Calendar</h2><div class="group"><button class="rowlink" data-vsync><span class="mic">${sv18(IC.bookings,20)}</span><span><b>Sync to my phone's calendar</b><span class="note small">Google, Apple or Outlook</span></span>${IC.chev}</button></div>
    <h2 class="sh">Get more clients</h2><div class="group"><button class="rowlink" data-vqr><span class="mic">${sv18(V4I.qr,20)}</span><span><b>QR poster for your shop</b><span class="note small">Print it. Clients scan and book.</span></span>${IC.chev}</button><button class="rowlink" id="copyshop"><span class="mic">${sv18(V4I.share,20)}</span><span><b>Copy booking link</b><span class="note small">${esc(shopLink(sh.slug))}</span></span></button><a class="rowlink" href="/b/${esc(sh.slug)}" target="_blank" rel="noopener"><span class="mic">${sv18(IC.explore,20)}</span><span><b>See my page as clients do</b></span>${IC.chev}</a></div>
    ${S.shops.length>1?`<h2 class="sh">Switch business</h2><select id="shopsel" aria-label="Switch business">${S.shops.map(x=>`<option value="${x.shop.id}" ${x.shop.id===sh.id?'selected':''}>${esc(x.shop.name)}</option>`).join('')}</select>`:''}
    <h2 class="sh">Appearance</h2>${themeSeg()}
@@ -2728,7 +2744,7 @@ async function pPlan(){
   const code=await rpc('my_referral_code',{p_business:sh.id}).catch(()=>null);UI.refcode=code;
   const mo=f?PRICE.founding:PRICE.month,y=f?+(PRICE.founding*10).toFixed(2):PRICE.year;
   const st=B.tier!=='pro'?'<span class="pl-st warn">Trial ended</span>':B.status==='trialing'?`<span class="pl-st">${B.days_left} day${B.days_left===1?'':'s'} left in your trial</span>`:'<span class="pl-st ok">Active</span>';
-  return `<div class="planhero">${st}<h1>Everything your business needs. One price.</h1><p>No commission. No per-booking fees. Your whole team included.</p>
+  return `<div class="planhero">${st}<h1>One plan for your whole business.</h1><p>No commission and no booking fees. Everyone on your team is included.</p>
     <div class="cycle" role="group"><button data-vcycle="month" aria-pressed="${!yr}">Monthly</button><button data-vcycle="year" aria-pressed="${yr}">Yearly <em>2 months free</em></button></div>
     <div class="pl-price">${f&&!yr?`<s>${usd(PRICE.month)}</s>`:''}<b>${usd(yr?y:mo)}</b><span>/${yr?'year':'month'}</span></div>
     ${f?`<span class="founding">${sv18(V4I.star,14)} Founding shop price, locked in for life</span>`:''}
@@ -2782,7 +2798,7 @@ async function qrPoster(){
 
 /* ---------- Public pricing page ---------- */
 function pricing(){
-  app.innerHTML=`<section class="view wrap"><div class="planhero" style="margin-top:4px"><span class="pl-st">For salons, barbers and beauty pros</span><h1>One plan. Everything included.</h1><p>Clients book free. You pay one flat price and keep every dollar of your service.</p>
+  app.innerHTML=`<section class="view wrap"><div class="planhero" style="margin-top:4px"><span class="pl-st">For salons, barbers and beauty pros</span><h1>One plan for your whole business.</h1><p>Clients book for free. You pay one flat price and keep what you charge.</p>
     <div class="pl-price"><b>${usd(PRICE.month)}</b><span>/month</span></div><span class="founding">${sv18(V4I.star,14)} First 50 businesses: ${usd(PRICE.founding)}/month for life</span>
     <a class="btn pri wide" href="#join">Start your 7-day free trial</a><span class="note small" style="display:block;margin-top:8px;color:rgba(255,255,255,.8)">No card needed to start.</span></div>
    <h2 class="sh">What's included</h2><div class="featgrid">${FEATS.map(([i,t])=>`<div><i>${sv18(i,20)}</i><span>${t}</span></div>`).join('')}</div>
@@ -2801,7 +2817,7 @@ async function bookPanel(staffId,reveal){
      <div class="ticket"><div class="tk-who"><span class="av">${avatar(s.display_name,s.photo_url,s.id)}</span><div><b>${esc(s.display_name)}</b><span class="note small">${esc(b.name)}</span></div></div>
       <div class="tk-row"><span>When</span><b>${esc(dayLabel(ymd(a.starts_at)))}, ${tl(a.starts_at)}</b></div><div class="tk-row"><span>Service</span><b>${esc(a.service)}</b></div><div class="tk-row"><span>Time needed</span><b>${dLabel(a.duration_min)}</b></div>
       <div class="tk-row tot2"><span>Price (locked)</span><b>${money(a.price_jmd)}</b></div><div class="tk-row"><span>Where</span><b>${esc([b.address,b.area].filter(Boolean).join(', ')||'Ask the shop')}</b></div></div>
-     <div class="bactions"><button id="addcal">${sv18(IC.bookings,20)}<span>Calendar</span></button><a href="${esc(mapUrl(b))}" target="_blank" rel="noopener">${sv18(IC.explore,20)}<span>Directions</span></a>${S.session?`<button id="msgpro" data-biz="${esc(b.id)}">${sv18(I2.chat,20)}<span>Message</span></button>`:''}</div>
+     <div class="bactions"><button data-vaddcal>${sv18(IC.bookings,20)}<span>Calendar</span></button><a href="${esc(mapUrl(b))}" target="_blank" rel="noopener">${sv18(IC.explore,20)}<span>Directions</span></a>${S.session?`<button id="msgpro" data-biz="${esc(b.id)}">${sv18(I2.chat,20)}<span>Message</span></button>`:''}</div>
      <div style="text-align:left">${prepList(sv?.prep)}${b.deposit_note?`<div class="banner">${esc(b.deposit_note)}</div>`:''}</div>
      ${a.token?`<p class="note small">Save your booking link to change or cancel: <a href="#g-${esc(a.token)}">open it</a>. It's also kept on this phone.</p><a class="btn wide" href="#signup">Create a free account to track bookings</a>`:`<a class="btn wide" href="#bookings">View my bookings</a>`}
      <button class="wide ghostb" id="again">Book another time</button></div>`;return;
@@ -2814,7 +2830,7 @@ async function bookPanel(staffId,reveal){
   const stv=effStatus(s),late=P.wait.running_late_min||0;
   const head=`<div class="bhead"><span class="av">${avatar(s.display_name,s.photo_url,s.id)}</span><div><b>${esc(s.display_name)}</b><span class="note small">${stDot(late?'busy':stv)}${esc(statusTxt(P.wait.waiting,late,stv,P.openNow,s.status_until))}</span></div></div>
    ${P.team.length>1&&!R?`<div class="whorow">${P.team.map(x=>`<a href="#b-${esc(x.id)}" class="${x.id===s.id?'on':''}" data-vswitch="${esc(x.id)}"><span class="av">${avatar(x.display_name,x.photo_url,x.id)}</span><small>${esc(firstName(x.display_name))}</small></a>`).join('')}</div>`:''}
-   <div class="bsteps">${['Service','Time','Confirm'].map((n,i)=>`<button data-bstep="${i+1}" class="${BK.step===i+1?'on':BK.step>i+1?'dn':''}" ${i+1>BK.step||(R&&i===0)?'disabled':''}><i>${BK.step>i+1?'✓':i+1}</i>${n}</button>`).join('')}</div>
+   <div class="bsteps">${['Service','Time','Confirm'].map((n,i)=>`<button data-bstep="${i+1}" class="${BK.step===i+1?'on':BK.step>i+1?'dn':''}" ${i+1>BK.step||(R&&i===0)?'disabled':''}><i>${BK.step>i+1?V4I.check.replace('width="18" height="18"','width="12" height="12"'):i+1}</i>${n}</button>`).join('')}</div>
    ${R?`<div class="banner" style="margin:10px 0">Changing your ${esc(R.service)} on ${esc(when(R.starts_at))}. <button class="mini" id="stopres" style="margin-left:6px">Keep current time</button></div>`:''}`;
   const foot=(l1,l2,btn)=>`<div class="bfoot"><div><b>${l1}</b><span class="note small">${l2}</span></div>${btn}</div>`;
   if(BK.step===1){
@@ -2954,6 +2970,76 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
 
+/* ---------- Sign in: Google, Microsoft, Facebook, email. Pick "book" or "business" when signing up ---------- */
+const OAUTH={google:['Google','<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>'],
+ azure:['Microsoft','<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="#F25022" d="M1 1h10.5v10.5H1z"/><path fill="#7FBA00" d="M12.5 1H23v10.5H12.5z"/><path fill="#00A4EF" d="M1 12.5h10.5V23H1z"/><path fill="#FFB900" d="M12.5 12.5H23V23H12.5z"/></svg>'],
+ facebook:['Facebook','<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M15.4 15.5l.5-3.5h-3.3V9.8c0-1 .5-1.9 2-1.9h1.5v-3s-1.4-.2-2.7-.2c-2.8 0-4.6 1.7-4.6 4.7V12H5.7v3.5h3.1V24a12.4 12.4 0 0 0 3.8 0v-8.5z"/></svg>']};
+let PROVIDERS=null;
+async function providers(){if(PROVIDERS)return PROVIDERS;try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}});PROVIDERS=(await r.json()).external||{}}catch(e){PROVIDERS={}}return PROVIDERS}
+function authView(mode){
+  if(S.session){location.hash=UI.authNext||'#account';return}
+  UI.authMode=mode;const up=mode==='signup',biz=UI.upkind==='biz'||/join/.test(UI.authNext||'');
+  app.innerHTML=`<section class="view wrap"><div class="auth"><h1>${up?'Create your account':'Welcome back'}</h1><p class="lead">${up?(biz?'Set up your business after this. Your first 7 days are free.':'Keep your bookings in one place and message your pros.'):'Sign in to see your bookings and your business.'}</p>
+   ${up?`<div class="seg upkind" role="group" aria-label="I'm here to"><button type="button" data-upkind="client" aria-pressed="${!biz}">I'm booking</button><button type="button" data-upkind="biz" aria-pressed="${biz}">I run a business</button></div>`:''}
+   <div class="oauth">${Object.entries(OAUTH).map(([k,[n,i]])=>`<button type="button" class="oabtn" data-oauth="${k}">${i}<span>Continue with ${n}</span></button>`).join('')}</div>
+   <div class="or">or use email</div>
+   <form class="form" id="authf" novalidate>
+   ${up?`<label for="u-name" style="margin-top:0">Full name</label><input id="u-name" autocomplete="name" placeholder="Your name" required>
+   <label for="u-phone">WhatsApp number</label><input id="u-phone" inputmode="tel" autocomplete="tel" placeholder="876 555 0123">`:''}
+   <label for="u-email" ${up?'':'style="margin-top:0"'}>Email</label><input id="u-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+   <label for="u-pass">Password</label><input id="u-pass" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'At least 6 characters':''}" required>
+   ${up?`<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px"><input type="checkbox" id="u-terms" style="width:22px;min-height:22px;margin-top:2px"> <span class="note">I agree to the <a href="#terms" target="_blank">terms</a> and <a href="#privacy" target="_blank">privacy policy</a>.</span></label>`:''}
+   <button class="pri wide" type="submit" id="authgo">${up?'Create account':'Sign in'}</button><p class="err" id="uerr" role="alert"></p>
+   ${up?'':'<button type="button" id="forgot" style="border:0;color:var(--blue);margin-top:4px">Forgot password?</button>'}
+   ${up?'<a class="btn wide" href="#signin" style="margin-top:14px">I already have an account</a>':'<a class="btn wide" href="#signup" style="margin-top:14px">Create an account</a>'}
+   ${biz?'':'<p class="note center" style="margin-top:14px">You can also book as a guest without an account.</p>'}</form></div></section>`;
+  if(up&&biz&&!UI.authNext)UI.authNext='#join';
+}
+async function oauth(p,btn){
+  const P=await providers();
+  if(!P[p]){toast(OAUTH[p][0]+' sign-in is being switched on. Use email for now.');return}
+  if(UI.authNext)LS.set('lineup.next',UI.authNext);
+  busy(btn,true);
+  const {error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+'/',scopes:p==='azure'?'email openid profile':undefined}});
+  if(error){busy(btn,false);toast(nice(error.message))}
+}
+
+/* ---------- Calendars ---------- */
+const gstamp=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+function addCalSheet(a){
+  const start=a.starts_at,end=new Date(new Date(a.starts_at).getTime()+(a.duration_min||30)*6e4).toISOString();
+  const title=a.service+' with '+a.staff_name,loc=[a.business_name,a.address,a.area].filter(Boolean).join(', ');
+  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+gstamp(start)+'/'+gstamp(end)+'&location='+encodeURIComponent(loc)+'&details='+encodeURIComponent('Booked on '+BRAND.name);
+  const o='https://outlook.live.com/calendar/0/action/compose?subject='+encodeURIComponent(title)+'&startdt='+encodeURIComponent(start)+'&enddt='+encodeURIComponent(end)+'&location='+encodeURIComponent(loc);
+  UI.calA=a;
+  vsheet(`<h2>Add to your calendar</h2><p class="note">${esc(dayLabel(ymd(start)))}, ${tl(start)} · ${esc(a.service)}</p>
+   <div class="calopts"><a href="${esc(g)}" target="_blank" rel="noopener">${OAUTH.google[1]}<span>Google Calendar</span></a>
+   <button data-vics>${sv18(IC.bookings,20)}<span>iPhone or Apple Calendar</span></button>
+   <a href="${esc(o)}" target="_blank" rel="noopener">${OAUTH.azure[1]}<span>Outlook</span></a></div>`);
+}
+async function syncSheet(btn){
+  const me=S.staff.find(x=>x.id===chair());if(!me){toast('Pick a team member first.');return}
+  busy(btn,true);let t;try{t=await rpc('my_calendar_link',{p_staff:me.id,p_reset:false})}catch(e){toast(e.message);busy(btn,false);return}busy(btn,false);
+  const https=SB_URL+'/functions/v1/calendar-feed?t='+t,webcal=https.replace(/^https:/,'webcal:');
+  vsheet(`<h2>Sync to your calendar</h2><p class="note">${esc(firstName(me.display_name))}'s bookings show up in your phone's calendar and update on their own. New bookings, changes and cancellations all come through.</p>
+   <div class="calopts"><a href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}" target="_blank" rel="noopener">${OAUTH.google[1]}<span>Google Calendar<small>Updates every few hours</small></span></a>
+   <a href="${esc(webcal)}">${sv18(IC.bookings,20)}<span>iPhone or Apple Calendar<small>Updates about every 15 minutes</small></span></a>
+   <a href="https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(https)}&name=${encodeURIComponent(me.display_name+' bookings')}" target="_blank" rel="noopener">${OAUTH.azure[1]}<span>Outlook<small>Updates every few hours</small></span></a>
+   <button data-vcopy="${esc(https)}">${sv18(V4I.share,20)}<span>Copy the link<small>For any other calendar app</small></span></button></div>
+   <p class="note small">Keep this link private. Anyone with it can see the bookings. <button class="linkbtn" data-vcalreset>Make a new link</button> to stop the old one.</p>`);
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  try{
+  if(d.oauth){oauth(d.oauth,t);return}
+  if(d.upkind){UI.upkind=d.upkind;UI.authNext=d.upkind==='biz'?'#join':null;const keep={};['u-name','u-phone','u-email','u-pass'].forEach(k=>keep[k]=document.getElementById(k)?.value);authView('signup');Object.entries(keep).forEach(([k,v])=>{const el=document.getElementById(k);if(el&&v)el.value=v});return}
+  if(d.vaddcal!==undefined){const st=curStaff();if(st&&UI.bk[st]?.done)addCalSheet(UI.bk[st].done);return}
+  if(d.vics!==undefined){ics(UI.calA);closeV();return}
+  if(d.vsync!==undefined){syncSheet(t);return}
+  if(d.vcalreset!==undefined){const me=S.staff.find(x=>x.id===chair());await rpc('my_calendar_link',{p_staff:me.id,p_reset:true});toast('New link made. The old one has stopped working.');closeV();syncSheet();return}
+  }catch(x){toast(x.message||'Something went wrong. Try again.')}
+});
+
 /* ============ Start ============ */
 window.addEventListener('hashchange',route);
 let booted=false;
@@ -2962,13 +3048,13 @@ sb.auth.onAuthStateChange(async(ev,session)=>{
   if(ev==='PASSWORD_RECOVERY'){const np=prompt('Choose a new password (at least 6 characters)');if(np&&np.length>=6){const {error}=await sb.auth.updateUser({password:np});toast(error?nice(error.message):'Password updated.')}}
   if(!booted)return;
   if(was!==uid()){S.shop=null;S.shops=null;UI.view=null;await finishProfile();await loadMe();
-    if(ev==='SIGNED_IN'&&UI.authNext){const n=UI.authNext;UI.authNext=null;location.hash=n;return}
+    {const nx=UI.authNext||LS.get('lineup.next',null);if(ev==='SIGNED_IN'&&nx){UI.authNext=null;LS.set('lineup.next',null);location.hash=nx;return}}
     if(ev==='SIGNED_IN'&&/signin|signup/.test(location.hash))location.hash=S.shops?.length?'#dashboard':'#home';else route()}
 });
 (async()=>{
   const {data}=await sb.auth.getSession();S.session=data.session;
   if(S.session){await finishProfile();await loadMe()}
-  booted=true;route();
+  booted=true;{const nx=S.session&&LS.get('lineup.next',null);if(nx){LS.set('lineup.next',null);if(location.hash!==nx){location.hash=nx;}}}route();
 })();
 }
 
