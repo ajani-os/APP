@@ -85,7 +85,7 @@ const P = {
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
 };
 const I = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
-const BRANDMARK = `<span class="mk">${I('check')}</span>`;
+const BRANDMARK = `<span class="mk">${I('plus')}</span>`;
 
 /* ---------- sheets ---------- */
 function sheet(html, opts={}){
@@ -126,21 +126,57 @@ function legal(kind){
   app.innerHTML = `<div class="top"><button class="iconbtn" onclick="history.length>1?history.back():location.hash=''" aria-label="Back">${I('back')}</button><a class="brand" href="#">${BRANDMARK}${N}</a></div><div class="wrap legal">${kind==='terms'?terms:privacy}${FOOT()}</div>`;
 }
 
+/* ---------- avatars, constants ---------- */
+const hue = s => { let h=0; for(const ch of String(s||'')) h=(h*31+ch.charCodeAt(0))>>>0; return 'g'+(h%6+1); };
+const AV = (n, cls='') => `<span class="av ${hue(n)} ${cls}">${esc(initials(n))}</span>`;
+const PARISHES = ['Kingston','St Andrew','St Catherine','Clarendon','Manchester','St Elizabeth','Westmoreland','Hanover','St James','Trelawny','St Ann','St Mary','Portland','St Thomas'];
+const SPECIALTIES = ['General practice','Family medicine','Paediatrics','Obstetrics and gynaecology','Internal medicine','Dermatology','Cardiology','Psychiatry','Ear, nose and throat','Orthopaedics','Urology','Ophthalmology','Dentistry','Optometry','Physiotherapy','Other'];
+const AREAS = ['Portmore','Spanish Town','Old Harbour','Linstead','Half Way Tree','New Kingston','Liguanea','Papine','Constant Spring','Cross Roads','Downtown Kingston','May Pen','Mandeville','Christiana','Santa Cruz','Black River','Junction','Savanna-la-Mar','Negril','Lucea','Montego Bay','Falmouth','St Ann\'s Bay','Ocho Rios','Browns Town','Port Maria','Annotto Bay','Port Antonio','Morant Bay'];
+const ptTabs = cur => `<nav class="tabbar" aria-label="Main"><a href="#find" aria-label="Find a doctor" aria-current="${cur==='find'?'page':'false'}">${I('search')}</a><a class="cta" href="#find"><span class="orb">${I('plus')}</span>Book a doctor</a><a href="#me" aria-label="My visits" aria-current="${cur==='me'?'page':'false'}">${I('cal')}</a></nav>`;
+
 /* ---------- landing ---------- */
-function landing(){
-  const saved = LS.get('docket.visits',[]);
-  app.innerHTML = `<div class="top"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span><a class="btn sm" href="#app">Clinic sign in</a></div>
-  <div class="wrap">
-    <div style="margin:22px 0 24px"><span class="chip">For private clinics in Jamaica</span>
-      <h1 style="font-size:36px;margin-top:14px">No more <span class="light">clipboards.</span><br>Patients book and <span class="light">fill forms</span> from their phone.</h1>
-      <p class="note" style="font-size:16px;margin-top:12px">${esc(BRAND.tagline)} Every form lands in the right patient file, numbered and sorted.</p></div>
-    <div class="row" style="flex-wrap:wrap"><a class="btn pri" href="#app">Set up my clinic</a><a class="btn" href="#me">My visits</a></div>
-    <div class="grid2" style="margin-top:28px">
-      ${[['cal','Online booking','Patients book from your link or QR poster. Reminders go out by email.'],['form','Digital intake forms','New patient, returning and child forms, signed on the phone.'],['folder','Patient files','One numbered file per patient, sorted automatically.'],['receipt','Receipts','Checkout in seconds. The patient gets an emailed receipt.']].map(([i,t,s])=>`<div class="card flat"><div class="tile">${I(i)}</div><h3 style="margin-top:12px">${t}</h3><p class="note" style="margin-top:4px">${s}</p></div>`).join('')}
+async function landing(){
+  let meta={doctors:0,clinics:0}, docs=[];
+  app.innerHTML = spin();
+  try{ [meta, docs] = await Promise.all([rpc('directory_meta'), rpc('directory',{p_parish:null,p_specialty:null,p_q:null})]); }catch(e){}
+  const faces = docs.slice(0,4).map(d=>AV(d.name)).join('');
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span><a class="btn sm" href="#login">Sign in</a></div>
+  <div class="wrap wide" style="max-width:1080px">
+    <div class="grid2" style="align-items:center;margin-top:6px">
+      <div>
+        <span class="chip glass">${I('pin')} Private doctors across Jamaica</span>
+        <h1 class="disp" style="margin-top:18px">Your doctor,<br><b>booked</b> <span class="soft">in a minute.</span></h1>
+        <p class="note" style="font-size:16.5px;margin-top:14px;max-width:440px">Find a doctor near you, pick a time, and fill in your forms on your phone. No calls, no clipboards.</p>
+        <form class="searchbar" style="margin-top:20px" onsubmit="event.preventDefault();location.hash='#find?q='+encodeURIComponent(this.q.value)">${I('search')}<input name="q" placeholder="Search doctor, clinic, area or specialty" autocomplete="off" aria-label="Search"></form>
+        <div class="row" style="margin-top:14px;flex-wrap:wrap"><a class="btn pri" href="#find">Find a doctor</a><a class="btn" href="#me">My visits</a></div>
+      </div>
+      <div class="orbart" style="min-height:320px"><span class="ring"></span><div class="in" style="position:absolute;left:0;bottom:0">
+        <div class="glass" style="border-radius:24px;padding:14px 16px;display:inline-flex;gap:12px;align-items:center">${faces?`<span class="stack-av">${faces}</span>`:''}<div><b style="font-size:20px;font-weight:600">${meta.doctors||0}</b> <span class="note">doctors</span><br><span class="note small">${meta.clinics||0} clinic${meta.clinics===1?'':'s'} on ${esc(BRAND.name)}</span></div></div></div></div>
     </div>
-    ${saved.length?`<div class="banner green">${I('cal')}<div>You have visits saved on this phone. <a href="#me">See my visits</a></div></div>`:''}
+    <div class="bento" style="margin-top:22px">
+      <a class="tilebig green span2" href="#find"><span class="arrow">${I('chev')}</span><span class="lb">For patients</span><div><div class="big">Find a doctor<br>near you</div><p class="s" style="margin-top:6px">By parish, area or specialty. Free to use.</p></div></a>
+      <a class="tilebig dark span2" href="#login?as=clinic"><span class="arrow">${I('chev')}</span><span class="lb">For clinics</span><div><div class="big">Run your front desk<br>from one screen</div><p class="s" style="margin-top:6px">Bookings, forms, patient files and receipts. 30 days free.</p></div></a>
+      <div class="tilebig"><span class="lb">Digital forms</span><div class="big" style="font-size:20px">Signed on your phone</div></div>
+      <div class="tilebig"><span class="lb">Reminders</span><div class="big" style="font-size:20px">Never miss a visit</div></div>
+      <div class="tilebig"><span class="lb">Receipts</span><div class="big" style="font-size:20px">Emailed to you</div></div>
+      <div class="tilebig"><span class="lb">Private</span><div class="big" style="font-size:20px">Only your doctor sees your answers</div></div>
+    </div>
+    <div class="sh"><h2>How it works</h2></div>
+    <div class="steps3">${[['Find','Search doctors by area, specialty or name, and see who has times free today.'],['Book','Pick a time and fill in the clinic\'s form. It takes about two minutes.'],['Go','Get a reminder before your visit, and your receipt after.']].map(([t,s],i)=>`<div class="card row" style="align-items:flex-start;gap:14px"><span class="n">${i+1}</span><div><h3>${t}</h3><p class="note" style="margin-top:2px">${s}</p></div></div>`).join('')}</div>
     ${FOOT()}
   </div>`;
+}
+
+/* ---------- sign in chooser ---------- */
+function loginChooser(as){
+  if(as==='clinic') return staffAuth('in');
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#" aria-label="Back">${I('back')}</a><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
+  <div class="wrap">
+    <h1 class="disp" style="margin-top:14px;font-size:40px">Sign in<br><span class="soft">as a</span> <b>patient</b> <span class="soft">or</span> <b>clinic.</b></h1>
+    <div style="display:grid;gap:12px;margin-top:24px">
+      <a class="role tilebig green" href="#me" style="min-height:170px"><span class="arrow">${I('chev')}</span><span class="lb">Patient</span><div><div class="big">My visits and receipts</div><p class="s" style="margin-top:6px">Sign in with a code sent to your email. No password.</p></div></a>
+      <a class="role tilebig dark" href="#login?as=clinic" style="min-height:170px"><span class="arrow">${I('chev')}</span><span class="lb">Clinic</span><div><div class="big">Doctors and front desk</div><p class="s" style="margin-top:6px">Email and password, with optional 2-step sign-in.</p></div></a>
+    </div>${FOOT()}</div>`;
 }
 
 /* ---------- MFA ---------- */

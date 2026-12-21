@@ -9,6 +9,7 @@ async function clinicPage(slug){
   if(BK.slug!==slug) Object.assign(BK,{slug,step:0,type:null,prov:null,day:null,time:null,who:'me',p:{},a:{},consent:false,mk:false});
   BK.C = C;
   if(C.providers.length===1) BK.prov = C.providers[0].id;
+  if(UI.handoff && UI.handoff.slug===slug){ Object.assign(BK,{prov:UI.handoff.prov,type:UI.handoff.type,day:UI.handoff.day,time:UI.handoff.time,step:3}); UI.handoff=null; }
   if(S.session && !BK.prefilled){ try{ const pr = await q(sb.from('profiles').select('*').eq('id',S.session.user.id).maybeSingle()); if(pr) BK.p = {...pr, emergency: [pr.emergency_name,pr.emergency_phone].filter(Boolean).join(' ')}; else BK.p.email = S.session.user.email; }catch(e){} BK.prefilled=1; }
   bookRender();
 }
@@ -21,30 +22,30 @@ function hoursText(H){
 function bookRender(){
   const C = BK.C, c = C.clinic, step = BK.step;
   const type = C.types.find(t=>t.id===BK.type), prov = C.providers.find(p=>p.id===BK.prov);
-  const top = `<div class="top"><button class="iconbtn" data-bk="back" aria-label="Back">${I('back')}</button><div class="grow"><div class="ttl">${esc(c.name)}</div></div></div>`;
+  const top = `<div class="top" style="background:transparent"><button class="iconbtn" data-bk="back" aria-label="Back">${I('back')}</button><div class="grow"><div class="ttl">${esc(c.name)}</div></div><span class="chip glass">Step ${step} of 5</span></div>`;
   const bar = n => `<div class="steps">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
   let body = '';
   if(!c.open){ app.innerHTML = top+`<div class="wrap"><div class="empty"><div class="tile">${I('phone')}</div><h2>Online booking is paused</h2><p style="margin-top:6px">Please call ${esc(c.name)}${c.phone?' at <a href="tel:'+esc(c.phone)+'">'+esc(c.phone)+'</a>':''} to book.</p></div></div>`; return; }
   if(step===0){
-    app.innerHTML = `<div class="top"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span><a class="btn sm" href="#me">My visits</a></div>
+    app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#find" aria-label="All doctors">${I('back')}</a><span class="grow"></span><a class="iconbtn" href="#me" aria-label="My visits">${I('user')}</a></div>
     <div class="wrap">
-      <div class="hero" style="margin-top:8px"><span class="chip">${esc(c.parish||'Jamaica')}</span>
-        <h1 style="margin-top:14px;font-size:30px;color:#fff">${esc(c.name)}</h1>
-        ${c.about?`<p class="s" style="margin-top:8px">${esc(c.about)}</p>`:''}
-        <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn" data-bk="start">${I('cal')} Book a visit</button></div></div>
+      <div class="orbart" style="margin-top:4px"><span class="ring"></span><div class="in" style="padding-top:30px"><span class="chip glass">${I('pin')} ${esc([c.area,c.parish].filter(Boolean).join(', ')||'Jamaica')}</span>
+        <h1 class="disp" style="margin-top:16px;font-size:40px">${esc(c.name)}</h1>
+        ${c.about?`<p class="note" style="margin-top:10px;max-width:420px">${esc(c.about)}</p>`:''}
+        <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn pri" data-bk="start">${I('cal')} Book a visit</button>${c.phone?`<a class="btn" href="tel:${esc(c.phone)}">${I('phone')} Call</a>`:''}</div></div></div>
       <div class="sh"><h2>Doctors</h2></div>
-      <div class="list">${C.providers.map(p=>`<div class="li"><span class="av">${esc(initials(p.name))}</span><div class="grow"><div class="t">${esc(p.name)}</div><div class="s">${esc(p.title||'')}</div></div></div>`).join('')}</div>
+      <div class="docs">${C.providers.map((p,i)=>`<a class="doc ${i===0?'feat':''}" href="#d/${p.id}" style="min-height:170px"><div class="sp">${esc(p.specialty||p.title||'')}</div><div class="nm">${esc(p.name)}</div><div class="ft"><span class="note">See times</span>${AV(p.name)}</div></a>`).join('')}</div>
       <div class="sh"><h2>Visits and prices</h2></div>
-      <div class="list">${C.types.map(t=>`<div class="li"><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${t.duration_min} min</div></div><b>${money(t.price_jmd)}</b></div>`).join('')}</div>
+      <div class="list">${C.types.map(t=>`<div class="li"><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${t.duration_min} min</div></div><span style="font-size:17px">${money(t.price_jmd)}</span></div>`).join('')}</div>
       <div class="grid2" style="margin-top:14px">
         <div class="card flat"><h3>Opening hours</h3><div style="margin-top:8px">${hoursText(C.hours)}</div></div>
         <div class="card flat"><h3>Find us</h3><p class="note" style="margin-top:8px">${esc([c.address,c.parish].filter(Boolean).join(', '))||'Address not listed'}</p>
-          <div class="row" style="margin-top:12px;flex-wrap:wrap">${c.address?`<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}">${I('pin')} Directions</a>`:''}${c.phone?`<a class="btn sm" href="tel:${esc(c.phone)}">${I('phone')} Call</a>`:''}</div></div>
+          <div class="row" style="margin-top:12px;flex-wrap:wrap">${c.address||c.lat!=null?`<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${c.lat!=null?c.lat+','+c.lng:encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}">${I('pin')} Directions</a>`:''}${c.phone?`<a class="btn sm" href="tel:${esc(c.phone)}">${I('phone')} Call</a>`:''}</div></div>
       </div>${FOOT()}</div>`;
     return;
   }
   if(step===1){
-    body = `${bar(1)}<h1>What do you need?</h1><p class="note" style="margin-top:6px">Pick the type of visit${C.providers.length>1?' and your doctor':''}.</p>
+    body = `${bar(1)}<h1 class="disp" style="font-size:38px">What do<br>you <b>need?</b></h1><p class="note" style="margin-top:6px">Pick the type of visit${C.providers.length>1?' and your doctor':''}.</p>
     <div style="margin-top:18px">${C.types.map(t=>`<button class="opt" data-type="${t.id}" aria-pressed="${BK.type===t.id}"><span class="rad"></span><span class="grow"><b>${esc(t.name)}</b><span class="note" style="display:block">${t.duration_min} min</span></span><b>${money(t.price_jmd)}</b></button>`).join('')}</div>
     ${C.providers.length>1?`<label>Doctor</label><div class="pills">${C.providers.map(p=>`<button class="pill" data-prov="${p.id}" aria-pressed="${BK.prov===p.id}">${esc(p.name)}</button>`).join('')}</div>`:''}
     <div class="footbar"><button class="btn pri wide" data-bk="next" ${BK.type&&BK.prov?'':'disabled'}>Choose a time</button></div>`;
@@ -52,14 +53,14 @@ function bookRender(){
   if(step===2){
     const days=[]; for(let i=0;i<21;i++){ const d=addDays(today(),i); const h=C.hours.find(x=>x.weekday===dow(d)); days.push({d,closed:!h||h.closed}); }
     if(!BK.day){ const f=days.find(x=>!x.closed); BK.day=f&&f.d; }
-    body = `${bar(2)}<h1>Pick a time</h1><p class="note" style="margin-top:6px">${esc(type?.name||'')} with ${esc(prov?.name||'')}</p>
+    body = `${bar(2)}<h1 class="disp" style="font-size:38px">Pick a <b>time</b></h1><p class="note" style="margin-top:6px">${esc(type?.name||'')} with ${esc(prov?.name||'')}</p>
     <div class="daystrip" style="margin-top:18px">${days.map(x=>`<button class="day" data-day="${x.d}" aria-pressed="${BK.day===x.d}" ${x.closed?'disabled':''}><span>${fmt(x.d+'T12:00:00-05:00',{weekday:'short'})}</span><b>${+x.d.slice(8)}</b><span>${fmt(x.d+'T12:00:00-05:00',{month:'short'})}</span></button>`).join('')}</div>
     <div id="slots" style="margin-top:16px">${spin()}</div>
     <div class="footbar"><button class="btn pri wide" data-bk="next" ${BK.time?'':'disabled'}>Continue</button></div>`;
   }
   if(step===3){
     const p=BK.p, child=BK.who==='child';
-    body = `${bar(3)}<h1>${child?'Your child\'s details':'Your details'}</h1><p class="note" style="margin-top:6px">The clinic uses this to find or create your file.</p>
+    body = `${bar(3)}<h1 class="disp" style="font-size:38px">${child?'Your child\'s <b>details</b>':'Your <b>details</b>'}</h1><p class="note" style="margin-top:6px">The clinic uses this to find or create your file.</p>
     <div class="seg" style="margin-top:16px"><button data-who="me" aria-pressed="${!child}">For me</button><button data-who="child" aria-pressed="${child}">For my child</button></div>
     ${child?`<label for="f-g">Your name (parent or guardian)</label><input id="f-g" data-p="guardian_name" value="${esc(p.guardian_name||'')}" autocomplete="name">`:''}
     <label for="f-n">${child?'Child\'s full name':'Full name'}</label><input id="f-n" data-p="full_name" value="${esc(p.full_name||'')}" autocomplete="${child?'off':'name'}">
@@ -77,7 +78,7 @@ function bookRender(){
   }
   if(step===5){
     const sigOk = (BK.sig||'').trim().length>1;
-    body = `${bar(5)}<h1>Review and sign</h1>
+    body = `${bar(5)}<h1 class="disp" style="font-size:38px">Review and <b>sign</b></h1>
     <div class="summary" style="margin-top:16px"><div class="tile">${I('cal')}</div><div class="grow"><b>${esc(type.name)}</b><div class="note">${dlong(BK.time)}, ${tl(BK.time)} · ${esc(prov.name)}</div></div><b>${money(type.price_jmd)}</b></div>
     <div class="summary"><div class="tile">${I('user')}</div><div class="grow"><b>${esc(BK.p.full_name)}</b><div class="note">Born ${dobFmt(BK.p.dob)} · ${esc(BK.p.phone)}</div></div><button class="btn sm ghost" data-bk="goto3">Edit</button></div>
     <label class="check"><input type="checkbox" id="cn" ${BK.consent?'checked':''}><span>I agree to share these details and my form answers with <b>${esc(c.name)}</b> so they can care for me, as set out in the <a href="#privacy" target="_blank">privacy notice</a>.</span></label>
@@ -182,7 +183,7 @@ async function visitPage(tok, isNew){
   const ST = {booked:['Booked','blue'],arrived:['Checked in','amber'],with_doctor:['With the doctor',''],done:['Completed','grey'],no_show:['Missed','red'],cancelled:['Cancelled','red']}[V.status];
   const c = V.clinic, maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}`;
   const inv = V.invoice;
-  app.innerHTML = `<div class="top"><a class="iconbtn" href="#me" aria-label="My visits">${I('back')}</a><div class="ttl grow">Your visit</div></div>
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#me" aria-label="My visits">${I('back')}</a><div class="ttl grow">Your visit</div></div>
   <div class="wrap">
     ${isNew?`<div class="banner green">${I('check')}<div><b>You're booked.</b> Your form has been sent to ${esc(c.name)}. Save this page, or find it later under My visits.</div></div>`:''}
     <div class="hero" style="margin-top:14px"><div class="row between"><span class="chip">${ST[0]}</span><span class="s small">File ${esc(V.file_no)}</span></div>
@@ -248,10 +249,11 @@ async function mePage(){
   const up = all.filter(v=>new Date(v.starts_at)>new Date() && v.status!=='cancelled').sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
   const past = all.filter(v=>!up.includes(v)).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
   const row = v => `<a class="li" href="#v/${v.token}"><span class="tile">${I(v.invoice?'receipt':'cal')}</span><div class="grow"><div class="t">${esc(v.visit)}</div><div class="s">${dl(v.starts_at)}, ${tl(v.starts_at)} · ${esc(v.clinic)}${v.patient?' · '+esc(firstName(v.patient)):''}</div></div>${v.status==='cancelled'?'<span class="chip red">Cancelled</span>':''}${I('chev')}</a>`;
-  app.innerHTML = `<div class="top"><a class="iconbtn" href="#" aria-label="Home">${I('back')}</a><div class="ttl grow">My visits</div></div>
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${S.session&&!S.clinics.length?'':`<a class="btn sm" href="#login?as=clinic">Clinic sign in</a>`}</div>
   <div class="wrap">
-    <div class="sh" style="margin-top:6px"><h2>Upcoming</h2></div>
-    ${up.length?`<div class="list">${up.map(row).join('')}</div>`:`<div class="card flat empty"><div class="tile">${I('cal')}</div>No upcoming visits. Use the link or QR code from your clinic to book.</div>`}
+    <h1 class="disp" style="margin-top:6px">My <b>visits</b></h1>
+    <div class="sh"><h2>Upcoming</h2></div>
+    ${up.length?`<div class="list">${up.map(row).join('')}</div>`:`<div class="card flat empty"><div class="tile">${I('cal')}</div>No upcoming visits.<div style="margin-top:12px"><a class="btn pri sm" href="#find">Find a doctor</a></div></div>`}
     ${past.length?`<div class="sh"><h2>Past and receipts</h2></div><div class="list">${past.map(row).join('')}</div>`:''}
     ${S.session && !S.clinics.length ? `
       <div class="sh"><h2>Clinics that hold your details</h2></div>
@@ -259,7 +261,7 @@ async function mePage(){
       <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn" data-me="out">${I('logout')} Sign out</button><button class="btn danger" data-me="del">${I('trash')} Delete my account</button></div>`
     : `<div class="card flat" style="margin-top:22px"><h3>See your visits on any phone</h3><p class="note" style="margin-top:6px">Visits booked on this phone are saved here. Sign in with your email to keep them across phones.</p>
       <label for="me-e">Email</label><input id="me-e" type="email" autocomplete="email"><button class="btn pri wide" style="margin-top:12px" data-me="code">Email me a sign-in code</button></div>`}
-    ${FOOT()}</div>`;
+    ${FOOT()}</div>${ptTabs('me')}`;
 }
 document.addEventListener('click', async e => {
   const t=e.target.closest('[data-me]'); if(!t) return; const a=t.dataset.me;
@@ -277,3 +279,118 @@ document.addEventListener('click', async e => {
     s.querySelector('#dgo').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await rpc('delete_my_account'); await sb.auth.signOut(); LS.set('docket.visits',[]); closeSheet(); toast('Your account has been deleted.'); location.hash=''; }catch(x){ toast(x.message); busy(ev.currentTarget,false); } };
   }
 });
+
+/* ============ Directory ============ */
+const FIND = { parish:LS.get('docket.parish',''), spec:'', q:'', view:'list', near:false, pos:null };
+function kmBetween(a,b){ const R=6371,r=x=>x*Math.PI/180; const d1=r(b.lat-a.lat), d2=r(b.lng-a.lng); const h=Math.sin(d1/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(d2/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+const freeLabel = t => { if(!t) return ''; const d=ymd(t); return d===today()?'Today '+tl(t):d===addDays(today(),1)?'Tomorrow':fmt(t,{weekday:'short'}); };
+async function findPage(){
+  const qs=new URLSearchParams(location.hash.split('?')[1]||''); if(qs.get('q')!=null){ FIND.q=qs.get('q'); }
+  if(!UI.findShell){ app.innerHTML = spin(); }
+  let list=[], meta={specialties:[]};
+  try{ [list, meta] = await Promise.all([rpc('directory',{p_parish:FIND.parish||null,p_specialty:FIND.spec||null,p_q:FIND.q||null}), UI.meta?Promise.resolve(UI.meta):rpc('directory_meta')]); UI.meta=meta; }catch(e){ app.innerHTML=`<div class="wrap"><div class="empty">${esc(e.message)}</div></div>`; return; }
+  if(FIND.near && FIND.pos){ list.forEach(d=>d.km = d.lat!=null? kmBetween(FIND.pos,{lat:d.lat,lng:d.lng}) : null); list.sort((a,b)=>(a.km??1e9)-(b.km??1e9)); }
+  UI.dir=list;
+  const todayN = list.filter(d=>d.next_free && ymd(d.next_free)===today()).length;
+  const specs = ['', ...new Set([...(meta.specialties||[]), ...SPECIALTIES.slice(0,4)])];
+  const card = (d,i) => `<a class="doc ${i===0&&!FIND.q?'feat':''}" href="#d/${d.id}">
+     <div><div class="sp">${esc(d.specialty)}</div><div class="yr">${esc(d.clinic)}</div>${d.next_free?`<span class="free">${esc(freeLabel(d.next_free))}</span>`:''}</div>
+     <div class="nm">${esc(d.name.replace(/^Dr\.?\s+/i,'Dr. '))}</div>
+     <div class="ft"><div class="note">${d.km!=null&&FIND.near?d.km.toFixed(1)+' km away':esc(d.area||d.parish||'')}${d.from_price?'<br>from '+money(d.from_price):''}</div>${AV(d.name)}</div></a>`;
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${S.session?'':`<a class="btn sm" href="#login">Sign in</a>`}<a class="iconbtn" href="#me" aria-label="My visits">${I('user')}</a></div>
+  <div class="wrap wide">
+    <div class="row between" style="align-items:flex-end;flex-wrap:wrap;gap:14px;margin-top:4px">
+      <h1 class="disp">Find a<br><b>doctor</b></h1>
+      <div class="seg"><button data-fv="list" aria-pressed="${FIND.view==='list'}">List</button><button data-fv="map" aria-pressed="${FIND.view==='map'}">Map</button></div></div>
+    <form class="searchbar" style="margin-top:18px" id="fq-f">${I('search')}<input id="fq" value="${esc(FIND.q)}" placeholder="Doctor, clinic, area or specialty" autocomplete="off" aria-label="Search"></form>
+    <div class="pills" style="margin-top:12px">
+      <button class="pill" data-near aria-pressed="${FIND.near}">${I('pin')} Near me</button>
+      <select class="pill" id="fparish" aria-label="Parish"><option value="">All parishes</option>${PARISHES.map(p=>`<option ${FIND.parish===p?'selected':''}>${p}</option>`).join('')}</select>
+      ${specs.map(s=>`<button class="pill" data-spec="${esc(s)}" aria-pressed="${FIND.spec===s}">${s?esc(s):'All'}</button>`).join('')}
+    </div>
+    <div class="row between" style="margin:16px 2px 10px"><span class="note">${list.length} doctor${list.length===1?'':'s'}${FIND.parish?' in '+esc(FIND.parish):''}</span>${todayN?`<span class="chip">${todayN} with times today</span>`:''}</div>
+    ${FIND.view==='map'?`<div id="map"></div><p class="note small" style="margin-top:8px">Only clinics that have pinned their location show on the map.</p>`:
+      list.length?`<div class="docs">${list.map(card).join('')}</div>`:`<div class="card empty"><div class="tile">${I('search')}</div>No doctors match yet. Try another area or clear the filters.<div style="margin-top:12px"><button class="btn sm" data-fclear>Clear filters</button></div></div>`}
+    <div class="card" style="margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="grow"><h3>Run a clinic?</h3><p class="note">List your doctors here and take bookings online. 30 days free.</p></div><a class="btn dark" href="#login?as=clinic">Get started</a></div>
+    ${FOOT()}
+  </div>${ptTabs('find')}`;
+  if(FIND.view==='map') drawMap(list);
+}
+function drawMap(list){
+  const el=document.getElementById('map'); if(!el) return;
+  if(!window.L){ el.innerHTML='<div class="empty">The map could not load. Check your connection.</div>'; return; }
+  const pts=list.filter(d=>d.lat!=null);
+  const m=L.map(el,{zoomControl:false,attributionControl:true}).setView(FIND.pos?[FIND.pos.lat,FIND.pos.lng]:[18.05,-77.1], FIND.pos?12:9);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',maxZoom:19}).addTo(m);
+  const icon=L.divIcon({className:'',html:'<div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#0B7D55,#4CC991);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25)"></div>',iconSize:[22,22],iconAnchor:[11,11]});
+  pts.forEach(d=>L.marker([d.lat,d.lng],{icon}).addTo(m).bindPopup(`<b>${esc(d.name)}</b><br>${esc(d.clinic)}<br>${esc(d.specialty)}<br><a href="#d/${d.id}">See times</a>`));
+  if(pts.length>1 && !FIND.pos) m.fitBounds(pts.map(d=>[d.lat,d.lng]),{padding:[40,40]});
+  if(FIND.pos) L.circleMarker([FIND.pos.lat,FIND.pos.lng],{radius:7,color:'#0D1412',fillColor:'#0D1412',fillOpacity:1}).addTo(m);
+}
+document.addEventListener('submit', e => { if(e.target.id==='fq-f'){ e.preventDefault(); FIND.q=$('#fq').value.trim(); history.replaceState(null,'','#find'); findPage(); } });
+document.addEventListener('change', e => { if(e.target.id==='fparish'){ FIND.parish=e.target.value; LS.set('docket.parish',FIND.parish); findPage(); } });
+let fqT; document.addEventListener('input', e => { if(e.target.id==='fq'){ clearTimeout(fqT); fqT=setTimeout(()=>{ FIND.q=e.target.value.trim(); const pos=e.target.selectionStart; findPage().then(()=>{ const i=$('#fq'); if(i){ i.focus(); i.setSelectionRange(pos,pos); } }); },400); } });
+document.addEventListener('click', e => {
+  if(!location.hash.startsWith('#find')) return;
+  const t=e.target.closest('button'); if(!t) return;
+  if(t.dataset.fv){ FIND.view=t.dataset.fv; findPage(); }
+  if(t.dataset.spec!=null){ FIND.spec=t.dataset.spec; findPage(); }
+  if(t.hasAttribute('data-fclear')){ Object.assign(FIND,{parish:'',spec:'',q:'',near:false}); LS.set('docket.parish',''); history.replaceState(null,'','#find'); findPage(); }
+  if(t.hasAttribute('data-near')){
+    if(FIND.near){ FIND.near=false; return findPage(); }
+    if(!navigator.geolocation) return toast('Location is not available on this device. Pick a parish instead.');
+    toast('Finding doctors near you');
+    navigator.geolocation.getCurrentPosition(p=>{ FIND.pos={lat:p.coords.latitude,lng:p.coords.longitude}; FIND.near=true; findPage(); }, ()=>toast('Location was not allowed. Pick a parish instead.'), {timeout:10000,maximumAge:600000});
+  }
+});
+
+/* ============ Doctor profile ============ */
+async function doctorPage(id){
+  app.innerHTML = spin();
+  let D, C;
+  try{ D = await rpc('doctor_public',{p_id:id}); if(D) C = await rpc('clinic_public',{p_slug:D.clinic.slug}); }catch(e){ app.innerHTML=`<div class="wrap"><div class="empty">${esc(e.message)}</div></div>`; return; }
+  if(!D){ app.innerHTML=`<div class="wrap"><div class="empty"><h2>Doctor not found</h2><p style="margin-top:8px"><a href="#find">Find another doctor</a></p></div></div>`; return; }
+  UI.doc={D,C,type:C.types[0]?.id,day:null,time:null};
+  const c=D.clinic, nm=D.name.replace(/^Dr\.?\s+/i,'Dr. ').split(' ');
+  const days=[]; for(let i=0;i<14;i++){ const d=addDays(today(),i); const h=C.hours.find(x=>x.weekday===dow(d)); days.push({d,closed:!h||h.closed}); }
+  UI.doc.day = (D.next_free && ymd(D.next_free)) || days.find(x=>!x.closed)?.d;
+  const maps=`https://www.google.com/maps/search/?api=1&query=${c.lat!=null?c.lat+','+c.lng:encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}`;
+  app.innerHTML = `<div class="top" style="background:transparent"><button class="iconbtn" onclick="history.length>1?history.back():location.hash='#find'" aria-label="Back">${I('back')}</button><span class="grow"></span><button class="iconbtn" data-share aria-label="Share">${I('link')}</button></div>
+  <div class="wrap">
+    <div class="orbart sm" style="margin-top:4px"><span class="ring"></span><div class="in" style="padding-top:26px">
+      <span class="chip glass">${esc(D.specialty)}</span>
+      <h1 class="disp" style="margin-top:14px;font-size:42px">${esc(nm.slice(0,Math.ceil(nm.length/2)).join(' '))}<br>${esc(nm.slice(Math.ceil(nm.length/2)).join(' '))}</h1>
+      <p class="note" style="margin-top:6px">${esc(D.title||'')}${D.years_exp?' · '+D.years_exp+'+ years':''}</p></div></div>
+    <div class="card" style="margin-top:12px;display:grid;grid-template-columns:auto 1px 1fr;gap:16px;align-items:center">
+      <div><div style="font-size:24px;letter-spacing:-.03em">${D.from_price?money(D.from_price):'Ask'}</div><div class="note small">from, per visit</div></div><i style="background:var(--line);height:40px"></i>
+      <a href="${maps}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div style="font-size:17px;font-weight:500">${esc(c.name)}</div><div class="note small">${esc([c.address,c.area,c.parish].filter(Boolean).join(', '))}</div></a></div>
+    ${D.bio?`<p style="margin-top:16px;color:var(--ink-2)">${esc(D.bio)}</p>`:''}
+    <div class="row" style="margin-top:12px;flex-wrap:wrap">${(c.insurance||[]).map(x=>`<span class="chip glass">${I('shield')} ${esc(x)}</span>`).join('')}${D.languages?`<span class="chip glass">${esc(D.languages)}</span>`:''}</div>
+    <div class="sh"><h2>Visit type</h2></div>
+    <div class="pills">${C.types.map(t=>`<button class="pill" data-dtype="${t.id}" aria-pressed="${UI.doc.type===t.id}">${esc(t.name)} · ${money(t.price_jmd)}</button>`).join('')}</div>
+    <div class="sh"><h2>Schedule</h2><span class="note small">${D.next_free?'Next free: '+esc(freeLabel(D.next_free)):''}</span></div>
+    <div class="daystrip">${days.map(x=>`<button class="day" data-dday="${x.d}" aria-pressed="${UI.doc.day===x.d}" ${x.closed?'disabled':''}><span>${fmt(x.d+'T12:00:00-05:00',{weekday:'short'})}</span><b>${+x.d.slice(8)}</b><span>${fmt(x.d+'T12:00:00-05:00',{month:'short'})}</span></button>`).join('')}</div>
+    <div id="dslots" style="margin-top:12px">${spin()}</div>
+    <div class="card flat" style="margin-top:20px"><h3>Opening hours</h3><div style="margin-top:8px">${hoursText(C.hours)}</div></div>
+    ${FOOT()}
+  </div>
+  <nav class="tabbar" aria-label="Book"><a href="${maps}" target="_blank" rel="noopener" aria-label="Directions">${I('pin')}</a><button class="cta" data-dbook disabled style="opacity:.6"><span class="orb">${I('cal')}</span>Book appointment</button>${c.phone?`<a href="tel:${esc(c.phone)}" aria-label="Call">${I('phone')}</a>`:''}</nav>`;
+  loadDocSlots();
+}
+async function loadDocSlots(){
+  const b=$('#dslots'); if(!b) return; const U=UI.doc;
+  if(!U.day){ b.innerHTML='<p class="note">No open days in the next two weeks.</p>'; return; }
+  b.innerHTML=spin();
+  const sl = await rpc('free_slots',{p_slug:U.D.clinic.slug,p_provider:U.D.id,p_type:U.type,p_day:U.day}).catch(()=>[]);
+  b.innerHTML = sl.length?`<div class="times">${sl.map(t=>`<button class="time" data-dtime="${t}" aria-pressed="${U.time===t}">${tl(t)}</button>`).join('')}</div>`:'<p class="note">No free times on this day. Try another day.</p>';
+}
+document.addEventListener('click', async e => {
+  if(!location.hash.startsWith('#d/')) return;
+  const t=e.target.closest('button'); if(!t) return; const U=UI.doc;
+  if(t.dataset.dtype){ U.type=t.dataset.dtype; U.time=null; $$('[data-dtype]').forEach(x=>x.setAttribute('aria-pressed',x===t)); bookBtn(); loadDocSlots(); }
+  if(t.dataset.dday){ U.day=t.dataset.dday; U.time=null; $$('[data-dday]').forEach(x=>x.setAttribute('aria-pressed',x===t)); bookBtn(); loadDocSlots(); }
+  if(t.dataset.dtime){ U.time=t.dataset.dtime; $$('[data-dtime]').forEach(x=>x.setAttribute('aria-pressed',x===t)); bookBtn(); }
+  if(t.hasAttribute('data-dbook')){ if(!U.time) return toast('Pick a time first.'); UI.handoff={slug:U.D.clinic.slug,prov:U.D.id,type:U.type,day:U.day,time:U.time}; location.hash='#c/'+U.D.clinic.slug; }
+  if(t.hasAttribute('data-share')){ const url=location.href; try{ if(navigator.share) await navigator.share({title:U.D.name,url}); else { await navigator.clipboard.writeText(url); toast('Link copied.'); } }catch(x){} }
+});
+function bookBtn(){ const b=$('[data-dbook]'); if(!b) return; b.disabled=!UI.doc.time; b.style.opacity=UI.doc.time?1:.6; if(UI.doc.time) b.lastChild.textContent='Book '+tl(UI.doc.time); }

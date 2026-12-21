@@ -7,6 +7,9 @@ async function route(){
   if(h.startsWith('c/')) return clinicPage(h.slice(2).split('/')[0]);
   if(h.startsWith('v/')){ const [,tok,flag]=h.split('/'); return visitPage(tok, flag==='new'); }
   if(h==='me') return mePage();
+  if(h.startsWith('find')) return findPage();
+  if(h.startsWith('d/')) return doctorPage(h.slice(2));
+  if(h.startsWith('login')) return loginChooser(new URLSearchParams(h.split('?')[1]||'').get('as'));
   if(h.startsWith('app')) return staffRoute(h);
   if(S.session && S.clinics.length) { location.hash='#app/today'; return; }
   return landing();

@@ -25,7 +25,10 @@ async def main():
     sel=sys.argv[1] if len(sys.argv)>1 else 'all'
     if sel in('all','patient'):
       pg=await page(False)
-      await go(pg,'','p01-landing')
+      await go(pg,'','p01-landing',True)
+      await go(pg,'#find','p01b-find',True)
+      await go(pg,'#d/p1','p01c-doctor',True)
+      await go(pg,'#login','p01d-login')
       await go(pg,'#c/portmore-family-medical-1136','p02-clinic',True)
       await pg.click('[data-bk=start]');await pg.wait_for_timeout(300);await pg.click('[data-type=v1]');await pg.wait_for_timeout(200);await pg.click('[data-prov=p1]');await pg.wait_for_timeout(200);await pg.screenshot(path='s-p03-type.png')
       await pg.click('[data-bk=next]');await pg.wait_for_timeout(600);await pg.click('.day:not([disabled]) >> nth=1');await pg.wait_for_timeout(500);await pg.click('.time >> nth=2');await pg.wait_for_timeout(200);await pg.screenshot(path='s-p04-time.png')
@@ -45,7 +48,7 @@ async def main():
       await pg.goto('https://app.test/#app/today');await pg.wait_for_timeout(700);await pg.click('[data-ttab=waiting]');await pg.wait_for_timeout(500);await pg.click('[data-co]');await pg.wait_for_timeout(500);await pg.screenshot(path='s-s12-checkout.png')
       await pg.keyboard.press('Escape');await pg.wait_for_timeout(300);await pg.click('[data-new=book] >> nth=0');await pg.wait_for_timeout(700);await pg.screenshot(path='s-s13-book.png')
       pgd=await page(True,1366,860)
-      for h,n in [('#app/today','d01-today'),('#app/patients','d03-patients'),('#app/file/f2','d04-file'),('#app/calendar','d02-cal')]:
+      for h,n in [('#app/today','d01-today'),('#find','d00-find'),('#app/patients','d03-patients'),('#app/file/f2','d04-file'),('#app/calendar','d02-cal')]:
         await go(pgd,h,n)
       await pgd.click('[data-cview=week]');await pgd.wait_for_timeout(500);await pgd.screenshot(path='s-d05-week.png')
       pgm=await page(True,extra="window.__match=1")

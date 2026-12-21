@@ -3,268 +3,339 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F3F7F5">
+<meta name="theme-color" content="#EDF3F0">
 <title>Docket · Clinic bookings and forms</title>
 <meta name="description" content="Online booking, digital intake forms and patient files for private clinics in Jamaica.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B7A55'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>:root{
-  --em:#0B7A55;--em-d:#086245;--em-ink:#064A34;--mint:#E3F3EB;--mint-2:#CFEBDD;
-  --bg:#F3F7F5;--card:#FFFFFF;--ink:#0F1A16;--ink-2:#33413B;--mute:#6B7C75;--line:#E2EBE6;
-  --amber:#B7790F;--amber-bg:#FCF1DC;--red:#B4362A;--red-bg:#FBE7E4;--blue:#2F6FB5;--blue-bg:#E4EEF9;
-  --r:20px;--r-sm:14px;--sh:0 1px 2px rgba(15,26,22,.04),0 8px 24px rgba(15,26,22,.06);
-  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --em:#0C8A5E;--em-2:#16A974;--em-d:#08704C;--em-ink:#064532;--mint:#DDF3E8;--mint-2:#C4EAD7;--lime:#C9F0A8;
+  --bg:#EDF3F0;--ink:#0D1412;--ink-2:#2D3A35;--mute:#71817A;--line:rgba(13,20,18,.08);
+  --glass:rgba(255,255,255,.58);--glass-2:rgba(255,255,255,.78);--glass-b:rgba(255,255,255,.75);
+  --amber:#A86A0A;--amber-bg:rgba(255,214,140,.38);--red:#B3352A;--red-bg:rgba(255,178,166,.35);--blue:#2565A8;--blue-bg:rgba(176,208,247,.45);
+  --r:28px;--r-sm:18px;--sh:0 1px 1px rgba(10,40,30,.03),0 12px 36px rgba(10,50,35,.08);
+  --font:"Outfit","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --grad:linear-gradient(135deg,#0B7D55 0%,#13A06C 55%,#4CC991 100%);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;overflow-x:hidden}
-body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
-body::before{width:520px;height:520px;top:-180px;right:-160px;background:radial-gradient(circle,#BFE6D2 0%,rgba(191,230,210,0) 70%)}
-body::after{width:420px;height:420px;bottom:-160px;left:-140px;background:radial-gradient(circle,#D8EFE4 0%,rgba(216,239,228,0) 70%)}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:radial-gradient(38% 32% at 88% 6%,rgba(122,214,168,.55),transparent 70%),radial-gradient(32% 30% at 6% 32%,rgba(201,240,168,.45),transparent 70%),
+  radial-gradient(40% 35% at 70% 78%,rgba(150,222,196,.45),transparent 70%),radial-gradient(30% 28% at 12% 96%,rgba(214,241,230,.9),transparent 70%),linear-gradient(180deg,#F1F6F3,#E8F0EC)}
 a{color:var(--em)}
-h1,h2,h3{margin:0;letter-spacing:-.02em;font-weight:700}
-h1{font-size:28px;line-height:1.15}h2{font-size:20px}h3{font-size:16px}
+h1,h2,h3{margin:0;letter-spacing:-.025em}
+h1{font-size:34px;line-height:1.08;font-weight:400}
+h1 b,h2 b,.disp b{font-weight:600}
+h2{font-size:21px;font-weight:500}
+h3{font-size:16.5px;font-weight:600}
+.disp{font-size:44px;line-height:1.02;font-weight:300;letter-spacing:-.04em}
+.disp .soft{color:#8FA39B}
 p{margin:0}
 .light{font-weight:400;color:var(--mute)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
-input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;outline:none;transition:border .15s}
-textarea{min-height:84px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(11,122,85,.12)}
-label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:14px 0 6px}
+input,select,textarea{width:100%;border:1px solid rgba(13,20,18,.1);background:rgba(255,255,255,.85);border-radius:16px;padding:13px 16px;outline:none;transition:border .15s,box-shadow .15s}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--em);box-shadow:0 0 0 4px rgba(12,138,94,.12);background:#fff}
+input[disabled],select[disabled],textarea[disabled]{opacity:.65}
+label{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin:16px 0 7px}
 label .optl{font-weight:400;color:var(--mute)}
-.hint{font-size:12.5px;color:var(--mute);margin-top:4px}
-.note{color:var(--mute);font-size:13.5px}
+.hint{font-size:12.5px;color:var(--mute);margin-top:5px}
+.note{color:var(--mute);font-size:14px}
 .small{font-size:13px}
 .center{text-align:center}
 .row{display:flex;align-items:center;gap:10px}
 .row.between{justify-content:space-between}
 .grow{flex:1;min-width:0}
-.stack>*+*{margin-top:12px}
 .hide{display:none!important}
-.wrap{max-width:560px;margin:0 auto;padding:16px 18px 120px}
-.wide-wrap{max-width:1180px;margin:0 auto}
+.wrap{max-width:560px;margin:0 auto;padding:12px 20px 130px}
+.wrap.wide{max-width:1120px}
+
+/* glass */
+.glass,.card,.list,.stat,.opt,.summary,.wd,.check,.appt{background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--sh)}
+@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
+  body:not(.lowend) .glass,body:not(.lowend) .card,body:not(.lowend) .list,body:not(.lowend) .stat,body:not(.lowend) .opt,body:not(.lowend) .summary,body:not(.lowend) .wd,body:not(.lowend) .appt,body:not(.lowend) .check{-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
+  body:not(.lowend) .top{-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+  body:not(.lowend) .tabbar{-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
+  body:not(.lowend) .scrim{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  body:not(.lowend) .sheet{-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
+}
+body.lowend .glass,body.lowend .card,body.lowend .list,body.lowend .stat,body.lowend .opt,body.lowend .summary,body.lowend .wd,body.lowend .appt,body.lowend .check{background:rgba(255,255,255,.9)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;background:#fff;border:1px solid var(--line);color:var(--ink);transition:transform .08s,background .15s;text-decoration:none;white-space:nowrap}
-.btn:active{transform:scale(.98)}
-.btn.pri{background:var(--em);border-color:var(--em);color:#fff}
-.btn.pri:hover{background:var(--em-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:500;font-size:15px;background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.9);color:var(--ink);transition:transform .08s,filter .15s;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(10,40,30,.05)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(12,138,94,.28)}
+.btn.pri:hover{filter:brightness(1.05)}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn.ghost{background:transparent;border-color:transparent;color:var(--em)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--em);box-shadow:none}
 .btn.danger{color:var(--red)}
-.btn.sm{min-height:36px;padding:0 14px;font-size:13.5px}
+.btn.sm{min-height:38px;padding:0 16px;font-size:14px}
 .btn.wide{width:100%}
-.btn[disabled]{opacity:.55;pointer-events:none}
-.iconbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);flex:none}
+.btn[disabled]{opacity:.5;pointer-events:none;box-shadow:none}
+.iconbtn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--glass-2);border:1px solid var(--glass-b);flex:none;box-shadow:0 1px 2px rgba(10,40,30,.05);color:var(--ink);text-decoration:none}
+.iconbtn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
 .iconbtn svg{width:20px;height:20px}
-svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* cards */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.card{border-radius:var(--r);padding:20px}
 .card.flat{box-shadow:none}
-.list{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line);width:100%;text-align:left;background:#fff}
+.list{border-radius:var(--r);overflow:hidden}
+.li{display:flex;align-items:center;gap:14px;padding:15px 18px;border-top:1px solid var(--line);width:100%;text-align:left;background:transparent}
 .li:first-child{border-top:0}
-button.li:hover,a.li:hover{background:#FAFCFB}
+button.li:hover,a.li:hover{background:rgba(255,255,255,.5)}
 a.li{text-decoration:none;color:inherit}
-.li .t{font-weight:600}
-.li .s{font-size:13px;color:var(--mute)}
-.tile{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--mint);color:var(--em-ink);flex:none}
-.tile svg{width:20px;height:20px}
-.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--em-ink);font-weight:700;font-size:14px;flex:none}
-.av.lg{width:64px;height:64px;font-size:22px}
+.li .t{font-weight:500}
+.li .s{font-size:13.5px;color:var(--mute)}
+.tile{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.8);color:var(--ink);flex:none;border:1px solid var(--glass-b)}
+.tile svg{width:19px;height:19px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:14px;flex:none;background:var(--grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(10,60,40,.15)}
+.av.lg{width:68px;height:68px;font-size:22px}
+.av.xl{width:96px;height:96px;font-size:30px}
+.av.g1{background:linear-gradient(135deg,#0B7D55,#4CC991)}.av.g2{background:linear-gradient(135deg,#126E82,#5CC6C0)}.av.g3{background:linear-gradient(135deg,#3C7A2E,#A9DB6E)}
+.av.g4{background:linear-gradient(135deg,#1C3F36,#3E8C74)}.av.g5{background:linear-gradient(135deg,#0E6E62,#7FD8B9)}.av.g6{background:linear-gradient(135deg,#4F6B1D,#C9E07A)}
+.stack-av{display:flex}.stack-av .av{width:40px;height:40px;font-size:12.5px;border:2px solid rgba(255,255,255,.9);margin-left:-10px}.stack-av .av:first-child{margin-left:0}
 
 /* chips + tags */
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--mint);color:var(--em-ink);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:500;background:var(--mint);color:var(--em-ink);white-space:nowrap}
+.chip svg{width:14px;height:14px}
 .chip.amber{background:var(--amber-bg);color:var(--amber)}
 .chip.red{background:var(--red-bg);color:var(--red)}
 .chip.blue{background:var(--blue-bg);color:var(--blue)}
-.chip.grey{background:#EEF2F0;color:var(--mute)}
+.chip.grey{background:rgba(13,20,18,.06);color:var(--mute)}
 .chip.dark{background:var(--ink);color:#fff}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip.glass{background:rgba(255,255,255,.75);color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 
 /* pills / segmented */
-.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
-.seg button{padding:8px 16px;border-radius:999px;font-weight:600;font-size:13.5px;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.seg{display:inline-flex;background:var(--glass-2);border:1px solid var(--glass-b);border-radius:999px;padding:4px;gap:2px}
+.seg button{padding:9px 18px;border-radius:999px;font-weight:500;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 6px 14px rgba(13,20,18,.2)}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;align-items:center}
 .pills::-webkit-scrollbar{display:none}
-.pill{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:13.5px;white-space:nowrap;color:var(--ink-2)}
+.pill{padding:10px 17px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-b);font-weight:500;font-size:14px;white-space:nowrap;color:var(--ink-2);display:inline-flex;align-items:center;gap:7px}
+.pill svg{width:16px;height:16px}
 .pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+select.pill{width:auto;padding:10px 34px 10px 17px}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:20;padding:12px 18px;display:flex;align-items:center;gap:12px;background:rgba(243,247,245,.82)}
-.top .ttl{font-weight:700;font-size:17px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-.brand .mk{width:30px;height:30px;border-radius:9px;background:var(--em);display:grid;place-items:center;color:#fff}
-.brand .mk svg{width:17px;height:17px;stroke-width:2.4}
+.top{position:sticky;top:0;z-index:20;padding:12px 20px;display:flex;align-items:center;gap:12px;background:rgba(237,243,240,.72)}
+.top .ttl{font-weight:500;font-size:17px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:20px;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.brand .mk{width:34px;height:34px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:0 6px 14px rgba(12,138,94,.3)}
+.brand .mk svg{width:18px;height:18px;stroke-width:2.4}
 
-/* blur, used sparingly */
-@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
-  body:not(.lowend) .top{background:rgba(243,247,245,.68);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
-  body:not(.lowend) .tabbar{background:rgba(15,26,22,.82);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
-  body:not(.lowend) .scrim{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-}
-
-/* tab bar (mobile) */
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:30;display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--ink);box-shadow:0 12px 30px rgba(15,26,22,.25)}
-.tabbar button{height:46px;min-width:46px;padding:0 13px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;color:#C9D6D0;font-weight:600;font-size:13.5px}
-.tabbar button svg{width:21px;height:21px}
-.tabbar button[aria-current=page]{background:var(--em);color:#fff;padding:0 16px}
-.tabbar button .lb{display:none}
-.tabbar button[aria-current=page] .lb{display:inline}
+/* tab bar */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:6px;padding:7px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid var(--glass-b);box-shadow:0 18px 40px rgba(10,50,35,.18)}
+body.lowend .tabbar{background:rgba(255,255,255,.96)}
+.tabbar button,.tabbar a{height:52px;width:52px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);background:rgba(255,255,255,.7);border:1px solid var(--glass-b);text-decoration:none}
+.tabbar button svg,.tabbar a svg{width:22px;height:22px}
+.tabbar [aria-current=page]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabbar .lb{display:none}
+.tabbar .cta{width:auto;padding:0 20px 0 8px;display:flex;gap:10px;align-items:center;background:var(--grad);color:#fff;font-weight:500;border-color:transparent;box-shadow:0 10px 22px rgba(12,138,94,.35)}
+.tabbar .cta .orb{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0%,#B8F2D6 25%,#1BA977 60%,#0A6A48 100%);box-shadow:inset 0 0 6px rgba(255,255,255,.6);display:grid;place-items:center}
+.tabbar .cta .orb svg{width:18px;height:18px;color:#064532}
 
 /* workspace layout */
 .ws{display:block}
 .side{display:none}
 .main{min-width:0}
 @media (min-width:980px){
-  .ws{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
-  .side{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;padding:22px 16px;border-right:1px solid var(--line);background:rgba(255,255,255,.6)}
-  .side .brand{margin:0 8px 22px}
-  .side .nav{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;font-weight:600;color:var(--ink-2);text-align:left;width:100%}
-  .side .nav:hover{background:#fff}
-  .side .nav[aria-current=page]{background:#fff;color:var(--ink);box-shadow:var(--sh)}
-  .side .nav[aria-current=page] svg{color:var(--em)}
+  .ws{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+  .side{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;padding:24px 16px;background:rgba(255,255,255,.4);border-right:1px solid var(--glass-b)}
+  .side .brand{margin:0 10px 24px}
+  .side .nav{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:999px;font-weight:500;color:var(--ink-2);text-align:left;width:100%}
+  .side .nav:hover{background:rgba(255,255,255,.7)}
+  .side .nav[aria-current=page]{background:var(--ink);color:#fff}
   .side .grow{flex:1}
-  .tabbar{display:none}
-  .main .wrap{max-width:1000px;padding:26px 32px 60px}
-  .top.ws-top{padding:18px 32px}
+  .tabbar.staff{display:none}
+  .main .wrap{max-width:1040px;padding:26px 36px 60px;margin:0}
+  .top.ws-top{padding:22px 36px 8px;background:transparent}
 }
-.side .clinicbox{margin-top:8px;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.side .clinicbox{margin-top:8px;padding:14px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid var(--glass-b)}
 
 /* headings */
-.hello{margin:6px 0 18px}
-.hello .note{font-size:14px}
-.sh{display:flex;align-items:center;justify-content:space-between;margin:26px 0 12px}
-.sh h2{font-size:18px}
+.hello{margin:8px 0 20px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}
+.sh h2{font-size:20px}
 
-/* stat cards */
+/* bento */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bento .span2{grid-column:span 2}
+@media (min-width:760px){.bento{grid-template-columns:repeat(4,1fr)}}
+.tilebig{position:relative;overflow:hidden;border-radius:var(--r);padding:16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;text-align:left;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--sh)}
+.tilebig.green{background:var(--grad);color:#fff;box-shadow:0 16px 34px rgba(12,138,94,.28);border-color:transparent}
+.tilebig.green .s{color:rgba(255,255,255,.8)}
+.tilebig.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tilebig.dark .s{color:#B9C8C1}
+.tilebig .arrow{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;opacity:.75}
+.tilebig .arrow svg{width:16px;height:16px}
+.tilebig .lb{font-size:13px;font-weight:500}
+.tilebig .big{font-size:24px;font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.tilebig .s{font-size:13px;color:var(--mute)}
+.count{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600}
+
+/* stats */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
-.stat .lb{font-size:12.5px;color:var(--mute);font-weight:600}
-.stat .v{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
-.stat .tile{width:34px;height:34px;border-radius:10px;margin-bottom:10px}
-.stat .tile svg{width:18px;height:18px}
+.stat{border-radius:24px;padding:18px}
+.stat .lb{font-size:13px;color:var(--mute);font-weight:500}
+.stat .v{font-size:30px;font-weight:400;letter-spacing:-.03em;margin-top:8px}
+.stat .tile{width:36px;height:36px;margin-bottom:12px}
+.stat.green{background:var(--grad);color:#fff;border-color:transparent}
+.stat.green .lb{color:rgba(255,255,255,.8)}
+.stat.green .tile{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3);color:#fff}
 
-/* hero cards */
-.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px;background:linear-gradient(135deg,#0B7A55 0%,#12946A 60%,#3FB489 100%);color:#fff}
-.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 70%)}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:22px;background:var(--grad);color:#fff;box-shadow:0 18px 40px rgba(12,138,94,.28)}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.55),rgba(255,255,255,0) 65%)}
 .hero .note,.hero .s{color:rgba(255,255,255,.82)}
-.hero .chip{background:rgba(255,255,255,.18);color:#fff}
+.hero .chip{background:rgba(255,255,255,.2);color:#fff}
 .hero .btn{background:#fff;color:var(--em-ink);border-color:#fff}
+.hero h1,.hero h2{color:#fff}
+.hero>*{position:relative;z-index:1}
+
+/* orb art (no images) */
+.orbart{position:relative;border-radius:32px;overflow:hidden;min-height:230px;background:radial-gradient(120% 90% at 100% 0%,#D9F4E6 0%,rgba(217,244,230,0) 60%),linear-gradient(160deg,rgba(247,251,249,.9),rgba(227,241,234,.9));border:1px solid var(--glass-b)}
+.orbart::before,.orbart::after{content:"";position:absolute;border-radius:50%}
+.orbart::before{width:260px;height:260px;right:-50px;top:-40px;background:radial-gradient(circle at 32% 30%,#FFFFFF 0%,#C9F3DE 18%,#37B985 48%,#0A7A52 72%,#04452F 100%);box-shadow:inset -18px -24px 40px rgba(0,40,25,.35),0 30px 60px rgba(12,138,94,.35)}
+.orbart::after{width:150px;height:150px;right:150px;top:110px;background:radial-gradient(circle at 35% 30%,#fff 0%,#E5F9C9 25%,#9ED85F 60%,#4E8C1F 100%);opacity:.85;box-shadow:0 20px 40px rgba(78,140,31,.25)}
+.orbart .ring{position:absolute;right:-10px;top:60px;width:320px;height:110px;border-radius:50%;border:12px solid rgba(255,255,255,.5);transform:rotate(-22deg)}
+.orbart>.in{position:relative;z-index:1;padding:22px}
+.orbart.sm{min-height:180px}
+.orbart.sm::before{width:190px;height:190px;right:-40px;top:-30px}
+.orbart.sm::after{width:96px;height:96px;right:110px;top:96px}
 
 /* appointment cards */
-.appt{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;position:relative}
-.appt::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--em)}
+.appt{display:flex;gap:14px;border-radius:24px;padding:16px 18px;position:relative}
+.appt::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--em)}
 .appt.s-booked::before{background:var(--blue)}
-.appt.s-arrived::before{background:var(--amber)}
+.appt.s-arrived::before{background:#E09A1B}
 .appt.s-with_doctor::before{background:var(--em)}
-.appt.s-done::before{background:#9AB0A7}
+.appt.s-done::before{background:#A9BAB3}
 .appt.s-no_show::before,.appt.s-cancelled::before{background:var(--red)}
-.appt .tm{width:62px;flex:none;font-weight:700;font-size:14px}
-.appt .tm small{display:block;font-weight:500;color:var(--mute);font-size:12px}
-.appt .nm{font-weight:700}
-.appt .sub{font-size:13px;color:var(--mute)}
-.appt .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.appt .tm{width:64px;flex:none;font-weight:500;font-size:15px}
+.appt .tm small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.appt .nm{font-weight:600;font-size:16px}
+.appt .sub{font-size:13.5px;color:var(--mute)}
+.appt .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .appts{display:grid;gap:10px}
 
+/* doctor cards (directory) */
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (min-width:760px){.docs{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.docs{grid-template-columns:repeat(4,1fr)}}
+.doc{position:relative;border-radius:26px;padding:14px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--sh);overflow:hidden}
+@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){body:not(.lowend) .doc{-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}}
+body.lowend .doc{background:rgba(255,255,255,.9)}
+.doc .sp{font-size:12.5px;font-weight:500;padding-right:56px}
+.doc .yr{font-size:12px;color:var(--mute)}
+.doc .nm{font-size:22px;line-height:1.08;font-weight:400;letter-spacing:-.03em;margin-top:26px}
+.doc .ft{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:12px}
+.doc .ft .note{font-size:12.5px}
+.doc .free{position:absolute;top:12px;right:12px;font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.85)}
+.doc.feat{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 16px 34px rgba(12,138,94,.28)}
+.doc.feat .yr,.doc.feat .note{color:rgba(255,255,255,.8)}
+.doc.feat .free{background:rgba(255,255,255,.22);color:#fff}
+.doc::after{content:"";position:absolute;right:-40px;bottom:-50px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(76,201,145,.22),transparent 70%);pointer-events:none}
+.searchbar{position:relative}
+.searchbar input{padding:15px 18px 15px 50px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-b);box-shadow:var(--sh)}
+.searchbar svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#map{height:460px;border-radius:26px;overflow:hidden;border:1px solid var(--glass-b);box-shadow:var(--sh);background:#E3EFE9}
+
 /* calendar */
-.daystrip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.daystrip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
 .daystrip::-webkit-scrollbar{display:none}
-.day{flex:none;width:58px;padding:10px 0;border-radius:999px;background:#fff;border:1px solid var(--line);text-align:center}
-.day b{display:block;font-size:18px}
+.day{flex:none;width:58px;padding:12px 0;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-b);text-align:center}
+.day b{display:block;font-size:19px;font-weight:500}
 .day span{font-size:12px;color:var(--mute)}
-.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.day[aria-pressed=true] span{color:#C9D6D0}
-.day[disabled]{opacity:.4}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.time{padding:11px 0;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px}
-.time[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
-.timeline{display:grid;grid-template-columns:58px 1fr;gap:0 12px}
-.timeline .hr{font-size:12.5px;color:var(--mute);font-weight:600;padding-top:14px}
-.timeline .slot{border-top:1px dashed var(--line);padding:8px 0;min-height:52px;display:grid;gap:8px}
+.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 20px rgba(13,20,18,.22)}
+.day[aria-pressed=true] span{color:#B9C8C1}
+.day[disabled]{opacity:.35}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.time{padding:12px 0;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-b);font-weight:500;font-size:14px}
+.time[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.timeline{display:grid;grid-template-columns:62px 1fr;gap:0 12px}
+.timeline .hr{font-size:13px;color:var(--mute);font-weight:500;padding-top:16px}
+.timeline .slot{border-top:1px dashed rgba(13,20,18,.12);padding:8px 0;min-height:52px;display:grid;gap:8px}
 .week{display:grid;gap:10px}
-@media (min-width:980px){.week{grid-template-columns:repeat(7,1fr)}.week .wd{min-height:260px}}
-.wd{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
-.wd h4{margin:0 0 8px;font-size:13px}
-.wd .mini{font-size:12px;padding:6px 8px;border-radius:10px;background:var(--mint);margin-top:6px;cursor:pointer}
+@media (min-width:980px){.week{grid-template-columns:repeat(7,1fr)}.week .wd{min-height:300px}}
+.wd{border-radius:22px;padding:12px}
+.wd h4{margin:0 0 8px;font-size:13.5px;font-weight:500}
+.wd .mini{font-size:12.5px;padding:8px 10px;border-radius:14px;background:var(--mint);margin-top:6px;cursor:pointer}
 .wd .mini.s-booked{background:var(--blue-bg)}
 .wd .mini.s-arrived{background:var(--amber-bg)}
 .wd .mini.s-cancelled,.wd .mini.s-no_show{background:var(--red-bg);text-decoration:line-through}
 
 /* forms (patient) */
-.steps{display:flex;gap:6px;margin:6px 0 18px}
-.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
-.steps i.on{background:var(--em)}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);margin-bottom:10px}
-.opt[aria-pressed=true]{border-color:var(--em);box-shadow:0 0 0 3px rgba(11,122,85,.12)}
-.opt .rad{width:20px;height:20px;border-radius:50%;border:2px solid #C5D3CC;flex:none}
-.opt[aria-pressed=true] .rad{border:6px solid var(--em)}
+.steps{display:flex;gap:6px;margin:6px 0 20px}
+.steps i{flex:1;height:5px;border-radius:5px;background:rgba(13,20,18,.08)}
+.steps i.on{background:var(--grad)}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:22px;margin-bottom:10px}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt[aria-pressed=true] .note{color:#B9C8C1}
+.opt .rad{width:22px;height:22px;border-radius:50%;border:2px solid rgba(13,20,18,.2);flex:none}
+.opt[aria-pressed=true] .rad{border:7px solid var(--em-2);background:#fff}
 .yn{display:flex;gap:8px}
-.yn button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600}
+.yn button{flex:1;padding:12px;border-radius:999px;border:1px solid var(--glass-b);background:var(--glass-2);font-weight:500}
 .yn button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.check{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:10px;font-size:14px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:20px;margin-top:10px;font-size:14px;font-weight:400}
 .check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--em)}
-.sig{font-family:"Brush Script MT","Segoe Script",cursive;font-size:24px}
-.footbar{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:20px;background:linear-gradient(rgba(243,247,245,0),var(--bg) 30%)}
-.summary{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);margin-bottom:10px}
+.footbar{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom));margin-top:22px;background:linear-gradient(rgba(237,243,240,0),var(--bg) 35%)}
+.summary{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;margin-bottom:10px}
 
 /* sheet */
-.scrim{position:fixed;inset:0;background:rgba(15,26,22,.38);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
-.sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:20px 18px 28px;animation:up .2s ease-out}
-@media (min-width:700px){.scrim{align-items:center}.sheet{border-radius:26px;max-height:88vh}}
-.sheet .grab{width:44px;height:5px;border-radius:5px;background:#C9D6D0;margin:-6px auto 12px}
+.scrim{position:fixed;inset:0;background:rgba(10,25,20,.32);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:rgba(240,246,243,.92);border:1px solid var(--glass-b);border-radius:32px 32px 0 0;padding:20px 20px 30px;animation:up .22s ease-out}
+body.lowend .sheet{background:#F2F7F4}
+@media (min-width:700px){.scrim{align-items:center}.sheet{border-radius:32px;max-height:88vh}}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:rgba(13,20,18,.15);margin:-6px auto 14px}
 .sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;z-index:90;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:fade .15s}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-weight:500;font-size:14px;z-index:90;max-width:90vw;box-shadow:0 12px 30px rgba(0,0,0,.22);animation:fade .15s}
 
 /* misc */
-.empty{text-align:center;padding:34px 18px;color:var(--mute)}
-.empty .tile{margin:0 auto 10px;width:52px;height:52px;border-radius:16px}
-.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;font-size:14px}
+.empty{text-align:center;padding:36px 18px;color:var(--mute)}
+.empty .tile{margin:0 auto 12px;width:56px;height:56px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;font-size:14.5px}
 .kv dt{color:var(--mute)}
 .kv dd{margin:0;font-weight:500;word-break:break-word}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 14px;overflow-x:auto}
-.tabs button{padding:10px 14px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
-.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--em)}
-.banner{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--amber-bg);color:#6B4A0B;font-size:14px;margin-top:12px}
+.tabs{display:inline-flex;gap:2px;margin:20px 0 14px;overflow-x:auto;background:var(--glass-2);border:1px solid var(--glass-b);border-radius:999px;padding:4px;max-width:100%}
+.tabs button{padding:9px 16px;font-weight:500;color:var(--mute);border-radius:999px;white-space:nowrap;font-size:14px}
+.tabs button[aria-pressed=true]{color:#fff;background:var(--ink)}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:15px 18px;border-radius:22px;background:var(--amber-bg);color:#6B4A0B;font-size:14px;margin-top:12px;border:1px solid rgba(255,255,255,.6)}
 .banner.red{background:var(--red-bg);color:#7A2219}
 .banner.green{background:var(--mint);color:var(--em-ink)}
 .banner svg{flex:none;margin-top:1px}
-.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:14px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:170px;margin-top:16px}
 .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.bars .b i{display:block;width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:var(--em);min-height:3px}
-.bars .b i.z{background:var(--line)}
-.bars .b span{font-size:11px;color:var(--mute)}
-table.inv{width:100%;border-collapse:collapse;font-size:14px}
-table.inv td{padding:8px 0;border-bottom:1px solid var(--line)}
+.bars .b i{display:block;width:100%;max-width:38px;border-radius:999px;background:var(--grad);min-height:6px}
+.bars .b i.z{background:rgba(13,20,18,.08)}
+.bars .b span{font-size:11.5px;color:var(--mute)}
+table.inv{width:100%;border-collapse:collapse;font-size:14.5px}
+table.inv td{padding:9px 0;border-bottom:1px solid var(--line)}
 table.inv td:last-child{text-align:right}
-table.inv tr.tot td{font-weight:700;border-bottom:0;padding-top:12px}
-.qrbox{display:grid;place-items:center;padding:16px;background:#fff;border-radius:18px;border:1px solid var(--line)}
+table.inv tr.tot td{font-weight:600;border-bottom:0;padding-top:12px}
+.qrbox{display:grid;place-items:center;padding:16px;background:#fff;border-radius:22px}
 .qrbox img,.qrbox svg{width:200px;height:200px}
-.foot{text-align:center;font-size:12.5px;color:var(--mute);padding:30px 0 10px}
+.foot{text-align:center;font-size:13px;color:var(--mute);padding:34px 0 10px}
 .foot a{color:var(--mute);margin:0 6px}
 .grid2{display:grid;gap:12px}
 @media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
-.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--mint-2);border-top-color:var(--em);animation:sp .8s linear infinite;margin:40px auto}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--mint-2);border-top-color:var(--em);animation:sp .8s linear infinite;margin:60px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
-.fieldrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);background:#fff}
-.fieldrow:first-child{border-top:0}
-.legal h3{margin:22px 0 6px}
-.legal p,.legal li{color:var(--ink-2);font-size:14.5px}
-@media print{
-  body::before,body::after,.top,.tabbar,.side,.noprint{display:none!important}
-  body{background:#fff}
-  .card{box-shadow:none;border:0}
-  .ws{display:block}
-}
+.legal h3{margin:24px 0 6px}
+.legal p,.legal li{color:var(--ink-2);font-size:15px}
+.vtrow{display:grid;grid-template-columns:1.6fr .7fr .9fr 1.4fr auto;gap:8px;margin-top:10px;align-items:center}
+.role{display:block;text-align:left;width:100%;border-radius:28px;padding:20px;text-decoration:none;color:inherit}
+.steps3{display:grid;gap:10px}
+.steps3 .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:600;font-size:14px;flex:none}
 @media (max-width:700px){
   .hide-sm{display:none}
   .timeline{display:block}
@@ -274,16 +345,39 @@ table.inv tr.tot td{font-weight:700;border-bottom:0;padding-top:12px}
   .fileacts{width:100%}
   .kv{grid-template-columns:1fr}
   .kv dd{margin-bottom:8px}
+  .vtrow{grid-template-columns:1fr 1fr;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .vtrow>:first-child{grid-column:1/-1}
+  .disp{font-size:40px}
 }
-.timeline .hr.e+.slot.e{min-height:28px}
-.vtrow{display:grid;grid-template-columns:1.6fr .7fr .9fr 1.4fr auto;gap:8px;margin-top:10px;align-items:center}
-@media (max-width:700px){.vtrow{grid-template-columns:1fr 1fr;padding-bottom:12px;border-bottom:1px solid var(--line)}.vtrow>:first-child{grid-column:1/-1}}
+@media print{
+  body::before,.top,.tabbar,.side,.noprint{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border:0;background:#fff}
+  .ws{display:block}
+}
+/* v2 tweaks */
+.doc .free{position:static;display:inline-block;margin-top:8px}
+.doc .sp{padding-right:0}
+.tabbar .cta{white-space:nowrap}
+.orbart::before{width:200px;height:200px;right:-70px;top:-60px}
+.orbart::after{width:84px;height:84px;right:24px;top:auto;bottom:22px}
+.orbart .ring{right:-60px;top:20px;width:240px;height:90px;border-width:10px}
+.orbart.sm::before{width:170px;height:170px;right:-60px;top:-50px}
+.orbart.sm::after{width:64px;height:64px;right:18px;top:auto;bottom:16px}
+@media (min-width:760px){
+  .orbart::before{width:300px;height:300px;right:-40px;top:-50px}
+  .orbart::after{width:140px;height:140px;right:200px;bottom:-30px}
+  .orbart .ring{right:-20px;top:70px;width:360px;height:130px}
+}
+.orbart .in h1,.orbart .in p{max-width:78%}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>/* ============ Docket core ============ */
 const BRAND = /*BRAND*/{"name": "Docket", "tagline": "Bookings, forms and patient files for private clinics.", "supportEmail": "", "supportWhatsApp": ""}/*END*/;
 const CFG = { url:'https://isrtkfnbbbektxprhgjx.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzcnRrZm5iYmJla3R4cHJoZ2p4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4OTE5MjAsImV4cCI6MjExMzQ2NzkyMH0.0RkyCxI-a8-KIgqROuRJDGK72mOLayC8vuNB6da8SmY' };
@@ -371,7 +465,7 @@ const P = {
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
 };
 const I = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
-const BRANDMARK = `<span class="mk">${I('check')}</span>`;
+const BRANDMARK = `<span class="mk">${I('plus')}</span>`;
 
 /* ---------- sheets ---------- */
 function sheet(html, opts={}){
@@ -412,21 +506,57 @@ function legal(kind){
   app.innerHTML = `<div class="top"><button class="iconbtn" onclick="history.length>1?history.back():location.hash=''" aria-label="Back">${I('back')}</button><a class="brand" href="#">${BRANDMARK}${N}</a></div><div class="wrap legal">${kind==='terms'?terms:privacy}${FOOT()}</div>`;
 }
 
+/* ---------- avatars, constants ---------- */
+const hue = s => { let h=0; for(const ch of String(s||'')) h=(h*31+ch.charCodeAt(0))>>>0; return 'g'+(h%6+1); };
+const AV = (n, cls='') => `<span class="av ${hue(n)} ${cls}">${esc(initials(n))}</span>`;
+const PARISHES = ['Kingston','St Andrew','St Catherine','Clarendon','Manchester','St Elizabeth','Westmoreland','Hanover','St James','Trelawny','St Ann','St Mary','Portland','St Thomas'];
+const SPECIALTIES = ['General practice','Family medicine','Paediatrics','Obstetrics and gynaecology','Internal medicine','Dermatology','Cardiology','Psychiatry','Ear, nose and throat','Orthopaedics','Urology','Ophthalmology','Dentistry','Optometry','Physiotherapy','Other'];
+const AREAS = ['Portmore','Spanish Town','Old Harbour','Linstead','Half Way Tree','New Kingston','Liguanea','Papine','Constant Spring','Cross Roads','Downtown Kingston','May Pen','Mandeville','Christiana','Santa Cruz','Black River','Junction','Savanna-la-Mar','Negril','Lucea','Montego Bay','Falmouth','St Ann\'s Bay','Ocho Rios','Browns Town','Port Maria','Annotto Bay','Port Antonio','Morant Bay'];
+const ptTabs = cur => `<nav class="tabbar" aria-label="Main"><a href="#find" aria-label="Find a doctor" aria-current="${cur==='find'?'page':'false'}">${I('search')}</a><a class="cta" href="#find"><span class="orb">${I('plus')}</span>Book a doctor</a><a href="#me" aria-label="My visits" aria-current="${cur==='me'?'page':'false'}">${I('cal')}</a></nav>`;
+
 /* ---------- landing ---------- */
-function landing(){
-  const saved = LS.get('docket.visits',[]);
-  app.innerHTML = `<div class="top"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span><a class="btn sm" href="#app">Clinic sign in</a></div>
-  <div class="wrap">
-    <div style="margin:22px 0 24px"><span class="chip">For private clinics in Jamaica</span>
-      <h1 style="font-size:36px;margin-top:14px">No more <span class="light">clipboards.</span><br>Patients book and <span class="light">fill forms</span> from their phone.</h1>
-      <p class="note" style="font-size:16px;margin-top:12px">${esc(BRAND.tagline)} Every form lands in the right patient file, numbered and sorted.</p></div>
-    <div class="row" style="flex-wrap:wrap"><a class="btn pri" href="#app">Set up my clinic</a><a class="btn" href="#me">My visits</a></div>
-    <div class="grid2" style="margin-top:28px">
-      ${[['cal','Online booking','Patients book from your link or QR poster. Reminders go out by email.'],['form','Digital intake forms','New patient, returning and child forms, signed on the phone.'],['folder','Patient files','One numbered file per patient, sorted automatically.'],['receipt','Receipts','Checkout in seconds. The patient gets an emailed receipt.']].map(([i,t,s])=>`<div class="card flat"><div class="tile">${I(i)}</div><h3 style="margin-top:12px">${t}</h3><p class="note" style="margin-top:4px">${s}</p></div>`).join('')}
+async function landing(){
+  let meta={doctors:0,clinics:0}, docs=[];
+  app.innerHTML = spin();
+  try{ [meta, docs] = await Promise.all([rpc('directory_meta'), rpc('directory',{p_parish:null,p_specialty:null,p_q:null})]); }catch(e){}
+  const faces = docs.slice(0,4).map(d=>AV(d.name)).join('');
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span><a class="btn sm" href="#login">Sign in</a></div>
+  <div class="wrap wide" style="max-width:1080px">
+    <div class="grid2" style="align-items:center;margin-top:6px">
+      <div>
+        <span class="chip glass">${I('pin')} Private doctors across Jamaica</span>
+        <h1 class="disp" style="margin-top:18px">Your doctor,<br><b>booked</b> <span class="soft">in a minute.</span></h1>
+        <p class="note" style="font-size:16.5px;margin-top:14px;max-width:440px">Find a doctor near you, pick a time, and fill in your forms on your phone. No calls, no clipboards.</p>
+        <form class="searchbar" style="margin-top:20px" onsubmit="event.preventDefault();location.hash='#find?q='+encodeURIComponent(this.q.value)">${I('search')}<input name="q" placeholder="Search doctor, clinic, area or specialty" autocomplete="off" aria-label="Search"></form>
+        <div class="row" style="margin-top:14px;flex-wrap:wrap"><a class="btn pri" href="#find">Find a doctor</a><a class="btn" href="#me">My visits</a></div>
+      </div>
+      <div class="orbart" style="min-height:320px"><span class="ring"></span><div class="in" style="position:absolute;left:0;bottom:0">
+        <div class="glass" style="border-radius:24px;padding:14px 16px;display:inline-flex;gap:12px;align-items:center">${faces?`<span class="stack-av">${faces}</span>`:''}<div><b style="font-size:20px;font-weight:600">${meta.doctors||0}</b> <span class="note">doctors</span><br><span class="note small">${meta.clinics||0} clinic${meta.clinics===1?'':'s'} on ${esc(BRAND.name)}</span></div></div></div></div>
     </div>
-    ${saved.length?`<div class="banner green">${I('cal')}<div>You have visits saved on this phone. <a href="#me">See my visits</a></div></div>`:''}
+    <div class="bento" style="margin-top:22px">
+      <a class="tilebig green span2" href="#find"><span class="arrow">${I('chev')}</span><span class="lb">For patients</span><div><div class="big">Find a doctor<br>near you</div><p class="s" style="margin-top:6px">By parish, area or specialty. Free to use.</p></div></a>
+      <a class="tilebig dark span2" href="#login?as=clinic"><span class="arrow">${I('chev')}</span><span class="lb">For clinics</span><div><div class="big">Run your front desk<br>from one screen</div><p class="s" style="margin-top:6px">Bookings, forms, patient files and receipts. 30 days free.</p></div></a>
+      <div class="tilebig"><span class="lb">Digital forms</span><div class="big" style="font-size:20px">Signed on your phone</div></div>
+      <div class="tilebig"><span class="lb">Reminders</span><div class="big" style="font-size:20px">Never miss a visit</div></div>
+      <div class="tilebig"><span class="lb">Receipts</span><div class="big" style="font-size:20px">Emailed to you</div></div>
+      <div class="tilebig"><span class="lb">Private</span><div class="big" style="font-size:20px">Only your doctor sees your answers</div></div>
+    </div>
+    <div class="sh"><h2>How it works</h2></div>
+    <div class="steps3">${[['Find','Search doctors by area, specialty or name, and see who has times free today.'],['Book','Pick a time and fill in the clinic\'s form. It takes about two minutes.'],['Go','Get a reminder before your visit, and your receipt after.']].map(([t,s],i)=>`<div class="card row" style="align-items:flex-start;gap:14px"><span class="n">${i+1}</span><div><h3>${t}</h3><p class="note" style="margin-top:2px">${s}</p></div></div>`).join('')}</div>
     ${FOOT()}
   </div>`;
+}
+
+/* ---------- sign in chooser ---------- */
+function loginChooser(as){
+  if(as==='clinic') return staffAuth('in');
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#" aria-label="Back">${I('back')}</a><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
+  <div class="wrap">
+    <h1 class="disp" style="margin-top:14px;font-size:40px">Sign in<br><span class="soft">as a</span> <b>patient</b> <span class="soft">or</span> <b>clinic.</b></h1>
+    <div style="display:grid;gap:12px;margin-top:24px">
+      <a class="role tilebig green" href="#me" style="min-height:170px"><span class="arrow">${I('chev')}</span><span class="lb">Patient</span><div><div class="big">My visits and receipts</div><p class="s" style="margin-top:6px">Sign in with a code sent to your email. No password.</p></div></a>
+      <a class="role tilebig dark" href="#login?as=clinic" style="min-height:170px"><span class="arrow">${I('chev')}</span><span class="lb">Clinic</span><div><div class="big">Doctors and front desk</div><p class="s" style="margin-top:6px">Email and password, with optional 2-step sign-in.</p></div></a>
+    </div>${FOOT()}</div>`;
 }
 
 /* ---------- MFA ---------- */
@@ -454,6 +584,7 @@ async function clinicPage(slug){
   if(BK.slug!==slug) Object.assign(BK,{slug,step:0,type:null,prov:null,day:null,time:null,who:'me',p:{},a:{},consent:false,mk:false});
   BK.C = C;
   if(C.providers.length===1) BK.prov = C.providers[0].id;
+  if(UI.handoff && UI.handoff.slug===slug){ Object.assign(BK,{prov:UI.handoff.prov,type:UI.handoff.type,day:UI.handoff.day,time:UI.handoff.time,step:3}); UI.handoff=null; }
   if(S.session && !BK.prefilled){ try{ const pr = await q(sb.from('profiles').select('*').eq('id',S.session.user.id).maybeSingle()); if(pr) BK.p = {...pr, emergency: [pr.emergency_name,pr.emergency_phone].filter(Boolean).join(' ')}; else BK.p.email = S.session.user.email; }catch(e){} BK.prefilled=1; }
   bookRender();
 }
@@ -466,30 +597,30 @@ function hoursText(H){
 function bookRender(){
   const C = BK.C, c = C.clinic, step = BK.step;
   const type = C.types.find(t=>t.id===BK.type), prov = C.providers.find(p=>p.id===BK.prov);
-  const top = `<div class="top"><button class="iconbtn" data-bk="back" aria-label="Back">${I('back')}</button><div class="grow"><div class="ttl">${esc(c.name)}</div></div></div>`;
+  const top = `<div class="top" style="background:transparent"><button class="iconbtn" data-bk="back" aria-label="Back">${I('back')}</button><div class="grow"><div class="ttl">${esc(c.name)}</div></div><span class="chip glass">Step ${step} of 5</span></div>`;
   const bar = n => `<div class="steps">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
   let body = '';
   if(!c.open){ app.innerHTML = top+`<div class="wrap"><div class="empty"><div class="tile">${I('phone')}</div><h2>Online booking is paused</h2><p style="margin-top:6px">Please call ${esc(c.name)}${c.phone?' at <a href="tel:'+esc(c.phone)+'">'+esc(c.phone)+'</a>':''} to book.</p></div></div>`; return; }
   if(step===0){
-    app.innerHTML = `<div class="top"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span><a class="btn sm" href="#me">My visits</a></div>
+    app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#find" aria-label="All doctors">${I('back')}</a><span class="grow"></span><a class="iconbtn" href="#me" aria-label="My visits">${I('user')}</a></div>
     <div class="wrap">
-      <div class="hero" style="margin-top:8px"><span class="chip">${esc(c.parish||'Jamaica')}</span>
-        <h1 style="margin-top:14px;font-size:30px;color:#fff">${esc(c.name)}</h1>
-        ${c.about?`<p class="s" style="margin-top:8px">${esc(c.about)}</p>`:''}
-        <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn" data-bk="start">${I('cal')} Book a visit</button></div></div>
+      <div class="orbart" style="margin-top:4px"><span class="ring"></span><div class="in" style="padding-top:30px"><span class="chip glass">${I('pin')} ${esc([c.area,c.parish].filter(Boolean).join(', ')||'Jamaica')}</span>
+        <h1 class="disp" style="margin-top:16px;font-size:40px">${esc(c.name)}</h1>
+        ${c.about?`<p class="note" style="margin-top:10px;max-width:420px">${esc(c.about)}</p>`:''}
+        <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn pri" data-bk="start">${I('cal')} Book a visit</button>${c.phone?`<a class="btn" href="tel:${esc(c.phone)}">${I('phone')} Call</a>`:''}</div></div></div>
       <div class="sh"><h2>Doctors</h2></div>
-      <div class="list">${C.providers.map(p=>`<div class="li"><span class="av">${esc(initials(p.name))}</span><div class="grow"><div class="t">${esc(p.name)}</div><div class="s">${esc(p.title||'')}</div></div></div>`).join('')}</div>
+      <div class="docs">${C.providers.map((p,i)=>`<a class="doc ${i===0?'feat':''}" href="#d/${p.id}" style="min-height:170px"><div class="sp">${esc(p.specialty||p.title||'')}</div><div class="nm">${esc(p.name)}</div><div class="ft"><span class="note">See times</span>${AV(p.name)}</div></a>`).join('')}</div>
       <div class="sh"><h2>Visits and prices</h2></div>
-      <div class="list">${C.types.map(t=>`<div class="li"><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${t.duration_min} min</div></div><b>${money(t.price_jmd)}</b></div>`).join('')}</div>
+      <div class="list">${C.types.map(t=>`<div class="li"><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${t.duration_min} min</div></div><span style="font-size:17px">${money(t.price_jmd)}</span></div>`).join('')}</div>
       <div class="grid2" style="margin-top:14px">
         <div class="card flat"><h3>Opening hours</h3><div style="margin-top:8px">${hoursText(C.hours)}</div></div>
         <div class="card flat"><h3>Find us</h3><p class="note" style="margin-top:8px">${esc([c.address,c.parish].filter(Boolean).join(', '))||'Address not listed'}</p>
-          <div class="row" style="margin-top:12px;flex-wrap:wrap">${c.address?`<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}">${I('pin')} Directions</a>`:''}${c.phone?`<a class="btn sm" href="tel:${esc(c.phone)}">${I('phone')} Call</a>`:''}</div></div>
+          <div class="row" style="margin-top:12px;flex-wrap:wrap">${c.address||c.lat!=null?`<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${c.lat!=null?c.lat+','+c.lng:encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}">${I('pin')} Directions</a>`:''}${c.phone?`<a class="btn sm" href="tel:${esc(c.phone)}">${I('phone')} Call</a>`:''}</div></div>
       </div>${FOOT()}</div>`;
     return;
   }
   if(step===1){
-    body = `${bar(1)}<h1>What do you need?</h1><p class="note" style="margin-top:6px">Pick the type of visit${C.providers.length>1?' and your doctor':''}.</p>
+    body = `${bar(1)}<h1 class="disp" style="font-size:38px">What do<br>you <b>need?</b></h1><p class="note" style="margin-top:6px">Pick the type of visit${C.providers.length>1?' and your doctor':''}.</p>
     <div style="margin-top:18px">${C.types.map(t=>`<button class="opt" data-type="${t.id}" aria-pressed="${BK.type===t.id}"><span class="rad"></span><span class="grow"><b>${esc(t.name)}</b><span class="note" style="display:block">${t.duration_min} min</span></span><b>${money(t.price_jmd)}</b></button>`).join('')}</div>
     ${C.providers.length>1?`<label>Doctor</label><div class="pills">${C.providers.map(p=>`<button class="pill" data-prov="${p.id}" aria-pressed="${BK.prov===p.id}">${esc(p.name)}</button>`).join('')}</div>`:''}
     <div class="footbar"><button class="btn pri wide" data-bk="next" ${BK.type&&BK.prov?'':'disabled'}>Choose a time</button></div>`;
@@ -497,14 +628,14 @@ function bookRender(){
   if(step===2){
     const days=[]; for(let i=0;i<21;i++){ const d=addDays(today(),i); const h=C.hours.find(x=>x.weekday===dow(d)); days.push({d,closed:!h||h.closed}); }
     if(!BK.day){ const f=days.find(x=>!x.closed); BK.day=f&&f.d; }
-    body = `${bar(2)}<h1>Pick a time</h1><p class="note" style="margin-top:6px">${esc(type?.name||'')} with ${esc(prov?.name||'')}</p>
+    body = `${bar(2)}<h1 class="disp" style="font-size:38px">Pick a <b>time</b></h1><p class="note" style="margin-top:6px">${esc(type?.name||'')} with ${esc(prov?.name||'')}</p>
     <div class="daystrip" style="margin-top:18px">${days.map(x=>`<button class="day" data-day="${x.d}" aria-pressed="${BK.day===x.d}" ${x.closed?'disabled':''}><span>${fmt(x.d+'T12:00:00-05:00',{weekday:'short'})}</span><b>${+x.d.slice(8)}</b><span>${fmt(x.d+'T12:00:00-05:00',{month:'short'})}</span></button>`).join('')}</div>
     <div id="slots" style="margin-top:16px">${spin()}</div>
     <div class="footbar"><button class="btn pri wide" data-bk="next" ${BK.time?'':'disabled'}>Continue</button></div>`;
   }
   if(step===3){
     const p=BK.p, child=BK.who==='child';
-    body = `${bar(3)}<h1>${child?'Your child\'s details':'Your details'}</h1><p class="note" style="margin-top:6px">The clinic uses this to find or create your file.</p>
+    body = `${bar(3)}<h1 class="disp" style="font-size:38px">${child?'Your child\'s <b>details</b>':'Your <b>details</b>'}</h1><p class="note" style="margin-top:6px">The clinic uses this to find or create your file.</p>
     <div class="seg" style="margin-top:16px"><button data-who="me" aria-pressed="${!child}">For me</button><button data-who="child" aria-pressed="${child}">For my child</button></div>
     ${child?`<label for="f-g">Your name (parent or guardian)</label><input id="f-g" data-p="guardian_name" value="${esc(p.guardian_name||'')}" autocomplete="name">`:''}
     <label for="f-n">${child?'Child\'s full name':'Full name'}</label><input id="f-n" data-p="full_name" value="${esc(p.full_name||'')}" autocomplete="${child?'off':'name'}">
@@ -522,7 +653,7 @@ function bookRender(){
   }
   if(step===5){
     const sigOk = (BK.sig||'').trim().length>1;
-    body = `${bar(5)}<h1>Review and sign</h1>
+    body = `${bar(5)}<h1 class="disp" style="font-size:38px">Review and <b>sign</b></h1>
     <div class="summary" style="margin-top:16px"><div class="tile">${I('cal')}</div><div class="grow"><b>${esc(type.name)}</b><div class="note">${dlong(BK.time)}, ${tl(BK.time)} · ${esc(prov.name)}</div></div><b>${money(type.price_jmd)}</b></div>
     <div class="summary"><div class="tile">${I('user')}</div><div class="grow"><b>${esc(BK.p.full_name)}</b><div class="note">Born ${dobFmt(BK.p.dob)} · ${esc(BK.p.phone)}</div></div><button class="btn sm ghost" data-bk="goto3">Edit</button></div>
     <label class="check"><input type="checkbox" id="cn" ${BK.consent?'checked':''}><span>I agree to share these details and my form answers with <b>${esc(c.name)}</b> so they can care for me, as set out in the <a href="#privacy" target="_blank">privacy notice</a>.</span></label>
@@ -627,7 +758,7 @@ async function visitPage(tok, isNew){
   const ST = {booked:['Booked','blue'],arrived:['Checked in','amber'],with_doctor:['With the doctor',''],done:['Completed','grey'],no_show:['Missed','red'],cancelled:['Cancelled','red']}[V.status];
   const c = V.clinic, maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}`;
   const inv = V.invoice;
-  app.innerHTML = `<div class="top"><a class="iconbtn" href="#me" aria-label="My visits">${I('back')}</a><div class="ttl grow">Your visit</div></div>
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#me" aria-label="My visits">${I('back')}</a><div class="ttl grow">Your visit</div></div>
   <div class="wrap">
     ${isNew?`<div class="banner green">${I('check')}<div><b>You're booked.</b> Your form has been sent to ${esc(c.name)}. Save this page, or find it later under My visits.</div></div>`:''}
     <div class="hero" style="margin-top:14px"><div class="row between"><span class="chip">${ST[0]}</span><span class="s small">File ${esc(V.file_no)}</span></div>
@@ -693,10 +824,11 @@ async function mePage(){
   const up = all.filter(v=>new Date(v.starts_at)>new Date() && v.status!=='cancelled').sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
   const past = all.filter(v=>!up.includes(v)).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
   const row = v => `<a class="li" href="#v/${v.token}"><span class="tile">${I(v.invoice?'receipt':'cal')}</span><div class="grow"><div class="t">${esc(v.visit)}</div><div class="s">${dl(v.starts_at)}, ${tl(v.starts_at)} · ${esc(v.clinic)}${v.patient?' · '+esc(firstName(v.patient)):''}</div></div>${v.status==='cancelled'?'<span class="chip red">Cancelled</span>':''}${I('chev')}</a>`;
-  app.innerHTML = `<div class="top"><a class="iconbtn" href="#" aria-label="Home">${I('back')}</a><div class="ttl grow">My visits</div></div>
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${S.session&&!S.clinics.length?'':`<a class="btn sm" href="#login?as=clinic">Clinic sign in</a>`}</div>
   <div class="wrap">
-    <div class="sh" style="margin-top:6px"><h2>Upcoming</h2></div>
-    ${up.length?`<div class="list">${up.map(row).join('')}</div>`:`<div class="card flat empty"><div class="tile">${I('cal')}</div>No upcoming visits. Use the link or QR code from your clinic to book.</div>`}
+    <h1 class="disp" style="margin-top:6px">My <b>visits</b></h1>
+    <div class="sh"><h2>Upcoming</h2></div>
+    ${up.length?`<div class="list">${up.map(row).join('')}</div>`:`<div class="card flat empty"><div class="tile">${I('cal')}</div>No upcoming visits.<div style="margin-top:12px"><a class="btn pri sm" href="#find">Find a doctor</a></div></div>`}
     ${past.length?`<div class="sh"><h2>Past and receipts</h2></div><div class="list">${past.map(row).join('')}</div>`:''}
     ${S.session && !S.clinics.length ? `
       <div class="sh"><h2>Clinics that hold your details</h2></div>
@@ -704,7 +836,7 @@ async function mePage(){
       <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn" data-me="out">${I('logout')} Sign out</button><button class="btn danger" data-me="del">${I('trash')} Delete my account</button></div>`
     : `<div class="card flat" style="margin-top:22px"><h3>See your visits on any phone</h3><p class="note" style="margin-top:6px">Visits booked on this phone are saved here. Sign in with your email to keep them across phones.</p>
       <label for="me-e">Email</label><input id="me-e" type="email" autocomplete="email"><button class="btn pri wide" style="margin-top:12px" data-me="code">Email me a sign-in code</button></div>`}
-    ${FOOT()}</div>`;
+    ${FOOT()}</div>${ptTabs('me')}`;
 }
 document.addEventListener('click', async e => {
   const t=e.target.closest('[data-me]'); if(!t) return; const a=t.dataset.me;
@@ -722,6 +854,121 @@ document.addEventListener('click', async e => {
     s.querySelector('#dgo').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await rpc('delete_my_account'); await sb.auth.signOut(); LS.set('docket.visits',[]); closeSheet(); toast('Your account has been deleted.'); location.hash=''; }catch(x){ toast(x.message); busy(ev.currentTarget,false); } };
   }
 });
+
+/* ============ Directory ============ */
+const FIND = { parish:LS.get('docket.parish',''), spec:'', q:'', view:'list', near:false, pos:null };
+function kmBetween(a,b){ const R=6371,r=x=>x*Math.PI/180; const d1=r(b.lat-a.lat), d2=r(b.lng-a.lng); const h=Math.sin(d1/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(d2/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+const freeLabel = t => { if(!t) return ''; const d=ymd(t); return d===today()?'Today '+tl(t):d===addDays(today(),1)?'Tomorrow':fmt(t,{weekday:'short'}); };
+async function findPage(){
+  const qs=new URLSearchParams(location.hash.split('?')[1]||''); if(qs.get('q')!=null){ FIND.q=qs.get('q'); }
+  if(!UI.findShell){ app.innerHTML = spin(); }
+  let list=[], meta={specialties:[]};
+  try{ [list, meta] = await Promise.all([rpc('directory',{p_parish:FIND.parish||null,p_specialty:FIND.spec||null,p_q:FIND.q||null}), UI.meta?Promise.resolve(UI.meta):rpc('directory_meta')]); UI.meta=meta; }catch(e){ app.innerHTML=`<div class="wrap"><div class="empty">${esc(e.message)}</div></div>`; return; }
+  if(FIND.near && FIND.pos){ list.forEach(d=>d.km = d.lat!=null? kmBetween(FIND.pos,{lat:d.lat,lng:d.lng}) : null); list.sort((a,b)=>(a.km??1e9)-(b.km??1e9)); }
+  UI.dir=list;
+  const todayN = list.filter(d=>d.next_free && ymd(d.next_free)===today()).length;
+  const specs = ['', ...new Set([...(meta.specialties||[]), ...SPECIALTIES.slice(0,4)])];
+  const card = (d,i) => `<a class="doc ${i===0&&!FIND.q?'feat':''}" href="#d/${d.id}">
+     <div><div class="sp">${esc(d.specialty)}</div><div class="yr">${esc(d.clinic)}</div>${d.next_free?`<span class="free">${esc(freeLabel(d.next_free))}</span>`:''}</div>
+     <div class="nm">${esc(d.name.replace(/^Dr\.?\s+/i,'Dr. '))}</div>
+     <div class="ft"><div class="note">${d.km!=null&&FIND.near?d.km.toFixed(1)+' km away':esc(d.area||d.parish||'')}${d.from_price?'<br>from '+money(d.from_price):''}</div>${AV(d.name)}</div></a>`;
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${S.session?'':`<a class="btn sm" href="#login">Sign in</a>`}<a class="iconbtn" href="#me" aria-label="My visits">${I('user')}</a></div>
+  <div class="wrap wide">
+    <div class="row between" style="align-items:flex-end;flex-wrap:wrap;gap:14px;margin-top:4px">
+      <h1 class="disp">Find a<br><b>doctor</b></h1>
+      <div class="seg"><button data-fv="list" aria-pressed="${FIND.view==='list'}">List</button><button data-fv="map" aria-pressed="${FIND.view==='map'}">Map</button></div></div>
+    <form class="searchbar" style="margin-top:18px" id="fq-f">${I('search')}<input id="fq" value="${esc(FIND.q)}" placeholder="Doctor, clinic, area or specialty" autocomplete="off" aria-label="Search"></form>
+    <div class="pills" style="margin-top:12px">
+      <button class="pill" data-near aria-pressed="${FIND.near}">${I('pin')} Near me</button>
+      <select class="pill" id="fparish" aria-label="Parish"><option value="">All parishes</option>${PARISHES.map(p=>`<option ${FIND.parish===p?'selected':''}>${p}</option>`).join('')}</select>
+      ${specs.map(s=>`<button class="pill" data-spec="${esc(s)}" aria-pressed="${FIND.spec===s}">${s?esc(s):'All'}</button>`).join('')}
+    </div>
+    <div class="row between" style="margin:16px 2px 10px"><span class="note">${list.length} doctor${list.length===1?'':'s'}${FIND.parish?' in '+esc(FIND.parish):''}</span>${todayN?`<span class="chip">${todayN} with times today</span>`:''}</div>
+    ${FIND.view==='map'?`<div id="map"></div><p class="note small" style="margin-top:8px">Only clinics that have pinned their location show on the map.</p>`:
+      list.length?`<div class="docs">${list.map(card).join('')}</div>`:`<div class="card empty"><div class="tile">${I('search')}</div>No doctors match yet. Try another area or clear the filters.<div style="margin-top:12px"><button class="btn sm" data-fclear>Clear filters</button></div></div>`}
+    <div class="card" style="margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="grow"><h3>Run a clinic?</h3><p class="note">List your doctors here and take bookings online. 30 days free.</p></div><a class="btn dark" href="#login?as=clinic">Get started</a></div>
+    ${FOOT()}
+  </div>${ptTabs('find')}`;
+  if(FIND.view==='map') drawMap(list);
+}
+function drawMap(list){
+  const el=document.getElementById('map'); if(!el) return;
+  if(!window.L){ el.innerHTML='<div class="empty">The map could not load. Check your connection.</div>'; return; }
+  const pts=list.filter(d=>d.lat!=null);
+  const m=L.map(el,{zoomControl:false,attributionControl:true}).setView(FIND.pos?[FIND.pos.lat,FIND.pos.lng]:[18.05,-77.1], FIND.pos?12:9);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',maxZoom:19}).addTo(m);
+  const icon=L.divIcon({className:'',html:'<div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#0B7D55,#4CC991);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25)"></div>',iconSize:[22,22],iconAnchor:[11,11]});
+  pts.forEach(d=>L.marker([d.lat,d.lng],{icon}).addTo(m).bindPopup(`<b>${esc(d.name)}</b><br>${esc(d.clinic)}<br>${esc(d.specialty)}<br><a href="#d/${d.id}">See times</a>`));
+  if(pts.length>1 && !FIND.pos) m.fitBounds(pts.map(d=>[d.lat,d.lng]),{padding:[40,40]});
+  if(FIND.pos) L.circleMarker([FIND.pos.lat,FIND.pos.lng],{radius:7,color:'#0D1412',fillColor:'#0D1412',fillOpacity:1}).addTo(m);
+}
+document.addEventListener('submit', e => { if(e.target.id==='fq-f'){ e.preventDefault(); FIND.q=$('#fq').value.trim(); history.replaceState(null,'','#find'); findPage(); } });
+document.addEventListener('change', e => { if(e.target.id==='fparish'){ FIND.parish=e.target.value; LS.set('docket.parish',FIND.parish); findPage(); } });
+let fqT; document.addEventListener('input', e => { if(e.target.id==='fq'){ clearTimeout(fqT); fqT=setTimeout(()=>{ FIND.q=e.target.value.trim(); const pos=e.target.selectionStart; findPage().then(()=>{ const i=$('#fq'); if(i){ i.focus(); i.setSelectionRange(pos,pos); } }); },400); } });
+document.addEventListener('click', e => {
+  if(!location.hash.startsWith('#find')) return;
+  const t=e.target.closest('button'); if(!t) return;
+  if(t.dataset.fv){ FIND.view=t.dataset.fv; findPage(); }
+  if(t.dataset.spec!=null){ FIND.spec=t.dataset.spec; findPage(); }
+  if(t.hasAttribute('data-fclear')){ Object.assign(FIND,{parish:'',spec:'',q:'',near:false}); LS.set('docket.parish',''); history.replaceState(null,'','#find'); findPage(); }
+  if(t.hasAttribute('data-near')){
+    if(FIND.near){ FIND.near=false; return findPage(); }
+    if(!navigator.geolocation) return toast('Location is not available on this device. Pick a parish instead.');
+    toast('Finding doctors near you');
+    navigator.geolocation.getCurrentPosition(p=>{ FIND.pos={lat:p.coords.latitude,lng:p.coords.longitude}; FIND.near=true; findPage(); }, ()=>toast('Location was not allowed. Pick a parish instead.'), {timeout:10000,maximumAge:600000});
+  }
+});
+
+/* ============ Doctor profile ============ */
+async function doctorPage(id){
+  app.innerHTML = spin();
+  let D, C;
+  try{ D = await rpc('doctor_public',{p_id:id}); if(D) C = await rpc('clinic_public',{p_slug:D.clinic.slug}); }catch(e){ app.innerHTML=`<div class="wrap"><div class="empty">${esc(e.message)}</div></div>`; return; }
+  if(!D){ app.innerHTML=`<div class="wrap"><div class="empty"><h2>Doctor not found</h2><p style="margin-top:8px"><a href="#find">Find another doctor</a></p></div></div>`; return; }
+  UI.doc={D,C,type:C.types[0]?.id,day:null,time:null};
+  const c=D.clinic, nm=D.name.replace(/^Dr\.?\s+/i,'Dr. ').split(' ');
+  const days=[]; for(let i=0;i<14;i++){ const d=addDays(today(),i); const h=C.hours.find(x=>x.weekday===dow(d)); days.push({d,closed:!h||h.closed}); }
+  UI.doc.day = (D.next_free && ymd(D.next_free)) || days.find(x=>!x.closed)?.d;
+  const maps=`https://www.google.com/maps/search/?api=1&query=${c.lat!=null?c.lat+','+c.lng:encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}`;
+  app.innerHTML = `<div class="top" style="background:transparent"><button class="iconbtn" onclick="history.length>1?history.back():location.hash='#find'" aria-label="Back">${I('back')}</button><span class="grow"></span><button class="iconbtn" data-share aria-label="Share">${I('link')}</button></div>
+  <div class="wrap">
+    <div class="orbart sm" style="margin-top:4px"><span class="ring"></span><div class="in" style="padding-top:26px">
+      <span class="chip glass">${esc(D.specialty)}</span>
+      <h1 class="disp" style="margin-top:14px;font-size:42px">${esc(nm.slice(0,Math.ceil(nm.length/2)).join(' '))}<br>${esc(nm.slice(Math.ceil(nm.length/2)).join(' '))}</h1>
+      <p class="note" style="margin-top:6px">${esc(D.title||'')}${D.years_exp?' · '+D.years_exp+'+ years':''}</p></div></div>
+    <div class="card" style="margin-top:12px;display:grid;grid-template-columns:auto 1px 1fr;gap:16px;align-items:center">
+      <div><div style="font-size:24px;letter-spacing:-.03em">${D.from_price?money(D.from_price):'Ask'}</div><div class="note small">from, per visit</div></div><i style="background:var(--line);height:40px"></i>
+      <a href="${maps}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div style="font-size:17px;font-weight:500">${esc(c.name)}</div><div class="note small">${esc([c.address,c.area,c.parish].filter(Boolean).join(', '))}</div></a></div>
+    ${D.bio?`<p style="margin-top:16px;color:var(--ink-2)">${esc(D.bio)}</p>`:''}
+    <div class="row" style="margin-top:12px;flex-wrap:wrap">${(c.insurance||[]).map(x=>`<span class="chip glass">${I('shield')} ${esc(x)}</span>`).join('')}${D.languages?`<span class="chip glass">${esc(D.languages)}</span>`:''}</div>
+    <div class="sh"><h2>Visit type</h2></div>
+    <div class="pills">${C.types.map(t=>`<button class="pill" data-dtype="${t.id}" aria-pressed="${UI.doc.type===t.id}">${esc(t.name)} · ${money(t.price_jmd)}</button>`).join('')}</div>
+    <div class="sh"><h2>Schedule</h2><span class="note small">${D.next_free?'Next free: '+esc(freeLabel(D.next_free)):''}</span></div>
+    <div class="daystrip">${days.map(x=>`<button class="day" data-dday="${x.d}" aria-pressed="${UI.doc.day===x.d}" ${x.closed?'disabled':''}><span>${fmt(x.d+'T12:00:00-05:00',{weekday:'short'})}</span><b>${+x.d.slice(8)}</b><span>${fmt(x.d+'T12:00:00-05:00',{month:'short'})}</span></button>`).join('')}</div>
+    <div id="dslots" style="margin-top:12px">${spin()}</div>
+    <div class="card flat" style="margin-top:20px"><h3>Opening hours</h3><div style="margin-top:8px">${hoursText(C.hours)}</div></div>
+    ${FOOT()}
+  </div>
+  <nav class="tabbar" aria-label="Book"><a href="${maps}" target="_blank" rel="noopener" aria-label="Directions">${I('pin')}</a><button class="cta" data-dbook disabled style="opacity:.6"><span class="orb">${I('cal')}</span>Book appointment</button>${c.phone?`<a href="tel:${esc(c.phone)}" aria-label="Call">${I('phone')}</a>`:''}</nav>`;
+  loadDocSlots();
+}
+async function loadDocSlots(){
+  const b=$('#dslots'); if(!b) return; const U=UI.doc;
+  if(!U.day){ b.innerHTML='<p class="note">No open days in the next two weeks.</p>'; return; }
+  b.innerHTML=spin();
+  const sl = await rpc('free_slots',{p_slug:U.D.clinic.slug,p_provider:U.D.id,p_type:U.type,p_day:U.day}).catch(()=>[]);
+  b.innerHTML = sl.length?`<div class="times">${sl.map(t=>`<button class="time" data-dtime="${t}" aria-pressed="${U.time===t}">${tl(t)}</button>`).join('')}</div>`:'<p class="note">No free times on this day. Try another day.</p>';
+}
+document.addEventListener('click', async e => {
+  if(!location.hash.startsWith('#d/')) return;
+  const t=e.target.closest('button'); if(!t) return; const U=UI.doc;
+  if(t.dataset.dtype){ U.type=t.dataset.dtype; U.time=null; $$('[data-dtype]').forEach(x=>x.setAttribute('aria-pressed',x===t)); bookBtn(); loadDocSlots(); }
+  if(t.dataset.dday){ U.day=t.dataset.dday; U.time=null; $$('[data-dday]').forEach(x=>x.setAttribute('aria-pressed',x===t)); bookBtn(); loadDocSlots(); }
+  if(t.dataset.dtime){ U.time=t.dataset.dtime; $$('[data-dtime]').forEach(x=>x.setAttribute('aria-pressed',x===t)); bookBtn(); }
+  if(t.hasAttribute('data-dbook')){ if(!U.time) return toast('Pick a time first.'); UI.handoff={slug:U.D.clinic.slug,prov:U.D.id,type:U.type,day:U.day,time:U.time}; location.hash='#c/'+U.D.clinic.slug; }
+  if(t.hasAttribute('data-share')){ const url=location.href; try{ if(navigator.share) await navigator.share({title:U.D.name,url}); else { await navigator.clipboard.writeText(url); toast('Link copied.'); } }catch(x){} }
+});
+function bookBtn(){ const b=$('[data-dbook]'); if(!b) return; b.disabled=!UI.doc.time; b.style.opacity=UI.doc.time?1:.6; if(UI.doc.time) b.lastChild.textContent='Book '+tl(UI.doc.time); }
 
 /* ============ Clinic workspace ============ */
 const NAV = [['today','Today','home'],['calendar','Calendar','cal'],['patients','Patients','folder'],['dashboard','Dashboard','chart'],['more','More','more']];
@@ -753,7 +1000,8 @@ function shell(tab, inner, opts={}){
     ${NAV.slice(0,4).map(navBtn).join('')}${navBtn(['forms','Forms','form'])}${navBtn(['team','Team','users'])}${navBtn(['settings','Settings','settings'])}${isMgr()?navBtn(['activity','Access log','log']):''}
     <span class="grow"></span><div class="clinicbox"><div class="small" style="font-weight:700">${esc(c.name)}</div><div class="note small">${esc(S.myName)} · ${ROLE[S.role]}</div>
     ${S.clinics.length>1?`<button class="btn sm ghost" style="padding:0;margin-top:6px" data-go="switch">Switch clinic</button>`:''}</div></aside>`;
-  const tabbar = `<nav class="tabbar" aria-label="Main">${NAV.map(([k,l,i])=>`<button data-go="${k}" aria-current="${(tab===k||(k==='more'&&['forms','team','settings','activity','more'].includes(tab)))?'page':'false'}" aria-label="${l}">${I(i)}<span class="lb">${l}</span></button>`).join('')}</nav>`;
+  const tb = ([k,l,i]) => `<button data-go="${k}" aria-current="${(tab===k||(k==='more'&&['forms','team','settings','activity','more','dashboard'].includes(tab)))?'page':'false'}" aria-label="${l}">${I(i)}</button>`;
+  const tabbar = `<nav class="tabbar staff" aria-label="Main">${tb(NAV[0])}${tb(NAV[1])}<button class="cta" data-new="book"><span class="orb">${I('plus')}</span>Book</button>${tb(NAV[2])}${tb(NAV[4])}</nav>`;
   app.innerHTML = `<div class="ws">${side}<main class="main">${opts.top||''}<div class="wrap">${trialBar()}${inner}</div></main></div>${tabbar}`;
 }
 function trialBar(){
@@ -762,13 +1010,13 @@ function trialBar(){
   if(d>7) return '';
   return `<div class="banner ${d<=0?'red':''}" style="margin:0 0 14px">${I('alert')}<div>${d<=0?'Your free trial has ended. Online booking is paused until you subscribe.':`${d} day${d===1?'':'s'} left in your free trial.`} <a href="#app/settings">See plan</a></div></div>`;
 }
-const pageTop = (title, right='') => `<div class="top ws-top"><div class="grow"><h1 style="font-size:24px">${title}</h1></div>${right}</div>`;
+const pageTop = (title, right='') => `<div class="top ws-top" style="background:transparent"><div class="grow"><h1 class="disp" style="font-size:34px">${title}</h1></div>${right}</div>`;
 
 /* ---------- auth ---------- */
 function staffAuth(mode='in'){
-  app.innerHTML = `<div class="top"><a class="iconbtn" href="#" aria-label="Back">${I('back')}</a><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
-  <div class="wrap" style="max-width:440px">
-    <h1 style="margin-top:20px">${mode==='up'?'Create your clinic account':'Clinic sign in'}</h1>
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#login" aria-label="Back">${I('back')}</a><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
+  <div class="wrap" style="max-width:460px"><div class="orbart sm" style="min-height:120px;margin-bottom:6px"><span class="ring"></span></div>
+    <h1 class="disp" style="margin-top:20px;font-size:40px">${mode==='up'?'Create your<br><b>clinic account</b>':'Clinic<br><b>sign in</b>'}</h1>
     <p class="note" style="margin-top:6px">${mode==='up'?'For doctors, clinic managers and reception staff.':'Welcome back.'}</p>
     <label for="a-e">Email</label><input id="a-e" type="email" autocomplete="email">
     <label for="a-p">Password</label><input id="a-p" type="password" autocomplete="${mode==='up'?'new-password':'current-password'}" placeholder="${mode==='up'?'At least 10 characters':''}">
@@ -798,7 +1046,7 @@ document.addEventListener('click', async e => {
 function onboarding(){
   app.innerHTML = `<div class="top"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span><button class="btn sm" data-ob="out">Sign out</button></div>
   <div class="wrap">
-    <h1 style="margin-top:14px">Set up your clinic</h1><p class="note" style="margin-top:6px">Takes about two minutes. You can change everything later in Settings.</p>
+    <h1 class="disp" style="margin-top:14px;font-size:40px">Set up your<br><b>clinic</b></h1><p class="note" style="margin-top:6px">Takes about two minutes. You can change everything later in Settings.</p>
     <div class="card" style="margin-top:18px">
       <label for="o-n" style="margin-top:0">Clinic name</label><input id="o-n" placeholder="Portmore Family Medical">
       <div class="grid2"><div><label for="o-me">Your name</label><input id="o-me" placeholder="Dr Andrea Brown" autocomplete="name"></div>
@@ -806,7 +1054,10 @@ function onboarding(){
       <label class="check" style="margin-top:12px"><input type="checkbox" id="o-doc" checked><span>I see patients at this clinic. <span class="note">Untick if you only manage the clinic.</span></span></label>
       <div class="grid2"><div><label for="o-p">Clinic phone</label><input id="o-p" type="tel" placeholder="876 555 0100"></div><div><label for="o-e">Clinic email</label><input id="o-e" type="email"></div></div>
       <label for="o-a">Address</label><input id="o-a" placeholder="Shop 12, Portmore Mall">
-      <label for="o-pa">Parish</label><select id="o-pa">${['Kingston','St Andrew','St Catherine','Clarendon','Manchester','St Elizabeth','Westmoreland','Hanover','St James','Trelawny','St Ann','St Mary','Portland','St Thomas'].map(p=>`<option>${p}</option>`).join('')}</select>
+      <div class="grid2"><div><label for="o-pa">Parish</label><select id="o-pa">${PARISHES.map(p=>`<option>${p}</option>`).join('')}</select></div>
+      <div><label for="o-ar">Area or town</label><input id="o-ar" list="areas" placeholder="Portmore"><datalist id="areas">${AREAS.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></div></div>
+      <label for="o-sp">Your specialty</label><select id="o-sp">${SPECIALTIES.map(p=>`<option>${p}</option>`).join('')}</select>
+      <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn sm" type="button" data-ob="geo">${I('pin')} Pin my clinic on the map</button><span class="note small" id="o-geo">Do this while you are at the clinic.</span></div>
       <label class="check" style="margin-top:14px"><input type="checkbox" id="o-dpa"><span>I agree to the <a href="#terms" target="_blank">terms</a> and the data processing terms: ${esc(BRAND.name)} stores patient data for my clinic, and my clinic remains responsible for its patient records.</span></label>
       <button class="btn pri wide" style="margin-top:18px" data-ob="create">Create my clinic</button>
     </div>
@@ -818,10 +1069,11 @@ function onboarding(){
 document.addEventListener('click', async e => {
   const t=e.target.closest('[data-ob]'); if(!t) return; const a=t.dataset.ob;
   if(a==='out'){ await sb.auth.signOut(); location.hash='#'; return; }
+  if(a==='geo'){ getGeo(p=>{ UI.geo=p; $('#o-geo').textContent='Pinned. Patients will see you on the map.'; }); return; }
   if(a==='create'){
     if(!$('#o-dpa').checked) return toast('Please agree to the terms first.');
     busy(t,true);
-    try{ const id=await rpc('create_clinic',{p:{name:$('#o-n').value,my_name:$('#o-me').value,title:$('#o-t').value,i_am_doctor:$('#o-doc').checked,phone:$('#o-p').value,email:$('#o-e').value,address:$('#o-a').value,parish:$('#o-pa').value}});
+    try{ const id=await rpc('create_clinic',{p:{name:$('#o-n').value,my_name:$('#o-me').value,title:$('#o-t').value,i_am_doctor:$('#o-doc').checked,phone:$('#o-p').value,email:$('#o-e').value,address:$('#o-a').value,parish:$('#o-pa').value,area:$('#o-ar').value,specialty:$('#o-sp').value,lat:UI.geo?.lat??'',lng:UI.geo?.lng??''}});
       LS.set('docket.clinic',id); await loadClinic(); location.hash='#app/today'; route(); setTimeout(welcomeSheet,300);
     }catch(x){ toast(x.message); busy(t,false); }
   }
@@ -849,11 +1101,11 @@ async function pToday(){
   const hr=+fmt(Date.now(),{hour:'numeric',hour12:false}), greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   const left = groups.upcoming.filter(r=>new Date(r.ends_at)>new Date()), next = left[0], late = groups.upcoming.length-left.length;
   shell('today', `
-    <div class="row between hello" style="align-items:flex-end"><div><p class="note">${dlong(Date.now())}</p><h1 style="font-size:26px">${greet}, ${esc(firstName(S.myName))}</h1></div><button class="btn pri" data-new="book" aria-label="New booking">${I('plus')}<span class="hide-sm">New booking</span></button></div>
+    <div class="row between hello" style="align-items:flex-end"><div><p class="note">${dlong(Date.now())}</p><h1 class="disp" style="font-size:38px">${greet},<br><b>${esc(firstName(S.myName))}</b></h1></div><button class="btn pri" data-new="book" aria-label="New booking">${I('plus')}<span class="hide-sm">New booking</span></button></div>
     <div class="grid2">
       <div class="hero"><div class="row between"><span class="chip">${I('door')} Waiting room</span><span class="s small">${waiting.length} waiting</span></div>
         ${waiting.length?`<h2 style="margin-top:14px;color:#fff">${esc(waiting[0].file.full_name)}</h2><p class="s">${esc(waiting[0].visit_name)} · arrived ${tl(waiting[0].arrived_at||waiting[0].starts_at)}</p><div class="row" style="margin-top:14px"><button class="btn sm" data-file="${waiting[0].file.id}">Open file</button></div>`:`<h2 style="margin-top:14px;color:#fff">No one waiting</h2><p class="s">Mark patients arrived when they come in.</p>`}</div>
-      <div class="card"><div class="row between"><span class="chip blue">${I('clock')} Next up</span><span class="note small">${left.length} still to come</span></div>
+      <div class="card" style="border-radius:30px"><div class="row between"><span class="chip dark">${I('clock')} Next up</span><span class="note small">${left.length} still to come</span></div>
         ${next?`<h2 style="margin-top:14px">${esc(next.file.full_name)}</h2><p class="note">${tl(next.starts_at)} · ${esc(next.visit_name)}${S.providers.length>1?' · '+esc(next.prov.name):''}</p><div class="row" style="margin-top:14px"><button class="btn sm pri" data-st="arrived" data-id="${next.id}">Mark arrived</button><button class="btn sm" data-file="${next.file.id}">Open file</button></div>`:late?`<h2 style="margin-top:14px">${late} past their time</h2><p class="note">Mark them arrived, no-show or cancelled below.</p>`:`<h2 style="margin-top:14px">All clear</h2><p class="note">No more bookings today.</p>`}</div>
     </div>
     ${pend?`<button class="banner" style="width:100%;text-align:left" data-go="patients?f=forms">${I('form')}<div><b>${pend} form${pend===1?'':'s'} not yet reviewed.</b> ${isClin()?'Open the files to read and mark them reviewed.':'The doctor will review them.'}</div></button>`:''}
@@ -920,12 +1172,12 @@ async function bookSheet(mode, file){
   if(!UI.nb.prov && S.providers[0]) UI.nb.prov=S.providers[0].id;
   const ptBox = s.querySelector('#nb-pt');
   const drawPt = () => {
-    if(UI.nb.file){ ptBox.innerHTML = `<div class="summary"><span class="av">${esc(initials(UI.nb.file.full_name))}</span><div class="grow"><b>${esc(UI.nb.file.full_name)}</b><div class="note small">${esc(UI.nb.file.file_no)}${UI.nb.file.phone?' · '+esc(UI.nb.file.phone):''}</div></div><button class="btn sm ghost" id="nb-clear">Change</button></div>`; s.querySelector('#nb-clear').onclick=()=>{UI.nb.file=null;drawPt();}; return; }
+    if(UI.nb.file){ ptBox.innerHTML = `<div class="summary">${AV(UI.nb.file.full_name)}<div class="grow"><b>${esc(UI.nb.file.full_name)}</b><div class="note small">${esc(UI.nb.file.file_no)}${UI.nb.file.phone?' · '+esc(UI.nb.file.phone):''}</div></div><button class="btn sm ghost" id="nb-clear">Change</button></div>`; s.querySelector('#nb-clear').onclick=()=>{UI.nb.file=null;drawPt();}; return; }
     ptBox.innerHTML = `<input id="nb-q" placeholder="Search name, phone or file number" autocomplete="off"><div id="nb-res"></div>
       <details style="margin-top:10px"><summary class="btn sm ghost" style="padding:0">New patient</summary>
        <div class="grid2"><div><label for="np-n">Full name</label><input id="np-n"></div><div><label for="np-d">Date of birth</label><input id="np-d" type="date" max="${today()}"></div>
        <div><label for="np-p">Phone</label><input id="np-p" type="tel"></div><div><label for="np-e">Email <span class="optl">(for receipts)</span></label><input id="np-e" type="email"></div></div></details>`;
-    let tm; s.querySelector('#nb-q').oninput = e => { clearTimeout(tm); const v=e.target.value.trim(); tm=setTimeout(async()=>{ const box=s.querySelector('#nb-res'); if(v.length<2){box.innerHTML='';return;} const r=await rpc('file_list',{p_clinic:S.clinic.id,p_q:v}).catch(()=>[]); box.innerHTML = r.length?`<div class="list" style="margin-top:8px">${r.slice(0,6).map(f=>`<button class="li" data-pick='${esc(JSON.stringify({id:f.id,full_name:f.full_name,file_no:f.file_no,phone:f.phone}))}'><span class="av">${esc(initials(f.full_name))}</span><div class="grow"><div class="t">${esc(f.full_name)}</div><div class="s">${esc(f.file_no)} · ${dobFmt(f.dob)}${f.phone?' · '+esc(f.phone):''}</div></div></button>`).join('')}</div>`:'<p class="note small" style="margin-top:8px">No match. Add them as a new patient below.</p>'; },250); };
+    let tm; s.querySelector('#nb-q').oninput = e => { clearTimeout(tm); const v=e.target.value.trim(); tm=setTimeout(async()=>{ const box=s.querySelector('#nb-res'); if(v.length<2){box.innerHTML='';return;} const r=await rpc('file_list',{p_clinic:S.clinic.id,p_q:v}).catch(()=>[]); box.innerHTML = r.length?`<div class="list" style="margin-top:8px">${r.slice(0,6).map(f=>`<button class="li" data-pick='${esc(JSON.stringify({id:f.id,full_name:f.full_name,file_no:f.file_no,phone:f.phone}))}'>${AV(f.full_name)}<div class="grow"><div class="t">${esc(f.full_name)}</div><div class="s">${esc(f.file_no)} · ${dobFmt(f.dob)}${f.phone?' · '+esc(f.phone):''}</div></div></button>`).join('')}</div>`:'<p class="note small" style="margin-top:8px">No match. Add them as a new patient below.</p>'; },250); };
   };
   drawPt();
   const sug = async () => { const box=s.querySelector('#nb-sug'); if(!box) return; UI.nb.prov=s.querySelector('#nb-prov').value; UI.nb.type=s.querySelector('#nb-type').value; UI.nb.day=s.querySelector('#nb-day').value;
@@ -953,7 +1205,7 @@ async function bookSheet(mode, file){
 async function checkoutSheet(id){
   const a = (UI.todayRows||[]).find(r=>r.id===id) || await q(sb.from('appointments').select('*,file:files(id,full_name,file_no,email)').eq('id',id).single());
   UI.co = { items:[{name:a.visit_name,price:+a.price_jmd,qty:1}] };
-  const s = sheet(`${sheetHead('Checkout')}<div class="summary"><span class="av">${esc(initials(a.file.full_name))}</span><div class="grow"><b>${esc(a.file.full_name)}</b><div class="note small">${esc(a.file.file_no)} · ${esc(a.visit_name)}</div></div></div>
+  const s = sheet(`${sheetHead('Checkout')}<div class="summary">${AV(a.file.full_name)}<div class="grow"><b>${esc(a.file.full_name)}</b><div class="note small">${esc(a.file.file_no)} · ${esc(a.visit_name)}</div></div></div>
    <div id="co-items"></div><button class="btn sm ghost" style="padding:0;margin-top:8px" id="co-add">${I('plus')} Add a service</button>
    <div class="grid2"><div><label for="co-disc">Discount (J$)</label><input id="co-disc" inputmode="decimal" value="0"></div><div><label for="co-ins">Insurance covers (J$)</label><input id="co-ins" inputmode="decimal" value="0"></div></div>
    <div class="grid2"><div><label for="co-paid">Amount paid now (J$)</label><input id="co-paid" inputmode="decimal"></div><div><label for="co-m">Paid by</label><select id="co-m">${['Cash','Card','Bank transfer','Lynk','Insurance only','Not paid yet'].map(x=>`<option>${x}</option>`).join('')}</select></div></div>
@@ -1020,7 +1272,7 @@ async function pPatients(){
     <div class="pills" style="margin-top:12px">${chips.map(([k,l])=>`<button class="pill" data-pf="${k}" aria-pressed="${UI.pf===k}">${l}${k!=='all'?' '+all.filter(F[k]).length:''}</button>`).join('')}
      ${S.providers.length>1?`<select id="pdoc" style="width:auto;border-radius:999px;padding:8px 14px"><option value="">All doctors</option>${S.providers.map(p=>`<option value="${p.id}" ${UI.pdoc===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}</div>
     <p class="note small" style="margin:14px 0 8px">${list.length} patient${list.length===1?'':'s'}</p>
-    ${list.length?`<div class="list">${list.map(f=>`<button class="li" data-file="${f.id}"><span class="av">${esc(initials(f.full_name))}</span><div class="grow"><div class="t">${esc(f.full_name)}</div><div class="s">${esc(f.file_no)}${f.legacy_no?' · old file '+esc(f.legacy_no):''} · ${f.dob?age(f.dob)+' yrs':''} · ${f.last_visit?'Last visit '+dl(f.last_visit):'New patient'}</div>
+    ${list.length?`<div class="list">${list.map(f=>`<button class="li" data-file="${f.id}">${AV(f.full_name)}<div class="grow"><div class="t">${esc(f.full_name)}</div><div class="s">${esc(f.file_no)}${f.legacy_no?' · old file '+esc(f.legacy_no):''} · ${f.dob?age(f.dob)+' yrs':''} · ${f.last_visit?'Last visit '+dl(f.last_visit):'New patient'}</div>
       <div class="tags">${f.pending_forms?'<span class="chip amber">Form to review</span>':''}${f.has_allergy?'<span class="chip red">Allergy on record</span>':''}${f.is_child?'<span class="chip blue">Child</span>':''}${f.possible_match?'<span class="chip amber">Possible duplicate</span>':''}${!f.last_visit&&!f.next_visit?'':''}${f.next_visit?'<span class="chip">Booked '+dl(f.next_visit)+'</span>':''}</div></div>${I('chev')}</button>`).join('')}</div>`
     :`<div class="card flat empty"><div class="tile">${I('folder')}</div>${UI.pq?'No patient matches that search.':'No patients here yet. Files are created automatically when patients book.'}</div>`}
   `, {top:pageTop('Patients', `<button class="btn pri sm" data-new="book">${I('plus')} New</button>`)});
@@ -1044,7 +1296,7 @@ async function pFile(id){
       ${fld('emergency_name','Emergency contact')}${fld('emergency_phone','Emergency phone','tel')}${f.guardian_name!=null||age(f.dob)<18?fld('guardian_name','Parent or guardian'):''}${fld('insurance','Insurance')}</div>
       <div class="grid2">${fld('allergies','Allergies','area')}${fld('medications','Current medications','area')}</div>
       <button class="btn pri" style="margin-top:16px" data-fsave>Save changes</button></div>
-      ${D.children.length?`<div class="sh"><h2>Children</h2></div><div class="list">${D.children.map(k=>`<button class="li" data-file="${k.id}"><span class="av">${esc(initials(k.full_name))}</span><div class="grow"><div class="t">${esc(k.full_name)}</div><div class="s">${esc(k.file_no)}</div></div>${I('chev')}</button>`).join('')}</div>`:''}
+      ${D.children.length?`<div class="sh"><h2>Children</h2></div><div class="list">${D.children.map(k=>`<button class="li" data-file="${k.id}">${AV(k.full_name)}<div class="grow"><div class="t">${esc(k.full_name)}</div><div class="s">${esc(k.file_no)}</div></div>${I('chev')}</button>`).join('')}</div>`:''}
       <p class="note small" style="margin-top:14px">${f.marketing_opt_in?'Agreed to receive updates and offers.':'Has not agreed to receive offers.'} File created ${dl(f.created_at)}.</p>`;
   }
   if(tab==='forms'){
@@ -1063,7 +1315,7 @@ async function pFile(id){
   }
   shell('patients', `
     <button class="btn sm ghost noprint" style="padding:0;margin-bottom:10px" data-go="patients">${I('back')} Patients</button>
-    <div class="row" style="align-items:center;gap:16px;flex-wrap:wrap"><span class="av lg">${esc(initials(f.full_name))}</span><div class="grow"><h1 style="font-size:26px">${esc(f.full_name)}</h1>
+    <div class="row" style="align-items:center;gap:16px;flex-wrap:wrap">${AV(f.full_name,"lg")}<div class="grow"><h1 style="font-size:26px">${esc(f.full_name)}</h1>
       <p class="note">${esc(f.file_no)} · ${f.dob?dobFmt(f.dob)+' ('+age(f.dob)+' yrs)':''}${f.phone?' · '+esc(f.phone):''}</p>
       <div class="tags">${f.allergies&&!/^\s*(none|no|n\/?a|nil)\s*$/i.test(f.allergies)?`<span class="chip red">${I('alert')} Allergy: ${esc(f.allergies.slice(0,40))}</span>`:''}${pend?'<span class="chip amber">Form to review</span>':''}${f.legacy_no?`<span class="chip grey">Old file ${esc(f.legacy_no)}</span>`:''}</div></div>
       <div class="row noprint fileacts" style="flex-wrap:wrap"><button class="btn sm pri" data-new="bookfile">${I('cal')} Book</button>${f.phone?`<a class="btn sm" href="https://wa.me/${waNum(f.phone)}" target="_blank" rel="noopener">${I('wa')} WhatsApp</a>`:''}</div></div>
@@ -1091,7 +1343,7 @@ async function pDashboard(){
   shell('dashboard', `
     <div class="seg">${[['today','Today'],['week','7 days'],['month','30 days']].map(([k,l])=>`<button data-dr="${k}" aria-pressed="${UI.dr===k}">${l}</button>`).join('')}</div>
     <div class="stats" style="margin-top:16px">
-      ${[['receipt','Collected',money(D.revenue)],['cal','Appointments',D.appointments],['users','New patients',D.new_patients],['alert','No-shows',D.no_show+(D.appointments?` <span class="note small">(${showRate}%)</span>`:'')]].map(([i,l,v])=>`<div class="stat"><div class="tile">${I(i)}</div><div class="lb">${l}</div><div class="v">${v}</div></div>`).join('')}
+      ${[['receipt','Collected',money(D.revenue)],['cal','Appointments',D.appointments],['users','New patients',D.new_patients],['alert','No-shows',D.no_show+(D.appointments?` <span class="note small">(${showRate}%)</span>`:'')]].map(([i,l,v],n)=>`<div class="stat ${n===0?'green':''}"><div class="tile">${I(i)}</div><div class="lb">${l}</div><div class="v">${v}</div></div>`).join('')}
     </div>
     ${UI.dr!=='today'?`<div class="card" style="margin-top:14px"><div class="row between"><h3>Money collected by day</h3><span class="note small">Billed ${money(D.billed)}</span></div>
       <div class="bars">${D.by_day.map(x=>`<div class="b"><i class="${+x.revenue?'':'z'}" style="height:${Math.max(2,(+x.revenue/mx)*100)}%" title="${money(x.revenue)}"></i><span>${UI.dr==='week'?fmt(x.day+'T12:00:00-05:00',{weekday:'narrow'}):(+x.day.slice(8)%5===1?+x.day.slice(8):'')}</span></div>`).join('')}</div></div>`:''}
@@ -1105,9 +1357,9 @@ async function pDashboard(){
 
 /* ---------- more ---------- */
 function pMore(){
-  shell('more', `<div class="hello"><h1>More</h1><p class="note">${esc(S.clinic.name)} · ${ROLE[S.role]}</p></div>
+  shell('more', `<div class="hello"><h1 class="disp" style="font-size:38px">More</h1><p class="note">${esc(S.clinic.name)} · ${ROLE[S.role]}</p></div>
   <div class="list">
-   ${[['forms','form','Forms','Your intake form templates'],['team','users','Team','Staff, roles and invite codes'],['settings','settings','Settings','Clinic details, hours, prices, link and QR'],['settings/security','shield','2-step sign-in','Protect your account with a code']].concat(isMgr()?[['activity','log','Access log','Who opened which file, and when']]:[]).map(([k,i,t,s])=>`<button class="li" data-go="${k}"><span class="tile">${I(i)}</span><div class="grow"><div class="t">${t}</div><div class="s">${s}</div></div>${I('chev')}</button>`).join('')}
+   ${[['dashboard','chart','Dashboard','Bookings, patients and money collected'],['forms','form','Forms','Your intake form templates'],['team','users','Team','Staff, roles and invite codes'],['settings','settings','Settings','Clinic details, hours, prices, link and QR'],['settings/security','shield','2-step sign-in','Protect your account with a code']].concat(isMgr()?[['activity','log','Access log','Who opened which file, and when']]:[]).map(([k,i,t,s])=>`<button class="li" data-go="${k}"><span class="tile">${I(i)}</span><div class="grow"><div class="t">${t}</div><div class="s">${s}</div></div>${I('chev')}</button>`).join('')}
    ${S.clinics.length>1?`<button class="li" data-go="switch"><span class="tile">${I('folder')}</span><div class="grow"><div class="t">Switch clinic</div></div>${I('chev')}</button>`:''}
    <button class="li" data-go="signout"><span class="tile">${I('logout')}</span><div class="grow"><div class="t">Sign out</div></div></button>
   </div>${FOOT()}`);
@@ -1147,12 +1399,12 @@ function tplEditor(id){
 
 /* ---------- team ---------- */
 function pTeam(){
-  shell('team', `<div class="list">${S.members.map(m=>`<div class="li"><span class="av">${esc(initials(m.name))}</span><div class="grow"><div class="t">${esc(m.name)}${m.user_id===S.session.user.id?' <span class="light">(you)</span>':''}</div><div class="s">${ROLE[m.role]}${m.active?'':' · Removed'}</div></div>
+  shell('team', `<div class="list">${S.members.map(m=>`<div class="li">${AV(m.name)}<div class="grow"><div class="t">${esc(m.name)}${m.user_id===S.session.user.id?' <span class="light">(you)</span>':''}</div><div class="s">${ROLE[m.role]}${m.active?'':' · Removed'}</div></div>
      ${isMgr()&&m.user_id!==S.session.user.id&&m.active?`<select data-mrole="${m.user_id}" style="width:auto">${Object.entries(ROLE).map(([k,l])=>`<option value="${k}" ${m.role===k?'selected':''}>${l}</option>`).join('')}</select><button class="iconbtn" data-mdel="${m.user_id}" aria-label="Remove">${I('trash')}</button>`:''}</div>`).join('')}</div>
    ${isMgr()?`<div class="card" style="margin-top:16px"><h3>Invite staff</h3><p class="note" style="margin-top:4px">Each person gets their own login. Receptionists see bookings and contact details. Only doctors and managers can read form answers.</p>
      <div class="row" style="margin-top:12px;flex-wrap:wrap"><select id="ir" style="width:auto">${Object.entries(ROLE).map(([k,l])=>`<option value="${k}" ${k==='receptionist'?'selected':''}>${l}</option>`).join('')}</select><button class="btn pri" data-invite>Create invite code</button></div><div id="icode"></div></div>`:''}
    <div class="sh"><h2>Doctors patients can book</h2></div>
-   <div class="list">${S.providers.map(p=>`<div class="li"><span class="av">${esc(initials(p.name))}</span><div class="grow"><div class="t">${esc(p.name)}</div><div class="s">${esc(p.title||'')}${p.active?'':' · Hidden from booking'}</div></div>${isMgr()?`<button class="btn sm" data-pvt="${p.id}">${p.active?'Hide':'Show'}</button>`:''}</div>`).join('')}</div>
+   <div class="list">${S.providers.map(p=>`<div class="li">${AV(p.name)}<div class="grow"><div class="t">${esc(p.name)}</div><div class="s">${esc(p.specialty||'')}${p.title?' · '+esc(p.title):''}${p.active?'':' · Hidden from booking'}</div></div>${isMgr()||p.user_id===S.session.user.id?`<button class="btn sm" data-pved="${p.id}">Edit</button>`:''}${isMgr()?`<button class="btn sm" data-pvt="${p.id}">${p.active?'Hide':'Show'}</button>`:''}</div>`).join('')}</div>
    ${isMgr()?`<button class="btn" style="margin-top:12px" data-pvadd>${I('plus')} Add a doctor without a login</button>`:''}`, {top:pageTop('Team')});
 }
 document.addEventListener('click', async e => {
@@ -1176,6 +1428,13 @@ function pSettings(sub){
      <p class="note" style="margin-top:4px">Put this link in your WhatsApp status and Instagram bio. Print the poster for the front desk.</p>
      <div class="row" style="margin-top:12px"><input readonly value="${esc(link)}" id="lk"><button class="btn" data-copy>Copy</button></div>
      <div class="row" style="margin-top:12px;flex-wrap:wrap"><a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener">${I('chev')} Open booking page</a><button class="btn sm" data-poster>${I('qr')} Print QR poster</button></div></div>
+   <div class="card" style="margin-top:14px"><div class="row between"><h3>Directory listing</h3><span class="chip ${c.listed?'':'grey'}">${c.listed?'Listed':'Hidden'}</span></div>
+     <p class="note" style="margin-top:4px">Patients can find your doctors in the ${esc(BRAND.name)} directory by parish, area and specialty.</p>
+     <label class="check"><input type="checkbox" data-cs="listed" ${c.listed?'checked':''} ${ro?'disabled':''}><span>Show my clinic in the directory</span></label>
+     <div class="grid2"><div><label for="cs-area">Area or town</label><input id="cs-area" data-cs="area" list="areas" value="${esc(c.area||'')}" ${ro?'disabled':''}><datalist id="areas">${AREAS.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></div>
+     <div><label for="cs-ins">Insurance accepted</label><input id="cs-ins" data-cs="insurance" value="${esc((c.insurance||[]).join(', '))}" placeholder="Sagicor, Canopy, Guardian" ${ro?'disabled':''}></div></div>
+     <div class="row" style="margin-top:12px;flex-wrap:wrap">${ro?'':`<button class="btn sm" data-geo>${I('pin')} ${c.lat!=null?'Move map pin to where I am now':'Pin clinic on the map'}</button>`}<span class="note small">${c.lat!=null?'Pinned on the map.':'Not on the map yet. Do this while you are at the clinic.'}</span></div>
+     ${ro?'':'<button class="btn pri" style="margin-top:14px" data-csave>Save listing</button>'}</div>
    <div class="card" style="margin-top:14px"><h3>Clinic details</h3>
      <div class="grid2">${[['name','Clinic name'],['phone','Phone'],['email','Email'],['address','Address'],['parish','Parish']].map(([k,l])=>`<div><label for="cs-${k}">${l}</label><input id="cs-${k}" data-cs="${k}" value="${esc(c[k]||'')}" ${ro?'disabled':''}></div>`).join('')}
      <div><label for="cs-rh">Email reminder, hours before visit</label><input id="cs-rh" data-cs="reminder_hours" type="number" min="2" max="72" value="${c.reminder_hours}" ${ro?'disabled':''}></div></div>
@@ -1204,12 +1463,13 @@ document.addEventListener('change', e => { const el=e.target; if(el.dataset.hc!=
 document.addEventListener('click', async e => {
   const t=e.target.closest('button'); if(!t||!location.hash.startsWith('#app')) return;
   if(t.hasAttribute('data-copy')){ try{ await navigator.clipboard.writeText($('#lk').value); toast('Link copied.'); }catch(x){ $('#lk').select(); } }
-  if(t.hasAttribute('data-csave')){ const p={}; $$('[data-cs]').forEach(el=>p[el.dataset.cs]= el.dataset.cs==='reminder_hours'?Math.min(72,Math.max(2,+el.value||24)) : (el.value.trim()||null)); if(!p.name) return toast('Enter the clinic name.'); busy(t,true); try{ await q(sb.from('clinics').update(p).eq('id',S.clinic.id)); await loadClinic(); toast('Saved.'); }catch(x){ toast(x.message); } busy(t,false); }
+  if(t.hasAttribute('data-csave')){ const p={}; $$('[data-cs]').forEach(el=>{ const k=el.dataset.cs; p[k]= k==='listed'?el.checked : k==='insurance'? el.value.split(',').map(x=>x.trim()).filter(Boolean) : k==='reminder_hours'?Math.min(72,Math.max(2,+el.value||24)) : (el.value.trim()||null); }); if(!p.name) return toast('Enter the clinic name.'); busy(t,true); try{ await q(sb.from('clinics').update(p).eq('id',S.clinic.id)); await loadClinic(); toast('Saved.'); }catch(x){ toast(x.message); } busy(t,false); }
   if(t.hasAttribute('data-hsave')){ busy(t,true); try{ for(const h of S.hours){ const open=$(`[data-hc="${h.weekday}"]`).checked, o=$(`[data-ho="${h.weekday}"]`).value, c=$(`[data-hcl="${h.weekday}"]`).value; if(open && o>=c) throw new Error('Closing time must be after opening time.'); await q(sb.from('hours').update({closed:!open,opens:o,closes:c}).eq('clinic_id',S.clinic.id).eq('weekday',h.weekday)); } await loadClinic(); toast('Hours saved.'); }catch(x){ toast(x.message); } busy(t,false); }
   if(t.hasAttribute('data-vsave')){ busy(t,true); try{ for(const v of S.types){ const g=k=>$(`[data-vt="${v.id}"][data-k="${k}"]`); const row={name:g('name').value.trim(),duration_min:+g('duration_min').value,price_jmd:+g('price_jmd').value||0,template_id:g('template_id').value||null,active:g('active').checked}; if(!row.name) throw new Error('Every visit type needs a name.'); if(row.duration_min<5||row.duration_min>240) throw new Error('Visit length must be 5 to 240 minutes.'); await q(sb.from('visit_types').update(row).eq('id',v.id)); } await loadClinic(); toast('Visit types saved.'); pSettings(); }catch(x){ toast(x.message); busy(t,false); } }
   if(t.hasAttribute('data-vadd')){ try{ await q(sb.from('visit_types').insert({clinic_id:S.clinic.id,name:'New visit type',duration_min:20,price_jmd:5000,sort:S.types.length+1,template_id:S.templates[0]?.id||null})); await loadClinic(); pSettings(); }catch(x){ toast(x.message); } }
   if(t.hasAttribute('data-export')){ busy(t,true); try{ const r=await rpc('export_contacts',{p_clinic:S.clinic.id}); if(!r.length){ toast('No patients have agreed to updates yet.'); } else { const csv='Name,Email,Phone,File\n'+r.map(x=>[x.name,x.email,x.phone||'',x.file_no].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='contacts.csv'; a.click(); } }catch(x){ toast(x.message); } busy(t,false); }
   if(t.hasAttribute('data-poster')) poster();
+  if(t.hasAttribute('data-geo')){ getGeo(async p=>{ try{ await q(sb.from('clinics').update({lat:p.lat,lng:p.lng}).eq('id',S.clinic.id)); await loadClinic(); toast('Clinic pinned on the map.'); pSettings(); }catch(x){ toast(x.message); } }); }
 });
 function poster(){
   const c=S.clinic, link=`${location.origin}/#c/${c.slug}`;
@@ -1290,6 +1550,24 @@ async function staffRoute(h){
   }catch(e){ shell(page||'today', `<div class="card flat empty"><div class="tile">${I('alert')}</div>${esc(e.message)}<div style="margin-top:12px"><button class="btn sm" onclick="route()">Try again</button></div></div>`); }
 }
 
+function getGeo(cb){
+  if(!navigator.geolocation) return toast('Location is not available on this device.');
+  toast('Getting your location');
+  navigator.geolocation.getCurrentPosition(p=>cb({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)}), ()=>toast('Location was not allowed. Allow it in your browser settings and try again.'), {enableHighAccuracy:true,timeout:15000});
+}
+document.addEventListener('click', async e => {
+  const t=e.target.closest('[data-pved]'); if(!t) return;
+  const p=S.providers.find(x=>x.id===t.dataset.pved);
+  const s=sheet(`${sheetHead('Doctor profile')}<p class="note">This is what patients see in the directory.</p>
+   <label for="pe-n">Name</label><input id="pe-n" value="${esc(p.name)}">
+   <div class="grid2"><div><label for="pe-sp">Specialty</label><select id="pe-sp">${SPECIALTIES.map(x=>`<option ${p.specialty===x?'selected':''}>${x}</option>`).join('')}</select></div><div><label for="pe-t">Title</label><input id="pe-t" value="${esc(p.title||'')}" placeholder="Consultant paediatrician"></div>
+   <div><label for="pe-y">Years of experience</label><input id="pe-y" type="number" min="0" max="70" value="${p.years_exp??''}"></div><div><label for="pe-l">Languages</label><input id="pe-l" value="${esc(p.languages||'')}" placeholder="English, Spanish"></div></div>
+   <label for="pe-b">About <span class="optl">(short)</span></label><textarea id="pe-b" maxlength="400" placeholder="Family doctor with a special interest in diabetes care.">${esc(p.bio||'')}</textarea>
+   <button class="btn pri wide" style="margin-top:16px" id="pe-go">Save profile</button>`);
+  s.querySelector('#pe-go').onclick=async ev=>{ const n=s.querySelector('#pe-n').value.trim(); if(n.length<2) return toast('Enter a name.'); busy(ev.currentTarget,true);
+    try{ await q(sb.from('providers').update({name:n,specialty:s.querySelector('#pe-sp').value,title:s.querySelector('#pe-t').value.trim()||null,years_exp:s.querySelector('#pe-y').value?+s.querySelector('#pe-y').value:null,languages:s.querySelector('#pe-l').value.trim()||null,bio:s.querySelector('#pe-b').value.trim()||null}).eq('id',p.id)); await loadClinic(); closeSheet(); toast('Profile saved.'); pTeam(); }catch(x){ toast(x.message); busy(ev.currentTarget,false); } };
+});
+
 /* ============ Router ============ */
 async function route(){
   closeSheet();
@@ -1299,6 +1577,9 @@ async function route(){
   if(h.startsWith('c/')) return clinicPage(h.slice(2).split('/')[0]);
   if(h.startsWith('v/')){ const [,tok,flag]=h.split('/'); return visitPage(tok, flag==='new'); }
   if(h==='me') return mePage();
+  if(h.startsWith('find')) return findPage();
+  if(h.startsWith('d/')) return doctorPage(h.slice(2));
+  if(h.startsWith('login')) return loginChooser(new URLSearchParams(h.split('?')[1]||'').get('as'));
   if(h.startsWith('app')) return staffRoute(h);
   if(S.session && S.clinics.length) { location.hash='#app/today'; return; }
   return landing();
