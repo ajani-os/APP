@@ -1,6 +1,7 @@
 /* ============ Docket core ============ */
 const BRAND = /*BRAND*/{"name":"Docket","tagline":"Bookings, forms and patient files for private clinics.","supportEmail":"","supportWhatsApp":""}/*END*/;
 const CFG = { url:'https://isrtkfnbbbektxprhgjx.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzcnRrZm5iYmJla3R4cHJoZ2p4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4OTE5MjAsImV4cCI6MjExMzQ2NzkyMH0.0RkyCxI-a8-KIgqROuRJDGK72mOLayC8vuNB6da8SmY' };
+const FROM_AUTH_LINK = /access_token|refresh_token|type=(magiclink|signup|recovery|email)|[?&]code=/.test(location.hash+location.search);
 const sb = window.MOCK_SB || window.supabase.createClient(CFG.url, CFG.key, { auth:{ persistSession:true, detectSessionInUrl:true } });
 const app = document.getElementById('app');
 const S = { session:null, profile:null, clinics:[], clinic:null, role:null, providers:[], types:[], templates:[], hours:[], members:[] };
@@ -86,6 +87,8 @@ const P = {
 };
 const I = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
 const BRANDMARK = `<span class="mk">${I('plus')}</span>`;
+const PULSE = `<svg class="pulse" viewBox="0 0 400 120" aria-hidden="true"><path d="M4 74 H128 L146 74 L160 40 L178 104 L198 18 L216 88 L230 74 H300"/><circle class="dot" cx="306" cy="74" r="9"/></svg>`;
+const acctBtn = () => S.session ? `<a class="iconbtn on" href="#me" aria-label="My account, signed in">${esc((S.session.user.email||'?')[0].toUpperCase())}</a>` : `<a class="btn sm" href="#login">Sign in</a>`;
 
 /* ---------- sheets ---------- */
 function sheet(html, opts={}){
@@ -140,7 +143,7 @@ async function landing(){
   app.innerHTML = spin();
   try{ [meta, docs] = await Promise.all([rpc('directory_meta'), rpc('directory',{p_parish:null,p_specialty:null,p_q:null})]); }catch(e){}
   const faces = docs.slice(0,4).map(d=>AV(d.name)).join('');
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span><a class="btn sm" href="#login">Sign in</a></div>
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span>${acctBtn()}</div>
   <div class="wrap wide" style="max-width:1080px">
     <div class="grid2" style="align-items:center;margin-top:6px">
       <div>
@@ -150,7 +153,7 @@ async function landing(){
         <form class="searchbar" style="margin-top:20px" onsubmit="event.preventDefault();location.hash='#find?q='+encodeURIComponent(this.q.value)">${I('search')}<input name="q" placeholder="Search doctor, clinic, area or specialty" autocomplete="off" aria-label="Search"></form>
         <div class="row" style="margin-top:14px;flex-wrap:wrap"><a class="btn pri" href="#find">Find a doctor</a><a class="btn" href="#me">My visits</a></div>
       </div>
-      <div class="orbart" style="min-height:320px"><span class="ring"></span><div class="in" style="position:absolute;left:0;bottom:0">
+      <div class="orbart" style="min-height:320px">${PULSE}<div class="in" style="position:absolute;left:0;bottom:0">
         <div class="glass" style="border-radius:24px;padding:14px 16px;display:inline-flex;gap:12px;align-items:center">${faces?`<span class="stack-av">${faces}</span>`:''}<div><b style="font-size:20px;font-weight:600">${meta.doctors||0}</b> <span class="note">doctors</span><br><span class="note small">${meta.clinics||0} clinic${meta.clinics===1?'':'s'} on ${esc(BRAND.name)}</span></div></div></div></div>
     </div>
     <div class="bento" style="margin-top:22px">
@@ -192,3 +195,20 @@ async function mfaPrompt(){
     };
   }catch(e){}
 }
+
+/* ---------- signed-in confirmation ---------- */
+async function welcomePage(){
+  if(!S.session){ location.hash='#login'; return; }
+  const staff = S.clinics.length>0, em = S.session.user.email||'';
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
+  <div class="wrap welcome">
+    <div class="okmark">${I('check')}</div>
+    <h1 class="disp" style="margin-top:22px;font-size:42px">You're<br><b>signed in.</b></h1>
+    <p class="note" style="font-size:16px;margin-top:10px">${esc(em)}${staff?` · ${esc(S.clinics[0].name)}`:''}</p>
+    <div style="display:grid;gap:10px;margin-top:24px">${staff
+      ? `<a class="btn pri wide" href="#app/today">Go to my clinic</a><a class="btn wide" href="#find">See the doctor directory</a>`
+      : `<a class="btn pri wide" href="#me">My visits and details</a><a class="btn wide" href="#find">Find a doctor</a>`}
+      <button class="btn ghost wide" data-signout>Not you? Sign out</button></div>
+  </div>`;
+}
+document.addEventListener('click', async e => { if(e.target.closest('[data-signout]')){ await sb.auth.signOut(); location.hash='#login'; } });

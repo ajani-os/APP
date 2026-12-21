@@ -359,3 +359,21 @@ table.inv tr.tot td{font-weight:600;border-bottom:0;padding-top:12px}
   .orbart .ring{right:-20px;top:70px;width:360px;height:130px}
 }
 .orbart .in h1,.orbart .in p{max-width:78%}
+/* v3: fixed Book bar, signed-in dot, Docket pulse art */
+.tabbar .cta{border-radius:999px;height:52px}
+.tabbar .cta[disabled]{background:var(--ink);opacity:1;box-shadow:none;color:#fff;pointer-events:none}
+.tabbar .cta[disabled] .orb{background:rgba(255,255,255,.14);box-shadow:none}
+.tabbar .cta[disabled] .orb svg{color:#fff}
+.iconbtn.on{position:relative;background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600;font-size:14px}
+.iconbtn.on::after{content:"";position:absolute;right:1px;top:1px;width:11px;height:11px;border-radius:50%;background:#3DDC97;border:2px solid #EDF3F0}
+.orbart::before{background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 0 15px,rgba(255,255,255,.16) 15px 17px),radial-gradient(circle at 32% 30%,#FFFFFF 0%,#C9F3DE 16%,#37B985 46%,#0A7A52 72%,#04452F 100%)}
+.orbart::after{background:radial-gradient(circle at 35% 30%,#fff 0%,#EAF9D2 25%,#B5E57A 60%,#6CA632 100%)}
+.orbart .ring{display:none}
+.orbart .pulse{position:absolute;right:-6px;top:52px;width:300px;height:90px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 6px 12px rgba(6,69,50,.35));opacity:.95;pointer-events:none}
+.orbart .pulse .dot{fill:#C9F0A8;stroke:#fff;stroke-width:3}
+.orbart.sm .pulse{width:220px;top:30px;right:-14px}
+@media (min-width:760px){.orbart .pulse{width:420px;height:120px;top:90px;right:0}}
+.welcome{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.okmark{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 18px 36px rgba(12,138,94,.35);animation:pop .4s ease-out}
+.okmark svg{width:40px;height:40px;stroke-width:2.4}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}

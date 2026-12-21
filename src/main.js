@@ -7,6 +7,7 @@ async function route(){
   if(h.startsWith('c/')) return clinicPage(h.slice(2).split('/')[0]);
   if(h.startsWith('v/')){ const [,tok,flag]=h.split('/'); return visitPage(tok, flag==='new'); }
   if(h==='me') return mePage();
+  if(h==='welcome') return welcomePage();
   if(h.startsWith('find')) return findPage();
   if(h.startsWith('d/')) return doctorPage(h.slice(2));
   if(h.startsWith('login')) return loginChooser(new URLSearchParams(h.split('?')[1]||'').get('as'));
@@ -18,10 +19,11 @@ window.addEventListener('hashchange', route);
 (async function boot(){
   try{ const { data } = await sb.auth.getSession(); S.session = data.session; }catch(e){}
   if(S.session){ try{ S.clinics = await rpc('my_clinics'); }catch(e){} }
+  if(S.session && FROM_AUTH_LINK){ UI.signedIn=1; history.replaceState(null,'',location.pathname+'#welcome'); }
   sb.auth.onAuthStateChange((ev, session) => {
     const was = !!S.session; S.session = session;
     if(ev==='SIGNED_OUT'){ Object.assign(S,{clinics:[],clinic:null,role:null}); }
-    if(ev==='SIGNED_IN' && !was){ S.clinic=null; rpc('my_clinics').then(c=>{ S.clinics=c; route(); }).catch(()=>route()); }
+    if(ev==='SIGNED_IN' && !was){ S.clinic=null; rpc('my_clinics').then(c=>{ S.clinics=c; if(!UI.signedIn){ UI.signedIn=1; location.hash='#welcome'; } else route(); }).catch(()=>route()); }
   });
   route();
 })();

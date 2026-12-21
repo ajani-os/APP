@@ -27,9 +27,9 @@ function bookRender(){
   let body = '';
   if(!c.open){ app.innerHTML = top+`<div class="wrap"><div class="empty"><div class="tile">${I('phone')}</div><h2>Online booking is paused</h2><p style="margin-top:6px">Please call ${esc(c.name)}${c.phone?' at <a href="tel:'+esc(c.phone)+'">'+esc(c.phone)+'</a>':''} to book.</p></div></div>`; return; }
   if(step===0){
-    app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#find" aria-label="All doctors">${I('back')}</a><span class="grow"></span><a class="iconbtn" href="#me" aria-label="My visits">${I('user')}</a></div>
+    app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#find" aria-label="All doctors">${I('back')}</a><span class="grow"></span>${acctBtn()}</div>
     <div class="wrap">
-      <div class="orbart" style="margin-top:4px"><span class="ring"></span><div class="in" style="padding-top:30px"><span class="chip glass">${I('pin')} ${esc([c.area,c.parish].filter(Boolean).join(', ')||'Jamaica')}</span>
+      <div class="orbart" style="margin-top:4px">${PULSE}<div class="in" style="padding-top:30px"><span class="chip glass">${I('pin')} ${esc([c.area,c.parish].filter(Boolean).join(', ')||'Jamaica')}</span>
         <h1 class="disp" style="margin-top:16px;font-size:40px">${esc(c.name)}</h1>
         ${c.about?`<p class="note" style="margin-top:10px;max-width:420px">${esc(c.about)}</p>`:''}
         <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn pri" data-bk="start">${I('cal')} Book a visit</button>${c.phone?`<a class="btn" href="tel:${esc(c.phone)}">${I('phone')} Call</a>`:''}</div></div></div>
@@ -60,14 +60,14 @@ function bookRender(){
   }
   if(step===3){
     const p=BK.p, child=BK.who==='child';
-    body = `${bar(3)}<h1 class="disp" style="font-size:38px">${child?'Your child\'s <b>details</b>':'Your <b>details</b>'}</h1><p class="note" style="margin-top:6px">The clinic uses this to find or create your file.</p>
+    body = `${bar(3)}<h1 class="disp" style="font-size:38px">${child?'Your child\'s <b>details</b>':'Your <b>details</b>'}</h1><p class="note" style="margin-top:6px">The clinic matches you to your file by your email.</p>${S.session?'':`<a class="banner green" href="#login" style="text-decoration:none">${I('user')}<div><b>Have an account?</b> Sign in and your details fill in for you.</div></a>`}
     <div class="seg" style="margin-top:16px"><button data-who="me" aria-pressed="${!child}">For me</button><button data-who="child" aria-pressed="${child}">For my child</button></div>
     ${child?`<label for="f-g">Your name (parent or guardian)</label><input id="f-g" data-p="guardian_name" value="${esc(p.guardian_name||'')}" autocomplete="name">`:''}
     <label for="f-n">${child?'Child\'s full name':'Full name'}</label><input id="f-n" data-p="full_name" value="${esc(p.full_name||'')}" autocomplete="${child?'off':'name'}">
     <label for="f-d">Date of birth</label><input id="f-d" type="date" data-p="dob" value="${esc(p.dob||'')}" max="${today()}">
     <label for="f-s">Sex <span class="optl">(optional)</span></label><select id="f-s" data-p="sex"><option value="">Prefer not to say</option>${['Female','Male'].map(x=>`<option ${p.sex===x?'selected':''}>${x}</option>`).join('')}</select>
     <label for="f-p">${child?'Your phone number':'Phone number'}</label><input id="f-p" type="tel" data-p="phone" value="${esc(p.phone||'')}" placeholder="876 555 0123" autocomplete="tel">
-    <label for="f-e">Email <span class="optl">(for your confirmation and receipt)</span></label><input id="f-e" type="email" data-p="email" value="${esc(p.email||'')}" autocomplete="email">
+    <label for="f-e">Email <span class="optl">(used to find your file and send your receipt)</span></label><input id="f-e" type="email" data-p="email" value="${esc(p.email||'')}" autocomplete="email">
     <div class="footbar"><button class="btn pri wide" data-bk="next">Continue to form</button></div>`;
   }
   if(step===4){
@@ -127,7 +127,7 @@ function validStep(){
     if((p.full_name||'').split(/\s+/).length<2) return 'Enter first and last name.';
     if(!p.dob) return 'Enter the date of birth.';
     if((p.phone||'').replace(/\D/g,'').length<7) return 'Enter a phone number the clinic can reach.';
-    if(p.email && !/^\S+@\S+\.\S+$/.test(p.email)) return 'That email does not look right.';
+    if(!/^\S+@\S+\.\S+$/.test(p.email||'')) return 'Enter your email. The clinic uses it to find your file and send your receipt.';
   }
   if(BK.step===4){
     const f=BK.C.types.find(t=>t.id===BK.type)?.form; const miss=(f?.fields||[]).find(x=>x.required && !(BK.a[x.key]||'').trim());
@@ -249,7 +249,7 @@ async function mePage(){
   const up = all.filter(v=>new Date(v.starts_at)>new Date() && v.status!=='cancelled').sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
   const past = all.filter(v=>!up.includes(v)).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
   const row = v => `<a class="li" href="#v/${v.token}"><span class="tile">${I(v.invoice?'receipt':'cal')}</span><div class="grow"><div class="t">${esc(v.visit)}</div><div class="s">${dl(v.starts_at)}, ${tl(v.starts_at)} · ${esc(v.clinic)}${v.patient?' · '+esc(firstName(v.patient)):''}</div></div>${v.status==='cancelled'?'<span class="chip red">Cancelled</span>':''}${I('chev')}</a>`;
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${S.session&&!S.clinics.length?'':`<a class="btn sm" href="#login?as=clinic">Clinic sign in</a>`}</div>
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${acctBtn()}</div>
   <div class="wrap">
     <h1 class="disp" style="margin-top:6px">My <b>visits</b></h1>
     <div class="sh"><h2>Upcoming</h2></div>
@@ -268,9 +268,9 @@ document.addEventListener('click', async e => {
   if(a==='code'){
     const em=$('#me-e').value.trim(); if(!/^\S+@\S+\.\S+$/.test(em)) return toast('Enter your email.');
     busy(t,true);
-    try{ await q(sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:location.origin+'/#me'}}));
+    try{ await q(sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:location.origin+'/#welcome'}}));
       const s=sheet(`${sheetHead('Check your email')}<p class="note">We sent a code to ${esc(em)}. Enter it below, or tap the link in the email.</p><label for="otp">Code</label><input id="otp" inputmode="numeric" maxlength="8" autocomplete="one-time-code"><button class="btn pri wide" style="margin-top:14px" id="otpgo">Sign in</button>`);
-      s.querySelector('#otpgo').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await q(sb.auth.verifyOtp({email:em,token:s.querySelector('#otp').value.trim(),type:'email'})); closeSheet(); }catch(x){ toast(x.message); busy(ev.currentTarget,false); } };
+      s.querySelector('#otpgo').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await q(sb.auth.verifyOtp({email:em,token:s.querySelector('#otp').value.trim(),type:'email'})); closeSheet(); UI.signedIn=1; location.hash='#welcome'; }catch(x){ toast(x.message); busy(ev.currentTarget,false); } };
     }catch(x){ toast(x.message); } busy(t,false);
   }
   if(a==='out'){ await sb.auth.signOut(); location.hash='#me'; route(); }
@@ -297,7 +297,7 @@ async function findPage(){
      <div><div class="sp">${esc(d.specialty)}</div><div class="yr">${esc(d.clinic)}</div>${d.next_free?`<span class="free">${esc(freeLabel(d.next_free))}</span>`:''}</div>
      <div class="nm">${esc(d.name.replace(/^Dr\.?\s+/i,'Dr. '))}</div>
      <div class="ft"><div class="note">${d.km!=null&&FIND.near?d.km.toFixed(1)+' km away':esc(d.area||d.parish||'')}${d.from_price?'<br>from '+money(d.from_price):''}</div>${AV(d.name)}</div></a>`;
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${S.session?'':`<a class="btn sm" href="#login">Sign in</a>`}<a class="iconbtn" href="#me" aria-label="My visits">${I('user')}</a></div>
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${acctBtn()}</div>
   <div class="wrap wide">
     <div class="row between" style="align-items:flex-end;flex-wrap:wrap;gap:14px;margin-top:4px">
       <h1 class="disp">Find a<br><b>doctor</b></h1>
@@ -357,7 +357,7 @@ async function doctorPage(id){
   const maps=`https://www.google.com/maps/search/?api=1&query=${c.lat!=null?c.lat+','+c.lng:encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}`;
   app.innerHTML = `<div class="top" style="background:transparent"><button class="iconbtn" onclick="history.length>1?history.back():location.hash='#find'" aria-label="Back">${I('back')}</button><span class="grow"></span><button class="iconbtn" data-share aria-label="Share">${I('link')}</button></div>
   <div class="wrap">
-    <div class="orbart sm" style="margin-top:4px"><span class="ring"></span><div class="in" style="padding-top:26px">
+    <div class="orbart sm" style="margin-top:4px">${PULSE}<div class="in" style="padding-top:26px">
       <span class="chip glass">${esc(D.specialty)}</span>
       <h1 class="disp" style="margin-top:14px;font-size:42px">${esc(nm.slice(0,Math.ceil(nm.length/2)).join(' '))}<br>${esc(nm.slice(Math.ceil(nm.length/2)).join(' '))}</h1>
       <p class="note" style="margin-top:6px">${esc(D.title||'')}${D.years_exp?' · '+D.years_exp+'+ years':''}</p></div></div>
@@ -374,7 +374,7 @@ async function doctorPage(id){
     <div class="card flat" style="margin-top:20px"><h3>Opening hours</h3><div style="margin-top:8px">${hoursText(C.hours)}</div></div>
     ${FOOT()}
   </div>
-  <nav class="tabbar" aria-label="Book"><a href="${maps}" target="_blank" rel="noopener" aria-label="Directions">${I('pin')}</a><button class="cta" data-dbook disabled style="opacity:.6"><span class="orb">${I('cal')}</span>Book appointment</button>${c.phone?`<a href="tel:${esc(c.phone)}" aria-label="Call">${I('phone')}</a>`:''}</nav>`;
+  <nav class="tabbar" aria-label="Book"><a href="${maps}" target="_blank" rel="noopener" aria-label="Directions">${I('pin')}</a><button class="cta" data-dbook disabled><span class="orb">${I('cal')}</span><span class="cl">Pick a time</span></button>${c.phone?`<a href="tel:${esc(c.phone)}" aria-label="Call">${I('phone')}</a>`:''}</nav>`;
   loadDocSlots();
 }
 async function loadDocSlots(){
@@ -393,4 +393,4 @@ document.addEventListener('click', async e => {
   if(t.hasAttribute('data-dbook')){ if(!U.time) return toast('Pick a time first.'); UI.handoff={slug:U.D.clinic.slug,prov:U.D.id,type:U.type,day:U.day,time:U.time}; location.hash='#c/'+U.D.clinic.slug; }
   if(t.hasAttribute('data-share')){ const url=location.href; try{ if(navigator.share) await navigator.share({title:U.D.name,url}); else { await navigator.clipboard.writeText(url); toast('Link copied.'); } }catch(x){} }
 });
-function bookBtn(){ const b=$('[data-dbook]'); if(!b) return; b.disabled=!UI.doc.time; b.style.opacity=UI.doc.time?1:.6; if(UI.doc.time) b.lastChild.textContent='Book '+tl(UI.doc.time); }
+function bookBtn(){ const b=$('[data-dbook]'); if(!b) return; b.disabled=!UI.doc.time; b.querySelector('.cl').textContent = UI.doc.time ? 'Book '+tl(UI.doc.time) : 'Pick a time'; }

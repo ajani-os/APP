@@ -43,7 +43,7 @@ const pageTop = (title, right='') => `<div class="top ws-top" style="background:
 /* ---------- auth ---------- */
 function staffAuth(mode='in'){
   app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#login" aria-label="Back">${I('back')}</a><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
-  <div class="wrap" style="max-width:460px"><div class="orbart sm" style="min-height:120px;margin-bottom:6px"><span class="ring"></span></div>
+  <div class="wrap" style="max-width:460px"><div class="orbart sm" style="min-height:120px;margin-bottom:6px">${PULSE}</div>
     <h1 class="disp" style="margin-top:20px;font-size:40px">${mode==='up'?'Create your<br><b>clinic account</b>':'Clinic<br><b>sign in</b>'}</h1>
     <p class="note" style="margin-top:6px">${mode==='up'?'For doctors, clinic managers and reception staff.':'Welcome back.'}</p>
     <label for="a-e">Email</label><input id="a-e" type="email" autocomplete="email">
@@ -62,11 +62,11 @@ document.addEventListener('click', async e => {
   if(a==='up' && pw.length<10) return toast('Use at least 10 characters for your password.');
   busy(t,true);
   try{
-    if(a==='up'){ const r=await q(sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+'/#app'}})); if(!r.session){ busy(t,false); sheet(`${sheetHead('Confirm your email')}<p class="note">We sent a link to ${esc(em)}. Tap it to finish creating your account, then sign in.</p><button class="btn pri wide" style="margin-top:16px" data-close>OK</button>`); return; } }
+    if(a==='up'){ const r=await q(sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+'/#welcome'}})); if(!r.session){ busy(t,false); sheet(`${sheetHead('Confirm your email')}<p class="note">We sent a link to ${esc(em)}. Tap it to finish creating your account, then sign in.</p><button class="btn pri wide" style="margin-top:16px" data-close>OK</button>`); return; } }
     else await q(sb.auth.signInWithPassword({email:em,password:pw}));
     const { data } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
     if(data && data.nextLevel==='aal2' && data.currentLevel!=='aal2'){ busy(t,false); return mfaPrompt(); }
-    route();
+    S.session=(await sb.auth.getSession()).data.session; S.clinics=await rpc('my_clinics').catch(()=>[]); S.clinic=null; UI.signedIn=1; location.hash='#welcome';
   }catch(x){ toast(x.message); busy(t,false); }
 });
 

@@ -370,6 +370,24 @@ table.inv tr.tot td{font-weight:600;border-bottom:0;padding-top:12px}
   .orbart .ring{right:-20px;top:70px;width:360px;height:130px}
 }
 .orbart .in h1,.orbart .in p{max-width:78%}
+/* v3: fixed Book bar, signed-in dot, Docket pulse art */
+.tabbar .cta{border-radius:999px;height:52px}
+.tabbar .cta[disabled]{background:var(--ink);opacity:1;box-shadow:none;color:#fff;pointer-events:none}
+.tabbar .cta[disabled] .orb{background:rgba(255,255,255,.14);box-shadow:none}
+.tabbar .cta[disabled] .orb svg{color:#fff}
+.iconbtn.on{position:relative;background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600;font-size:14px}
+.iconbtn.on::after{content:"";position:absolute;right:1px;top:1px;width:11px;height:11px;border-radius:50%;background:#3DDC97;border:2px solid #EDF3F0}
+.orbart::before{background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 0 15px,rgba(255,255,255,.16) 15px 17px),radial-gradient(circle at 32% 30%,#FFFFFF 0%,#C9F3DE 16%,#37B985 46%,#0A7A52 72%,#04452F 100%)}
+.orbart::after{background:radial-gradient(circle at 35% 30%,#fff 0%,#EAF9D2 25%,#B5E57A 60%,#6CA632 100%)}
+.orbart .ring{display:none}
+.orbart .pulse{position:absolute;right:-6px;top:52px;width:300px;height:90px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 6px 12px rgba(6,69,50,.35));opacity:.95;pointer-events:none}
+.orbart .pulse .dot{fill:#C9F0A8;stroke:#fff;stroke-width:3}
+.orbart.sm .pulse{width:220px;top:30px;right:-14px}
+@media (min-width:760px){.orbart .pulse{width:420px;height:120px;top:90px;right:0}}
+.welcome{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.okmark{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 18px 36px rgba(12,138,94,.35);animation:pop .4s ease-out}
+.okmark svg{width:40px;height:40px;stroke-width:2.4}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -381,6 +399,7 @@ table.inv tr.tot td{font-weight:600;border-bottom:0;padding-top:12px}
 <script>/* ============ Docket core ============ */
 const BRAND = /*BRAND*/{"name": "Docket", "tagline": "Bookings, forms and patient files for private clinics.", "supportEmail": "", "supportWhatsApp": ""}/*END*/;
 const CFG = { url:'https://isrtkfnbbbektxprhgjx.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzcnRrZm5iYmJla3R4cHJoZ2p4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4OTE5MjAsImV4cCI6MjExMzQ2NzkyMH0.0RkyCxI-a8-KIgqROuRJDGK72mOLayC8vuNB6da8SmY' };
+const FROM_AUTH_LINK = /access_token|refresh_token|type=(magiclink|signup|recovery|email)|[?&]code=/.test(location.hash+location.search);
 const sb = window.MOCK_SB || window.supabase.createClient(CFG.url, CFG.key, { auth:{ persistSession:true, detectSessionInUrl:true } });
 const app = document.getElementById('app');
 const S = { session:null, profile:null, clinics:[], clinic:null, role:null, providers:[], types:[], templates:[], hours:[], members:[] };
@@ -466,6 +485,8 @@ const P = {
 };
 const I = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
 const BRANDMARK = `<span class="mk">${I('plus')}</span>`;
+const PULSE = `<svg class="pulse" viewBox="0 0 400 120" aria-hidden="true"><path d="M4 74 H128 L146 74 L160 40 L178 104 L198 18 L216 88 L230 74 H300"/><circle class="dot" cx="306" cy="74" r="9"/></svg>`;
+const acctBtn = () => S.session ? `<a class="iconbtn on" href="#me" aria-label="My account, signed in">${esc((S.session.user.email||'?')[0].toUpperCase())}</a>` : `<a class="btn sm" href="#login">Sign in</a>`;
 
 /* ---------- sheets ---------- */
 function sheet(html, opts={}){
@@ -520,7 +541,7 @@ async function landing(){
   app.innerHTML = spin();
   try{ [meta, docs] = await Promise.all([rpc('directory_meta'), rpc('directory',{p_parish:null,p_specialty:null,p_q:null})]); }catch(e){}
   const faces = docs.slice(0,4).map(d=>AV(d.name)).join('');
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span><a class="btn sm" href="#login">Sign in</a></div>
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span>${acctBtn()}</div>
   <div class="wrap wide" style="max-width:1080px">
     <div class="grid2" style="align-items:center;margin-top:6px">
       <div>
@@ -530,7 +551,7 @@ async function landing(){
         <form class="searchbar" style="margin-top:20px" onsubmit="event.preventDefault();location.hash='#find?q='+encodeURIComponent(this.q.value)">${I('search')}<input name="q" placeholder="Search doctor, clinic, area or specialty" autocomplete="off" aria-label="Search"></form>
         <div class="row" style="margin-top:14px;flex-wrap:wrap"><a class="btn pri" href="#find">Find a doctor</a><a class="btn" href="#me">My visits</a></div>
       </div>
-      <div class="orbart" style="min-height:320px"><span class="ring"></span><div class="in" style="position:absolute;left:0;bottom:0">
+      <div class="orbart" style="min-height:320px">${PULSE}<div class="in" style="position:absolute;left:0;bottom:0">
         <div class="glass" style="border-radius:24px;padding:14px 16px;display:inline-flex;gap:12px;align-items:center">${faces?`<span class="stack-av">${faces}</span>`:''}<div><b style="font-size:20px;font-weight:600">${meta.doctors||0}</b> <span class="note">doctors</span><br><span class="note small">${meta.clinics||0} clinic${meta.clinics===1?'':'s'} on ${esc(BRAND.name)}</span></div></div></div></div>
     </div>
     <div class="bento" style="margin-top:22px">
@@ -573,6 +594,23 @@ async function mfaPrompt(){
   }catch(e){}
 }
 
+/* ---------- signed-in confirmation ---------- */
+async function welcomePage(){
+  if(!S.session){ location.hash='#login'; return; }
+  const staff = S.clinics.length>0, em = S.session.user.email||'';
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
+  <div class="wrap welcome">
+    <div class="okmark">${I('check')}</div>
+    <h1 class="disp" style="margin-top:22px;font-size:42px">You're<br><b>signed in.</b></h1>
+    <p class="note" style="font-size:16px;margin-top:10px">${esc(em)}${staff?` · ${esc(S.clinics[0].name)}`:''}</p>
+    <div style="display:grid;gap:10px;margin-top:24px">${staff
+      ? `<a class="btn pri wide" href="#app/today">Go to my clinic</a><a class="btn wide" href="#find">See the doctor directory</a>`
+      : `<a class="btn pri wide" href="#me">My visits and details</a><a class="btn wide" href="#find">Find a doctor</a>`}
+      <button class="btn ghost wide" data-signout>Not you? Sign out</button></div>
+  </div>`;
+}
+document.addEventListener('click', async e => { if(e.target.closest('[data-signout]')){ await sb.auth.signOut(); location.hash='#login'; } });
+
 /* ============ Patient side ============ */
 const BK = {};
 function saveVisit(tok, info){ const v = LS.get('docket.visits',[]).filter(x=>x.token!==tok); v.unshift({token:tok,...info}); LS.set('docket.visits',v.slice(0,30)); }
@@ -602,9 +640,9 @@ function bookRender(){
   let body = '';
   if(!c.open){ app.innerHTML = top+`<div class="wrap"><div class="empty"><div class="tile">${I('phone')}</div><h2>Online booking is paused</h2><p style="margin-top:6px">Please call ${esc(c.name)}${c.phone?' at <a href="tel:'+esc(c.phone)+'">'+esc(c.phone)+'</a>':''} to book.</p></div></div>`; return; }
   if(step===0){
-    app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#find" aria-label="All doctors">${I('back')}</a><span class="grow"></span><a class="iconbtn" href="#me" aria-label="My visits">${I('user')}</a></div>
+    app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#find" aria-label="All doctors">${I('back')}</a><span class="grow"></span>${acctBtn()}</div>
     <div class="wrap">
-      <div class="orbart" style="margin-top:4px"><span class="ring"></span><div class="in" style="padding-top:30px"><span class="chip glass">${I('pin')} ${esc([c.area,c.parish].filter(Boolean).join(', ')||'Jamaica')}</span>
+      <div class="orbart" style="margin-top:4px">${PULSE}<div class="in" style="padding-top:30px"><span class="chip glass">${I('pin')} ${esc([c.area,c.parish].filter(Boolean).join(', ')||'Jamaica')}</span>
         <h1 class="disp" style="margin-top:16px;font-size:40px">${esc(c.name)}</h1>
         ${c.about?`<p class="note" style="margin-top:10px;max-width:420px">${esc(c.about)}</p>`:''}
         <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn pri" data-bk="start">${I('cal')} Book a visit</button>${c.phone?`<a class="btn" href="tel:${esc(c.phone)}">${I('phone')} Call</a>`:''}</div></div></div>
@@ -635,14 +673,14 @@ function bookRender(){
   }
   if(step===3){
     const p=BK.p, child=BK.who==='child';
-    body = `${bar(3)}<h1 class="disp" style="font-size:38px">${child?'Your child\'s <b>details</b>':'Your <b>details</b>'}</h1><p class="note" style="margin-top:6px">The clinic uses this to find or create your file.</p>
+    body = `${bar(3)}<h1 class="disp" style="font-size:38px">${child?'Your child\'s <b>details</b>':'Your <b>details</b>'}</h1><p class="note" style="margin-top:6px">The clinic matches you to your file by your email.</p>${S.session?'':`<a class="banner green" href="#login" style="text-decoration:none">${I('user')}<div><b>Have an account?</b> Sign in and your details fill in for you.</div></a>`}
     <div class="seg" style="margin-top:16px"><button data-who="me" aria-pressed="${!child}">For me</button><button data-who="child" aria-pressed="${child}">For my child</button></div>
     ${child?`<label for="f-g">Your name (parent or guardian)</label><input id="f-g" data-p="guardian_name" value="${esc(p.guardian_name||'')}" autocomplete="name">`:''}
     <label for="f-n">${child?'Child\'s full name':'Full name'}</label><input id="f-n" data-p="full_name" value="${esc(p.full_name||'')}" autocomplete="${child?'off':'name'}">
     <label for="f-d">Date of birth</label><input id="f-d" type="date" data-p="dob" value="${esc(p.dob||'')}" max="${today()}">
     <label for="f-s">Sex <span class="optl">(optional)</span></label><select id="f-s" data-p="sex"><option value="">Prefer not to say</option>${['Female','Male'].map(x=>`<option ${p.sex===x?'selected':''}>${x}</option>`).join('')}</select>
     <label for="f-p">${child?'Your phone number':'Phone number'}</label><input id="f-p" type="tel" data-p="phone" value="${esc(p.phone||'')}" placeholder="876 555 0123" autocomplete="tel">
-    <label for="f-e">Email <span class="optl">(for your confirmation and receipt)</span></label><input id="f-e" type="email" data-p="email" value="${esc(p.email||'')}" autocomplete="email">
+    <label for="f-e">Email <span class="optl">(used to find your file and send your receipt)</span></label><input id="f-e" type="email" data-p="email" value="${esc(p.email||'')}" autocomplete="email">
     <div class="footbar"><button class="btn pri wide" data-bk="next">Continue to form</button></div>`;
   }
   if(step===4){
@@ -702,7 +740,7 @@ function validStep(){
     if((p.full_name||'').split(/\s+/).length<2) return 'Enter first and last name.';
     if(!p.dob) return 'Enter the date of birth.';
     if((p.phone||'').replace(/\D/g,'').length<7) return 'Enter a phone number the clinic can reach.';
-    if(p.email && !/^\S+@\S+\.\S+$/.test(p.email)) return 'That email does not look right.';
+    if(!/^\S+@\S+\.\S+$/.test(p.email||'')) return 'Enter your email. The clinic uses it to find your file and send your receipt.';
   }
   if(BK.step===4){
     const f=BK.C.types.find(t=>t.id===BK.type)?.form; const miss=(f?.fields||[]).find(x=>x.required && !(BK.a[x.key]||'').trim());
@@ -824,7 +862,7 @@ async function mePage(){
   const up = all.filter(v=>new Date(v.starts_at)>new Date() && v.status!=='cancelled').sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
   const past = all.filter(v=>!up.includes(v)).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
   const row = v => `<a class="li" href="#v/${v.token}"><span class="tile">${I(v.invoice?'receipt':'cal')}</span><div class="grow"><div class="t">${esc(v.visit)}</div><div class="s">${dl(v.starts_at)}, ${tl(v.starts_at)} · ${esc(v.clinic)}${v.patient?' · '+esc(firstName(v.patient)):''}</div></div>${v.status==='cancelled'?'<span class="chip red">Cancelled</span>':''}${I('chev')}</a>`;
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${S.session&&!S.clinics.length?'':`<a class="btn sm" href="#login?as=clinic">Clinic sign in</a>`}</div>
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${acctBtn()}</div>
   <div class="wrap">
     <h1 class="disp" style="margin-top:6px">My <b>visits</b></h1>
     <div class="sh"><h2>Upcoming</h2></div>
@@ -843,9 +881,9 @@ document.addEventListener('click', async e => {
   if(a==='code'){
     const em=$('#me-e').value.trim(); if(!/^\S+@\S+\.\S+$/.test(em)) return toast('Enter your email.');
     busy(t,true);
-    try{ await q(sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:location.origin+'/#me'}}));
+    try{ await q(sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:location.origin+'/#welcome'}}));
       const s=sheet(`${sheetHead('Check your email')}<p class="note">We sent a code to ${esc(em)}. Enter it below, or tap the link in the email.</p><label for="otp">Code</label><input id="otp" inputmode="numeric" maxlength="8" autocomplete="one-time-code"><button class="btn pri wide" style="margin-top:14px" id="otpgo">Sign in</button>`);
-      s.querySelector('#otpgo').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await q(sb.auth.verifyOtp({email:em,token:s.querySelector('#otp').value.trim(),type:'email'})); closeSheet(); }catch(x){ toast(x.message); busy(ev.currentTarget,false); } };
+      s.querySelector('#otpgo').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await q(sb.auth.verifyOtp({email:em,token:s.querySelector('#otp').value.trim(),type:'email'})); closeSheet(); UI.signedIn=1; location.hash='#welcome'; }catch(x){ toast(x.message); busy(ev.currentTarget,false); } };
     }catch(x){ toast(x.message); } busy(t,false);
   }
   if(a==='out'){ await sb.auth.signOut(); location.hash='#me'; route(); }
@@ -872,7 +910,7 @@ async function findPage(){
      <div><div class="sp">${esc(d.specialty)}</div><div class="yr">${esc(d.clinic)}</div>${d.next_free?`<span class="free">${esc(freeLabel(d.next_free))}</span>`:''}</div>
      <div class="nm">${esc(d.name.replace(/^Dr\.?\s+/i,'Dr. '))}</div>
      <div class="ft"><div class="note">${d.km!=null&&FIND.near?d.km.toFixed(1)+' km away':esc(d.area||d.parish||'')}${d.from_price?'<br>from '+money(d.from_price):''}</div>${AV(d.name)}</div></a>`;
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${S.session?'':`<a class="btn sm" href="#login">Sign in</a>`}<a class="iconbtn" href="#me" aria-label="My visits">${I('user')}</a></div>
+  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${acctBtn()}</div>
   <div class="wrap wide">
     <div class="row between" style="align-items:flex-end;flex-wrap:wrap;gap:14px;margin-top:4px">
       <h1 class="disp">Find a<br><b>doctor</b></h1>
@@ -932,7 +970,7 @@ async function doctorPage(id){
   const maps=`https://www.google.com/maps/search/?api=1&query=${c.lat!=null?c.lat+','+c.lng:encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}`;
   app.innerHTML = `<div class="top" style="background:transparent"><button class="iconbtn" onclick="history.length>1?history.back():location.hash='#find'" aria-label="Back">${I('back')}</button><span class="grow"></span><button class="iconbtn" data-share aria-label="Share">${I('link')}</button></div>
   <div class="wrap">
-    <div class="orbart sm" style="margin-top:4px"><span class="ring"></span><div class="in" style="padding-top:26px">
+    <div class="orbart sm" style="margin-top:4px">${PULSE}<div class="in" style="padding-top:26px">
       <span class="chip glass">${esc(D.specialty)}</span>
       <h1 class="disp" style="margin-top:14px;font-size:42px">${esc(nm.slice(0,Math.ceil(nm.length/2)).join(' '))}<br>${esc(nm.slice(Math.ceil(nm.length/2)).join(' '))}</h1>
       <p class="note" style="margin-top:6px">${esc(D.title||'')}${D.years_exp?' · '+D.years_exp+'+ years':''}</p></div></div>
@@ -949,7 +987,7 @@ async function doctorPage(id){
     <div class="card flat" style="margin-top:20px"><h3>Opening hours</h3><div style="margin-top:8px">${hoursText(C.hours)}</div></div>
     ${FOOT()}
   </div>
-  <nav class="tabbar" aria-label="Book"><a href="${maps}" target="_blank" rel="noopener" aria-label="Directions">${I('pin')}</a><button class="cta" data-dbook disabled style="opacity:.6"><span class="orb">${I('cal')}</span>Book appointment</button>${c.phone?`<a href="tel:${esc(c.phone)}" aria-label="Call">${I('phone')}</a>`:''}</nav>`;
+  <nav class="tabbar" aria-label="Book"><a href="${maps}" target="_blank" rel="noopener" aria-label="Directions">${I('pin')}</a><button class="cta" data-dbook disabled><span class="orb">${I('cal')}</span><span class="cl">Pick a time</span></button>${c.phone?`<a href="tel:${esc(c.phone)}" aria-label="Call">${I('phone')}</a>`:''}</nav>`;
   loadDocSlots();
 }
 async function loadDocSlots(){
@@ -968,7 +1006,7 @@ document.addEventListener('click', async e => {
   if(t.hasAttribute('data-dbook')){ if(!U.time) return toast('Pick a time first.'); UI.handoff={slug:U.D.clinic.slug,prov:U.D.id,type:U.type,day:U.day,time:U.time}; location.hash='#c/'+U.D.clinic.slug; }
   if(t.hasAttribute('data-share')){ const url=location.href; try{ if(navigator.share) await navigator.share({title:U.D.name,url}); else { await navigator.clipboard.writeText(url); toast('Link copied.'); } }catch(x){} }
 });
-function bookBtn(){ const b=$('[data-dbook]'); if(!b) return; b.disabled=!UI.doc.time; b.style.opacity=UI.doc.time?1:.6; if(UI.doc.time) b.lastChild.textContent='Book '+tl(UI.doc.time); }
+function bookBtn(){ const b=$('[data-dbook]'); if(!b) return; b.disabled=!UI.doc.time; b.querySelector('.cl').textContent = UI.doc.time ? 'Book '+tl(UI.doc.time) : 'Pick a time'; }
 
 /* ============ Clinic workspace ============ */
 const NAV = [['today','Today','home'],['calendar','Calendar','cal'],['patients','Patients','folder'],['dashboard','Dashboard','chart'],['more','More','more']];
@@ -1015,7 +1053,7 @@ const pageTop = (title, right='') => `<div class="top ws-top" style="background:
 /* ---------- auth ---------- */
 function staffAuth(mode='in'){
   app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#login" aria-label="Back">${I('back')}</a><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
-  <div class="wrap" style="max-width:460px"><div class="orbart sm" style="min-height:120px;margin-bottom:6px"><span class="ring"></span></div>
+  <div class="wrap" style="max-width:460px"><div class="orbart sm" style="min-height:120px;margin-bottom:6px">${PULSE}</div>
     <h1 class="disp" style="margin-top:20px;font-size:40px">${mode==='up'?'Create your<br><b>clinic account</b>':'Clinic<br><b>sign in</b>'}</h1>
     <p class="note" style="margin-top:6px">${mode==='up'?'For doctors, clinic managers and reception staff.':'Welcome back.'}</p>
     <label for="a-e">Email</label><input id="a-e" type="email" autocomplete="email">
@@ -1034,11 +1072,11 @@ document.addEventListener('click', async e => {
   if(a==='up' && pw.length<10) return toast('Use at least 10 characters for your password.');
   busy(t,true);
   try{
-    if(a==='up'){ const r=await q(sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+'/#app'}})); if(!r.session){ busy(t,false); sheet(`${sheetHead('Confirm your email')}<p class="note">We sent a link to ${esc(em)}. Tap it to finish creating your account, then sign in.</p><button class="btn pri wide" style="margin-top:16px" data-close>OK</button>`); return; } }
+    if(a==='up'){ const r=await q(sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+'/#welcome'}})); if(!r.session){ busy(t,false); sheet(`${sheetHead('Confirm your email')}<p class="note">We sent a link to ${esc(em)}. Tap it to finish creating your account, then sign in.</p><button class="btn pri wide" style="margin-top:16px" data-close>OK</button>`); return; } }
     else await q(sb.auth.signInWithPassword({email:em,password:pw}));
     const { data } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
     if(data && data.nextLevel==='aal2' && data.currentLevel!=='aal2'){ busy(t,false); return mfaPrompt(); }
-    route();
+    S.session=(await sb.auth.getSession()).data.session; S.clinics=await rpc('my_clinics').catch(()=>[]); S.clinic=null; UI.signedIn=1; location.hash='#welcome';
   }catch(x){ toast(x.message); busy(t,false); }
 });
 
@@ -1577,6 +1615,7 @@ async function route(){
   if(h.startsWith('c/')) return clinicPage(h.slice(2).split('/')[0]);
   if(h.startsWith('v/')){ const [,tok,flag]=h.split('/'); return visitPage(tok, flag==='new'); }
   if(h==='me') return mePage();
+  if(h==='welcome') return welcomePage();
   if(h.startsWith('find')) return findPage();
   if(h.startsWith('d/')) return doctorPage(h.slice(2));
   if(h.startsWith('login')) return loginChooser(new URLSearchParams(h.split('?')[1]||'').get('as'));
@@ -1588,10 +1627,11 @@ window.addEventListener('hashchange', route);
 (async function boot(){
   try{ const { data } = await sb.auth.getSession(); S.session = data.session; }catch(e){}
   if(S.session){ try{ S.clinics = await rpc('my_clinics'); }catch(e){} }
+  if(S.session && FROM_AUTH_LINK){ UI.signedIn=1; history.replaceState(null,'',location.pathname+'#welcome'); }
   sb.auth.onAuthStateChange((ev, session) => {
     const was = !!S.session; S.session = session;
     if(ev==='SIGNED_OUT'){ Object.assign(S,{clinics:[],clinic:null,role:null}); }
-    if(ev==='SIGNED_IN' && !was){ S.clinic=null; rpc('my_clinics').then(c=>{ S.clinics=c; route(); }).catch(()=>route()); }
+    if(ev==='SIGNED_IN' && !was){ S.clinic=null; rpc('my_clinics').then(c=>{ S.clinics=c; if(!UI.signedIn){ UI.signedIn=1; location.hash='#welcome'; } else route(); }).catch(()=>route()); }
   });
   route();
 })();
