@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F3F7F5">
+<title>Docket · Clinic bookings and forms</title>
+<meta name="description" content="Online booking, digital intake forms and patient files for private clinics in Jamaica.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B7A55'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{
+  --em:#0B7A55;--em-d:#086245;--em-ink:#064A34;--mint:#E3F3EB;--mint-2:#CFEBDD;
+  --bg:#F3F7F5;--card:#FFFFFF;--ink:#0F1A16;--ink-2:#33413B;--mute:#6B7C75;--line:#E2EBE6;
+  --amber:#B7790F;--amber-bg:#FCF1DC;--red:#B4362A;--red-bg:#FBE7E4;--blue:#2F6FB5;--blue-bg:#E4EEF9;
+  --r:20px;--r-sm:14px;--sh:0 1px 2px rgba(15,26,22,.04),0 8px 24px rgba(15,26,22,.06);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45}
+body{min-height:100vh;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+body::before{width:520px;height:520px;top:-180px;right:-160px;background:radial-gradient(circle,#BFE6D2 0%,rgba(191,230,210,0) 70%)}
+body::after{width:420px;height:420px;bottom:-160px;left:-140px;background:radial-gradient(circle,#D8EFE4 0%,rgba(216,239,228,0) 70%)}
+a{color:var(--em)}
+h1,h2,h3{margin:0;letter-spacing:-.02em;font-weight:700}
+h1{font-size:28px;line-height:1.15}h2{font-size:20px}h3{font-size:16px}
+p{margin:0}
+.light{font-weight:400;color:var(--mute)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;outline:none;transition:border .15s}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(11,122,85,.12)}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:14px 0 6px}
+label .optl{font-weight:400;color:var(--mute)}
+.hint{font-size:12.5px;color:var(--mute);margin-top:4px}
+.note{color:var(--mute);font-size:13.5px}
+.small{font-size:13px}
+.center{text-align:center}
+.row{display:flex;align-items:center;gap:10px}
+.row.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.stack>*+*{margin-top:12px}
+.hide{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:16px 18px 120px}
+.wide-wrap{max-width:1180px;margin:0 auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;background:#fff;border:1px solid var(--line);color:var(--ink);transition:transform .08s,background .15s;text-decoration:none;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--em);border-color:var(--em);color:#fff}
+.btn.pri:hover{background:var(--em-d)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--em)}
+.btn.danger{color:var(--red)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:13.5px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.iconbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);flex:none}
+.iconbtn svg{width:20px;height:20px}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.card.flat{box-shadow:none}
+.list{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line);width:100%;text-align:left;background:#fff}
+.li:first-child{border-top:0}
+button.li:hover,a.li:hover{background:#FAFCFB}
+a.li{text-decoration:none;color:inherit}
+.li .t{font-weight:600}
+.li .s{font-size:13px;color:var(--mute)}
+.tile{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--mint);color:var(--em-ink);flex:none}
+.tile svg{width:20px;height:20px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--em-ink);font-weight:700;font-size:14px;flex:none}
+.av.lg{width:64px;height:64px;font-size:22px}
+
+/* chips + tags */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--mint);color:var(--em-ink);white-space:nowrap}
+.chip.amber{background:var(--amber-bg);color:var(--amber)}
+.chip.red{background:var(--red-bg);color:var(--red)}
+.chip.blue{background:var(--blue-bg);color:var(--blue)}
+.chip.grey{background:#EEF2F0;color:var(--mute)}
+.chip.dark{background:var(--ink);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+
+/* pills / segmented */
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{padding:8px 16px;border-radius:999px;font-weight:600;font-size:13.5px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:13.5px;white-space:nowrap;color:var(--ink-2)}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;padding:12px 18px;display:flex;align-items:center;gap:12px;background:rgba(243,247,245,.82)}
+.top .ttl{font-weight:700;font-size:17px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.brand .mk{width:30px;height:30px;border-radius:9px;background:var(--em);display:grid;place-items:center;color:#fff}
+.brand .mk svg{width:17px;height:17px;stroke-width:2.4}
+
+/* blur, used sparingly */
+@supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){
+  body:not(.lowend) .top{background:rgba(243,247,245,.68);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+  body:not(.lowend) .tabbar{background:rgba(15,26,22,.82);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+  body:not(.lowend) .scrim{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+}
+
+/* tab bar (mobile) */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:30;display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--ink);box-shadow:0 12px 30px rgba(15,26,22,.25)}
+.tabbar button{height:46px;min-width:46px;padding:0 13px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;color:#C9D6D0;font-weight:600;font-size:13.5px}
+.tabbar button svg{width:21px;height:21px}
+.tabbar button[aria-current=page]{background:var(--em);color:#fff;padding:0 16px}
+.tabbar button .lb{display:none}
+.tabbar button[aria-current=page] .lb{display:inline}
+
+/* workspace layout */
+.ws{display:block}
+.side{display:none}
+.main{min-width:0}
+@media (min-width:980px){
+  .ws{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+  .side{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;padding:22px 16px;border-right:1px solid var(--line);background:rgba(255,255,255,.6)}
+  .side .brand{margin:0 8px 22px}
+  .side .nav{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;font-weight:600;color:var(--ink-2);text-align:left;width:100%}
+  .side .nav:hover{background:#fff}
+  .side .nav[aria-current=page]{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+  .side .nav[aria-current=page] svg{color:var(--em)}
+  .side .grow{flex:1}
+  .tabbar{display:none}
+  .main .wrap{max-width:1000px;padding:26px 32px 60px}
+  .top.ws-top{padding:18px 32px}
+}
+.side .clinicbox{margin-top:8px;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+
+/* headings */
+.hello{margin:6px 0 18px}
+.hello .note{font-size:14px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin:26px 0 12px}
+.sh h2{font-size:18px}
+
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat .lb{font-size:12.5px;color:var(--mute);font-weight:600}
+.stat .v{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.stat .tile{width:34px;height:34px;border-radius:10px;margin-bottom:10px}
+.stat .tile svg{width:18px;height:18px}
+
+/* hero cards */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px;background:linear-gradient(135deg,#0B7A55 0%,#12946A 60%,#3FB489 100%);color:#fff}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 70%)}
+.hero .note,.hero .s{color:rgba(255,255,255,.82)}
+.hero .chip{background:rgba(255,255,255,.18);color:#fff}
+.hero .btn{background:#fff;color:var(--em-ink);border-color:#fff}
+
+/* appointment cards */
+.appt{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;position:relative}
+.appt::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--em)}
+.appt.s-booked::before{background:var(--blue)}
+.appt.s-arrived::before{background:var(--amber)}
+.appt.s-with_doctor::before{background:var(--em)}
+.appt.s-done::before{background:#9AB0A7}
+.appt.s-no_show::before,.appt.s-cancelled::before{background:var(--red)}
+.appt .tm{width:62px;flex:none;font-weight:700;font-size:14px}
+.appt .tm small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.appt .nm{font-weight:700}
+.appt .sub{font-size:13px;color:var(--mute)}
+.appt .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.appts{display:grid;gap:10px}
+
+/* calendar */
+.daystrip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.daystrip::-webkit-scrollbar{display:none}
+.day{flex:none;width:58px;padding:10px 0;border-radius:999px;background:#fff;border:1px solid var(--line);text-align:center}
+.day b{display:block;font-size:18px}
+.day span{font-size:12px;color:var(--mute)}
+.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.day[aria-pressed=true] span{color:#C9D6D0}
+.day[disabled]{opacity:.4}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.time{padding:11px 0;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px}
+.time[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+.timeline{display:grid;grid-template-columns:58px 1fr;gap:0 12px}
+.timeline .hr{font-size:12.5px;color:var(--mute);font-weight:600;padding-top:14px}
+.timeline .slot{border-top:1px dashed var(--line);padding:8px 0;min-height:52px;display:grid;gap:8px}
+.week{display:grid;gap:10px}
+@media (min-width:980px){.week{grid-template-columns:repeat(7,1fr)}.week .wd{min-height:260px}}
+.wd{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+.wd h4{margin:0 0 8px;font-size:13px}
+.wd .mini{font-size:12px;padding:6px 8px;border-radius:10px;background:var(--mint);margin-top:6px;cursor:pointer}
+.wd .mini.s-booked{background:var(--blue-bg)}
+.wd .mini.s-arrived{background:var(--amber-bg)}
+.wd .mini.s-cancelled,.wd .mini.s-no_show{background:var(--red-bg);text-decoration:line-through}
+
+/* forms (patient) */
+.steps{display:flex;gap:6px;margin:6px 0 18px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--em)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);margin-bottom:10px}
+.opt[aria-pressed=true]{border-color:var(--em);box-shadow:0 0 0 3px rgba(11,122,85,.12)}
+.opt .rad{width:20px;height:20px;border-radius:50%;border:2px solid #C5D3CC;flex:none}
+.opt[aria-pressed=true] .rad{border:6px solid var(--em)}
+.yn{display:flex;gap:8px}
+.yn button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600}
+.yn button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:10px;font-size:14px}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--em)}
+.sig{font-family:"Brush Script MT","Segoe Script",cursive;font-size:24px}
+.footbar{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:20px;background:linear-gradient(rgba(243,247,245,0),var(--bg) 30%)}
+.summary{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);margin-bottom:10px}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(15,26,22,.38);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:20px 18px 28px;animation:up .2s ease-out}
+@media (min-width:700px){.scrim{align-items:center}.sheet{border-radius:26px;max-height:88vh}}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:#C9D6D0;margin:-6px auto 12px}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;z-index:90;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:fade .15s}
+
+/* misc */
+.empty{text-align:center;padding:34px 18px;color:var(--mute)}
+.empty .tile{margin:0 auto 10px;width:52px;height:52px;border-radius:16px}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-weight:500;word-break:break-word}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 14px;overflow-x:auto}
+.tabs button{padding:10px 14px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--em)}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--amber-bg);color:#6B4A0B;font-size:14px;margin-top:12px}
+.banner.red{background:var(--red-bg);color:#7A2219}
+.banner.green{background:var(--mint);color:var(--em-ink)}
+.banner svg{flex:none;margin-top:1px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:14px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .b i{display:block;width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:var(--em);min-height:3px}
+.bars .b i.z{background:var(--line)}
+.bars .b span{font-size:11px;color:var(--mute)}
+table.inv{width:100%;border-collapse:collapse;font-size:14px}
+table.inv td{padding:8px 0;border-bottom:1px solid var(--line)}
+table.inv td:last-child{text-align:right}
+table.inv tr.tot td{font-weight:700;border-bottom:0;padding-top:12px}
+.qrbox{display:grid;place-items:center;padding:16px;background:#fff;border-radius:18px;border:1px solid var(--line)}
+.qrbox img,.qrbox svg{width:200px;height:200px}
+.foot{text-align:center;font-size:12.5px;color:var(--mute);padding:30px 0 10px}
+.foot a{color:var(--mute);margin:0 6px}
+.grid2{display:grid;gap:12px}
+@media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--mint-2);border-top-color:var(--em);animation:sp .8s linear infinite;margin:40px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fieldrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);background:#fff}
+.fieldrow:first-child{border-top:0}
+.legal h3{margin:22px 0 6px}
+.legal p,.legal li{color:var(--ink-2);font-size:14.5px}
+@media print{
+  body::before,body::after,.top,.tabbar,.side,.noprint{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border:0}
+  .ws{display:block}
+}
+@media (max-width:700px){
+  .hide-sm{display:none}
+  .timeline{display:block}
+  .timeline .hr{padding:14px 0 6px}
+  .timeline .slot{border:0;min-height:0;padding:0}
+  .timeline .e{display:none}
+  .fileacts{width:100%}
+  .kv{grid-template-columns:1fr}
+  .kv dd{margin-bottom:8px}
+}
+.timeline .hr.e+.slot.e{min-height:28px}
+.vtrow{display:grid;grid-template-columns:1.6fr .7fr .9fr 1.4fr auto;gap:8px;margin-top:10px;align-items:center}
+@media (max-width:700px){.vtrow{grid-template-columns:1fr 1fr;padding-bottom:12px;border-bottom:1px solid var(--line)}.vtrow>:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>/* ============ Docket core ============ */
+const BRAND = /*BRAND*/{"name": "Docket", "tagline": "Bookings, forms and patient files for private clinics.", "supportEmail": "", "supportWhatsApp": ""}/*END*/;
+const CFG = { url:'https://isrtkfnbbbektxprhgjx.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzcnRrZm5iYmJla3R4cHJoZ2p4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4OTE5MjAsImV4cCI6MjExMzQ2NzkyMH0.0RkyCxI-a8-KIgqROuRJDGK72mOLayC8vuNB6da8SmY' };
+const sb = window.MOCK_SB || window.supabase.createClient(CFG.url, CFG.key, { auth:{ persistSession:true, detectSessionInUrl:true } });
+const app = document.getElementById('app');
+const S = { session:null, profile:null, clinics:[], clinic:null, role:null, providers:[], types:[], templates:[], hours:[], members:[] };
+const UI = {};
+const TZ = 'America/Jamaica';
+
+/* ---------- small helpers ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const LS = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v) }catch(e){ return d } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} } };
+const money = n => 'J$' + Number(n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+const initials = n => String(n||'?').trim().split(/\s+/).filter(w=>!/^dr\.?$/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase() || '?';
+const firstName = n => String(n||'').trim().split(/\s+/).filter(w=>!/^dr\.?$/i.test(w))[0] || '';
+const fmt = (d,o) => new Intl.DateTimeFormat('en-JM',{timeZone:TZ,...o}).format(new Date(d));
+const tl = d => fmt(d,{hour:'numeric',minute:'2-digit'});
+const dl = d => fmt(d,{weekday:'short',day:'numeric',month:'short'});
+const dlong = d => fmt(d,{weekday:'long',day:'numeric',month:'long'});
+/* yyyy-mm-dd in Jamaica */
+const ymd = d => { const p = new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(d)); return p; };
+const today = () => ymd(Date.now());
+const addDays = (s,n) => { const d = new Date(s+'T12:00:00-05:00'); d.setUTCDate(d.getUTCDate()+n); return ymd(d); };
+const dow = s => new Date(s+'T12:00:00-05:00').getUTCDay();
+const atJ = (dateStr, timeStr) => new Date(`${dateStr}T${timeStr}:00-05:00`).toISOString();
+const dayStart = s => new Date(s+'T00:00:00-05:00').toISOString();
+const age = dob => { if(!dob) return ''; const b=new Date(dob+'T12:00:00'), n=new Date(); let a=n.getFullYear()-b.getFullYear(); if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate())) a--; return a; };
+const dobFmt = d => d ? new Date(d+'T12:00:00').toLocaleDateString('en-JM',{day:'numeric',month:'short',year:'numeric'}) : '';
+const waNum = p => { let d=String(p||'').replace(/\D/g,''); if(d.length===7) d='1876'+d; else if(d.length===10&&d.startsWith('876')) d='1'+d; return d; };
+const nice = m => {
+  m = String(m||'Something went wrong. Try again.');
+  if(/JWT|token is expired/i.test(m)) return 'Your session ended. Please sign in again.';
+  if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'No connection. Check your internet and try again.';
+  if(/Invalid login credentials/i.test(m)) return 'That email or password is not right.';
+  if(/duplicate key/i.test(m)) return 'That already exists.';
+  return m.replace(/^.*?ERROR:\s*/,'');
+};
+async function q(p){ const { data, error } = await p; if(error){ if(/MFA_REQUIRED/.test(error.message)){ mfaPrompt(); throw new Error('Enter your 2-step code to continue.'); } throw new Error(nice(error.message)); } return data; }
+const rpc = (n,a) => q(sb.rpc(n,a||{}));
+function toast(m){ $$('.toast').forEach(t=>t.remove()); const t=document.createElement('div'); t.className='toast'; t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),3200); }
+function busy(b,on){ if(!b) return; if(on){ b.dataset.t=b.innerHTML; b.disabled=true; b.innerHTML='Please wait'; } else { b.disabled=false; if(b.dataset.t) b.innerHTML=b.dataset.t; } }
+const spin = () => '<div class="spin" role="status" aria-label="Loading"></div>';
+
+/* ---------- icons ---------- */
+const P = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>',
+  cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="8.5" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  chev:'<path d="M9 5l7 7-7 7"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  form:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 1.3 14H1a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 7 2.6 1.6 1.6 0 0 0 8 1.1V1a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V7a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z" transform="scale(.83) translate(2.4 2.4)"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  log:'<path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/>',
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.7-1.7l.8-1-1-2z"/>',
+  door:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h8"/><path d="M14 3l5 2v14l-5 2z"/><path d="M11 12h.01"/>',
+  baby:'<circle cx="12" cy="8" r="4"/><path d="M5 21c.8-4 3.6-6 7-6s6.2 2 7 6"/>',
+  alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  print:'<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
+  download:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>',
+  logout:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  merge:'<path d="M6 3v6a6 6 0 0 0 6 6h6"/><path d="m15 12 3 3-3 3"/><path d="M6 21v-6"/>',
+  steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="2" transform="translate(-0 0)"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+};
+const I = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
+const BRANDMARK = `<span class="mk">${I('check')}</span>`;
+
+/* ---------- sheets ---------- */
+function sheet(html, opts={}){
+  closeSheet();
+  const s = document.createElement('div'); s.className='scrim'; s.id='scrim';
+  s.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+  s.addEventListener('click', e => { if(e.target===s && !opts.sticky) closeSheet(); });
+  document.body.appendChild(s);
+  const f = s.querySelector('input,select,textarea'); if(f && !opts.nofocus && window.innerWidth>700) setTimeout(()=>f.focus(),60);
+  return s.querySelector('.sheet');
+}
+function closeSheet(){ const s=$('#scrim'); if(s) s.remove(); }
+const sheetHead = t => `<div class="sheet-h"><h2>${t}</h2><button class="iconbtn" data-close aria-label="Close">${I('x')}</button></div>`;
+document.addEventListener('click', e => { if(e.target.closest('[data-close]')) closeSheet(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeSheet(); });
+
+/* ---------- low-end phones: no blur ---------- */
+if((navigator.deviceMemory && navigator.deviceMemory<=3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=4 && /Android/i.test(navigator.userAgent))) document.body.classList.add('lowend');
+
+/* ---------- footer + legal ---------- */
+const FOOT = () => `<div class="foot"><a href="#privacy">Privacy</a>·<a href="#terms">Terms</a>${BRAND.supportEmail?`·<a href="mailto:${esc(BRAND.supportEmail)}">Contact</a>`:''}<div style="margin-top:6px">© ${new Date().getFullYear()} ${esc(BRAND.name)} · Made in Jamaica</div></div>`;
+function legal(kind){
+  const N = esc(BRAND.name);
+  const privacy = `<h1>Privacy notice</h1><p class="note">Last updated ${dobFmt(today())}</p>
+  <h3>Who we are</h3><p>${N} provides online booking, digital forms and patient files for private clinics in Jamaica. For the records a clinic keeps about you, the clinic is the data controller and ${N} processes the data on the clinic's behalf. For your own ${N} account, ${N} is the data controller. We follow the Data Protection Act, 2020.</p>
+  <h3>What we collect</h3><ul><li>Your name, date of birth, phone number and email.</li><li>Details you enter on a clinic's form, which can include health information such as allergies, medications and the reason for your visit.</li><li>Your bookings, visit history and receipts.</li><li>A record of which clinic staff opened your file and when.</li></ul>
+  <h3>How we use it</h3><p>Only to book your visits, send you confirmations, reminders and receipts, and give the clinic you chose the information it needs to care for you. We never sell your data, never use it for advertising, and never share it with a clinic you did not book with.</p>
+  <h3>Who can see it</h3><p>Only staff at the clinic you booked with. Receptionists see your contact details and bookings. Only doctors and clinic managers see the answers on your health forms. Every time someone opens your file, it is recorded.</p>
+  <h3>Where it is stored</h3><p>Your data is stored with Supabase on secure servers in the United States, encrypted in storage and in transit. Emails are sent through our email provider.</p>
+  <h3>How long we keep it</h3><p>Clinics keep medical records for the period the law and good practice require. If you delete your ${N} account, your profile is removed, but records already given to a clinic stay with that clinic.</p>
+  <h3>Your rights</h3><ul><li>Ask a clinic for a copy of your file, or to correct it.</li><li>See which clinics hold your details, and delete your ${N} account, from My visits.</li><li>Withdraw consent to offers and updates at any time.</li><li>Complain to the Office of the Information Commissioner.</li></ul>
+  ${BRAND.supportEmail?`<h3>Contact</h3><p>Email <a href="mailto:${esc(BRAND.supportEmail)}">${esc(BRAND.supportEmail)}</a>.</p>`:''}`;
+  const terms = `<h1>Terms of use</h1><p class="note">Last updated ${dobFmt(today())}</p>
+  <h3>The service</h3><p>${N} helps patients book visits and fill in forms, and helps clinics run their front desk. ${N} does not give medical advice. In an emergency, call 119 or go to the nearest hospital.</p>
+  <h3>Patients</h3><ul><li>Give true and complete information on your forms. Your doctor relies on it.</li><li>Cancel or reschedule if you cannot make your visit.</li></ul>
+  <h3>Clinics</h3><ul><li>Clinics are responsible for the care they give and the records they keep.</li><li>Clinics agree to our data processing terms, keep staff logins private, and remove staff who leave.</li><li>Subscriptions are billed monthly after the free trial.</li></ul>
+  <h3>Changes</h3><p>We will tell you in the app before important changes to these terms.</p>`;
+  app.innerHTML = `<div class="top"><button class="iconbtn" onclick="history.length>1?history.back():location.hash=''" aria-label="Back">${I('back')}</button><a class="brand" href="#">${BRANDMARK}${N}</a></div><div class="wrap legal">${kind==='terms'?terms:privacy}${FOOT()}</div>`;
+}
+
+/* ---------- landing ---------- */
+function landing(){
+  const saved = LS.get('docket.visits',[]);
+  app.innerHTML = `<div class="top"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span><a class="btn sm" href="#app">Clinic sign in</a></div>
+  <div class="wrap">
+    <div style="margin:22px 0 24px"><span class="chip">For private clinics in Jamaica</span>
+      <h1 style="font-size:36px;margin-top:14px">No more <span class="light">clipboards.</span><br>Patients book and <span class="light">fill forms</span> from their phone.</h1>
+      <p class="note" style="font-size:16px;margin-top:12px">${esc(BRAND.tagline)} Every form lands in the right patient file, numbered and sorted.</p></div>
+    <div class="row" style="flex-wrap:wrap"><a class="btn pri" href="#app">Set up my clinic</a><a class="btn" href="#me">My visits</a></div>
+    <div class="grid2" style="margin-top:28px">
+      ${[['cal','Online booking','Patients book from your link or QR poster. Reminders go out by email.'],['form','Digital intake forms','New patient, returning and child forms, signed on the phone.'],['folder','Patient files','One numbered file per patient, sorted automatically.'],['receipt','Receipts','Checkout in seconds. The patient gets an emailed receipt.']].map(([i,t,s])=>`<div class="card flat"><div class="tile">${I(i)}</div><h3 style="margin-top:12px">${t}</h3><p class="note" style="margin-top:4px">${s}</p></div>`).join('')}
+    </div>
+    ${saved.length?`<div class="banner green">${I('cal')}<div>You have visits saved on this phone. <a href="#me">See my visits</a></div></div>`:''}
+    ${FOOT()}
+  </div>`;
+}
+
+/* ---------- MFA ---------- */
+async function mfaPrompt(){
+  try{
+    const { data } = await sb.auth.mfa.listFactors();
+    const f = (data?.totp||[]).find(x=>x.status==='verified'); if(!f) return;
+    const s = sheet(`${sheetHead('2-step code')}<p class="note">Open your authenticator app and enter the 6-digit code for ${esc(BRAND.name)}.</p><label for="mfa-c">Code</label><input id="mfa-c" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn pri wide" style="margin-top:16px" id="mfa-go">Continue</button>`,{sticky:true});
+    s.querySelector('#mfa-go').onclick = async e => {
+      const b=e.currentTarget; busy(b,true);
+      try{ const ch = await q(sb.auth.mfa.challenge({factorId:f.id})); await q(sb.auth.mfa.verify({factorId:f.id,challengeId:ch.id,code:s.querySelector('#mfa-c').value.trim()})); closeSheet(); route(); }
+      catch(x){ toast(x.message); busy(b,false); }
+    };
+  }catch(e){}
+}
+
+/* ============ Patient side ============ */
+const BK = {};
+function saveVisit(tok, info){ const v = LS.get('docket.visits',[]).filter(x=>x.token!==tok); v.unshift({token:tok,...info}); LS.set('docket.visits',v.slice(0,30)); }
+
+async function clinicPage(slug){
+  app.innerHTML = spin();
+  let C; try{ C = await rpc('clinic_public',{p_slug:slug}); }catch(e){ app.innerHTML=`<div class="wrap"><div class="empty">${esc(e.message)}</div></div>`; return; }
+  if(!C){ app.innerHTML=`<div class="wrap"><div class="empty"><div class="tile">${I('alert')}</div><h2>Clinic not found</h2><p style="margin-top:6px">Check the link the clinic sent you.</p></div></div>`; return; }
+  if(BK.slug!==slug) Object.assign(BK,{slug,step:0,type:null,prov:null,day:null,time:null,who:'me',p:{},a:{},consent:false,mk:false});
+  BK.C = C;
+  if(C.providers.length===1) BK.prov = C.providers[0].id;
+  if(S.session && !BK.prefilled){ try{ const pr = await q(sb.from('profiles').select('*').eq('id',S.session.user.id).maybeSingle()); if(pr) BK.p = {...pr, emergency: [pr.emergency_name,pr.emergency_phone].filter(Boolean).join(' ')}; else BK.p.email = S.session.user.email; }catch(e){} BK.prefilled=1; }
+  bookRender();
+}
+
+function hoursText(H){
+  const W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], t=s=>{const [h,m]=s.split(':');const d=new Date(2000,0,1,+h,+m);return d.toLocaleTimeString('en-US',{hour:'numeric',minute:m==='00'?undefined:'2-digit'}).toLowerCase().replace(' ','')};
+  return H.map(h=>`<div class="row between small" style="padding:4px 0"><span>${W[h.weekday]}</span><span class="${h.closed?'note':''}">${h.closed?'Closed':t(h.opens)+' to '+t(h.closes)}</span></div>`).join('');
+}
+
+function bookRender(){
+  const C = BK.C, c = C.clinic, step = BK.step;
+  const type = C.types.find(t=>t.id===BK.type), prov = C.providers.find(p=>p.id===BK.prov);
+  const top = `<div class="top"><button class="iconbtn" data-bk="back" aria-label="Back">${I('back')}</button><div class="grow"><div class="ttl">${esc(c.name)}</div></div></div>`;
+  const bar = n => `<div class="steps">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+  let body = '';
+  if(!c.open){ app.innerHTML = top+`<div class="wrap"><div class="empty"><div class="tile">${I('phone')}</div><h2>Online booking is paused</h2><p style="margin-top:6px">Please call ${esc(c.name)}${c.phone?' at <a href="tel:'+esc(c.phone)+'">'+esc(c.phone)+'</a>':''} to book.</p></div></div>`; return; }
+  if(step===0){
+    app.innerHTML = `<div class="top"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span><a class="btn sm" href="#me">My visits</a></div>
+    <div class="wrap">
+      <div class="hero" style="margin-top:8px"><span class="chip">${esc(c.parish||'Jamaica')}</span>
+        <h1 style="margin-top:14px;font-size:30px;color:#fff">${esc(c.name)}</h1>
+        ${c.about?`<p class="s" style="margin-top:8px">${esc(c.about)}</p>`:''}
+        <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn" data-bk="start">${I('cal')} Book a visit</button></div></div>
+      <div class="sh"><h2>Doctors</h2></div>
+      <div class="list">${C.providers.map(p=>`<div class="li"><span class="av">${esc(initials(p.name))}</span><div class="grow"><div class="t">${esc(p.name)}</div><div class="s">${esc(p.title||'')}</div></div></div>`).join('')}</div>
+      <div class="sh"><h2>Visits and prices</h2></div>
+      <div class="list">${C.types.map(t=>`<div class="li"><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${t.duration_min} min</div></div><b>${money(t.price_jmd)}</b></div>`).join('')}</div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="card flat"><h3>Opening hours</h3><div style="margin-top:8px">${hoursText(C.hours)}</div></div>
+        <div class="card flat"><h3>Find us</h3><p class="note" style="margin-top:8px">${esc([c.address,c.parish].filter(Boolean).join(', '))||'Address not listed'}</p>
+          <div class="row" style="margin-top:12px;flex-wrap:wrap">${c.address?`<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}">${I('pin')} Directions</a>`:''}${c.phone?`<a class="btn sm" href="tel:${esc(c.phone)}">${I('phone')} Call</a>`:''}</div></div>
+      </div>${FOOT()}</div>`;
+    return;
+  }
+  if(step===1){
+    body = `${bar(1)}<h1>What do you need?</h1><p class="note" style="margin-top:6px">Pick the type of visit${C.providers.length>1?' and your doctor':''}.</p>
+    <div style="margin-top:18px">${C.types.map(t=>`<button class="opt" data-type="${t.id}" aria-pressed="${BK.type===t.id}"><span class="rad"></span><span class="grow"><b>${esc(t.name)}</b><span class="note" style="display:block">${t.duration_min} min</span></span><b>${money(t.price_jmd)}</b></button>`).join('')}</div>
+    ${C.providers.length>1?`<label>Doctor</label><div class="pills">${C.providers.map(p=>`<button class="pill" data-prov="${p.id}" aria-pressed="${BK.prov===p.id}">${esc(p.name)}</button>`).join('')}</div>`:''}
+    <div class="footbar"><button class="btn pri wide" data-bk="next" ${BK.type&&BK.prov?'':'disabled'}>Choose a time</button></div>`;
+  }
+  if(step===2){
+    const days=[]; for(let i=0;i<21;i++){ const d=addDays(today(),i); const h=C.hours.find(x=>x.weekday===dow(d)); days.push({d,closed:!h||h.closed}); }
+    if(!BK.day){ const f=days.find(x=>!x.closed); BK.day=f&&f.d; }
+    body = `${bar(2)}<h1>Pick a time</h1><p class="note" style="margin-top:6px">${esc(type?.name||'')} with ${esc(prov?.name||'')}</p>
+    <div class="daystrip" style="margin-top:18px">${days.map(x=>`<button class="day" data-day="${x.d}" aria-pressed="${BK.day===x.d}" ${x.closed?'disabled':''}><span>${fmt(x.d+'T12:00:00-05:00',{weekday:'short'})}</span><b>${+x.d.slice(8)}</b><span>${fmt(x.d+'T12:00:00-05:00',{month:'short'})}</span></button>`).join('')}</div>
+    <div id="slots" style="margin-top:16px">${spin()}</div>
+    <div class="footbar"><button class="btn pri wide" data-bk="next" ${BK.time?'':'disabled'}>Continue</button></div>`;
+  }
+  if(step===3){
+    const p=BK.p, child=BK.who==='child';
+    body = `${bar(3)}<h1>${child?'Your child\'s details':'Your details'}</h1><p class="note" style="margin-top:6px">The clinic uses this to find or create your file.</p>
+    <div class="seg" style="margin-top:16px"><button data-who="me" aria-pressed="${!child}">For me</button><button data-who="child" aria-pressed="${child}">For my child</button></div>
+    ${child?`<label for="f-g">Your name (parent or guardian)</label><input id="f-g" data-p="guardian_name" value="${esc(p.guardian_name||'')}" autocomplete="name">`:''}
+    <label for="f-n">${child?'Child\'s full name':'Full name'}</label><input id="f-n" data-p="full_name" value="${esc(p.full_name||'')}" autocomplete="${child?'off':'name'}">
+    <label for="f-d">Date of birth</label><input id="f-d" type="date" data-p="dob" value="${esc(p.dob||'')}" max="${today()}">
+    <label for="f-s">Sex <span class="optl">(optional)</span></label><select id="f-s" data-p="sex"><option value="">Prefer not to say</option>${['Female','Male'].map(x=>`<option ${p.sex===x?'selected':''}>${x}</option>`).join('')}</select>
+    <label for="f-p">${child?'Your phone number':'Phone number'}</label><input id="f-p" type="tel" data-p="phone" value="${esc(p.phone||'')}" placeholder="876 555 0123" autocomplete="tel">
+    <label for="f-e">Email <span class="optl">(for your confirmation and receipt)</span></label><input id="f-e" type="email" data-p="email" value="${esc(p.email||'')}" autocomplete="email">
+    <div class="footbar"><button class="btn pri wide" data-bk="next">Continue to form</button></div>`;
+  }
+  if(step===4){
+    const f = type?.form, fields = f?.fields||[];
+    body = `${bar(4)}<h1>${esc(f?.name||'A few questions')}</h1><p class="note" style="margin-top:6px">Only the doctor and clinic manager can see your answers.</p>
+    <div style="margin-top:8px">${fields.length?fields.map(fieldHtml).join(''):`<label for="f-r">Reason for your visit</label><textarea id="f-r" data-a="reason">${esc(BK.a.reason||'')}</textarea>`}</div>
+    <div class="footbar"><button class="btn pri wide" data-bk="next">Continue</button></div>`;
+  }
+  if(step===5){
+    const sigOk = (BK.sig||'').trim().length>1;
+    body = `${bar(5)}<h1>Review and sign</h1>
+    <div class="summary" style="margin-top:16px"><div class="tile">${I('cal')}</div><div class="grow"><b>${esc(type.name)}</b><div class="note">${dlong(BK.time)}, ${tl(BK.time)} · ${esc(prov.name)}</div></div><b>${money(type.price_jmd)}</b></div>
+    <div class="summary"><div class="tile">${I('user')}</div><div class="grow"><b>${esc(BK.p.full_name)}</b><div class="note">Born ${dobFmt(BK.p.dob)} · ${esc(BK.p.phone)}</div></div><button class="btn sm ghost" data-bk="goto3">Edit</button></div>
+    <label class="check"><input type="checkbox" id="cn" ${BK.consent?'checked':''}><span>I agree to share these details and my form answers with <b>${esc(c.name)}</b> so they can care for me, as set out in the <a href="#privacy" target="_blank">privacy notice</a>.</span></label>
+    <label class="check"><input type="checkbox" id="mk" ${BK.mk?'checked':''}><span>Send me occasional health updates and offers from this clinic. <span class="note">Optional. You can stop any time.</span></span></label>
+    <label for="sig">Sign by typing your full name</label><input id="sig" value="${esc(BK.sig||'')}" placeholder="${esc(BK.p.guardian_name||BK.p.full_name||'')}" autocomplete="off">
+    <p class="hint">Typing your name here counts as your signature on today's form.</p>
+    <div class="footbar"><button class="btn pri wide" data-bk="book" ${BK.consent&&sigOk?'':'disabled'}>Confirm booking</button></div>`;
+  }
+  app.innerHTML = top + `<div class="wrap">${body}</div>`;
+  if(step===2) loadSlots();
+}
+
+function fieldHtml(f){
+  const v = BK.a[f.key] ?? profileFill(f) ?? '';
+  const id = 'q_'+f.key, req = f.required?'':' <span class="optl">(optional)</span>';
+  const lab = `<label for="${id}">${esc(f.label)}${req}</label>`, hint = f.hint?`<p class="hint">${esc(f.hint)}</p>`:'';
+  if(f.type==='textarea') return lab+`<textarea id="${id}" data-a="${esc(f.key)}">${esc(v)}</textarea>`+hint;
+  if(f.type==='yesno') return lab+`<div class="yn" data-yn="${esc(f.key)}">${['Yes','No'].map(o=>`<button type="button" aria-pressed="${v===o}">${o}</button>`).join('')}</div>`+hint;
+  if(f.type==='choice') return lab+`<select id="${id}" data-a="${esc(f.key)}"><option value="">Choose one</option>${(f.options||[]).map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`+hint;
+  if(f.type==='date') return lab+`<input id="${id}" type="date" data-a="${esc(f.key)}" value="${esc(v)}">`+hint;
+  if(f.type==='number') return lab+`<input id="${id}" inputmode="decimal" data-a="${esc(f.key)}" value="${esc(v)}">`+hint;
+  return lab+`<input id="${id}" data-a="${esc(f.key)}" value="${esc(v)}">`+hint;
+}
+function profileFill(f){ const p=BK.p; if(!f.profile) return null; if(f.profile==='emergency') return p.emergency||null; return p[f.profile]||null; }
+
+async function loadSlots(){
+  const box=$('#slots'); if(!box) return;
+  if(!BK.day){ box.innerHTML='<div class="empty">No open days in the next 3 weeks. Please call the clinic.</div>'; return; }
+  try{
+    const sl = await rpc('free_slots',{p_slug:BK.slug,p_provider:BK.prov,p_type:BK.type,p_day:BK.day});
+    if(!sl.length){ box.innerHTML='<div class="empty">No times left on this day. Try another day.</div>'; return; }
+    const parts={Morning:[],Afternoon:[],Evening:[]}; sl.forEach(t=>{const h=+fmt(t,{hour:'numeric',hour12:false}); (h<12?parts.Morning:h<17?parts.Afternoon:parts.Evening).push(t)});
+    box.innerHTML = Object.entries(parts).filter(([,v])=>v.length).map(([k,v])=>`<h3 style="margin:14px 0 10px" class="note">${k}</h3><div class="times">${v.map(t=>`<button class="time" data-time="${t}" aria-pressed="${BK.time===t}">${tl(t)}</button>`).join('')}</div>`).join('');
+  }catch(e){ box.innerHTML=`<div class="empty">${esc(e.message)}</div>`; }
+}
+
+function collect(){
+  $$('[data-p]').forEach(el=>BK.p[el.dataset.p]=el.value.trim());
+  $$('[data-a]').forEach(el=>BK.a[el.dataset.a]=el.value.trim());
+  const s=$('#sig'); if(s) BK.sig=s.value;
+}
+function validStep(){
+  const p=BK.p;
+  if(BK.step===3){
+    if(BK.who==='child' && (p.guardian_name||'').length<2) return 'Enter your name as parent or guardian.';
+    if((p.full_name||'').split(/\s+/).length<2) return 'Enter first and last name.';
+    if(!p.dob) return 'Enter the date of birth.';
+    if((p.phone||'').replace(/\D/g,'').length<7) return 'Enter a phone number the clinic can reach.';
+    if(p.email && !/^\S+@\S+\.\S+$/.test(p.email)) return 'That email does not look right.';
+  }
+  if(BK.step===4){
+    const f=BK.C.types.find(t=>t.id===BK.type)?.form; const miss=(f?.fields||[]).find(x=>x.required && !(BK.a[x.key]||'').trim());
+    if(miss) return 'Please answer: '+miss.label;
+  }
+  return null;
+}
+
+document.addEventListener('input', e => {
+  if(!location.hash.startsWith('#c/')) return;
+  if(e.target.id==='sig'){ BK.sig=e.target.value; const b=$('[data-bk=book]'); if(b) b.disabled=!(BK.consent && BK.sig.trim().length>1); }
+});
+document.addEventListener('change', e => {
+  if(!location.hash.startsWith('#c/')) return;
+  if(e.target.id==='cn'||e.target.id==='mk'){ BK.consent=$('#cn').checked; BK.mk=$('#mk').checked; const b=$('[data-bk=book]'); if(b) b.disabled=!(BK.consent && (BK.sig||$('#sig').value||'').trim().length>1); }
+});
+document.addEventListener('click', async e => {
+  if(!location.hash.startsWith('#c/')) return;
+  const t = e.target.closest('button'); if(!t) return;
+  if(t.dataset.type){ BK.type=t.dataset.type; BK.time=null; return bookRender(); }
+  if(t.dataset.prov){ BK.prov=t.dataset.prov; BK.time=null; return bookRender(); }
+  if(t.dataset.day){ BK.day=t.dataset.day; BK.time=null; $$('.day').forEach(d=>d.setAttribute('aria-pressed',d.dataset.day===BK.day)); $('[data-bk=next]').disabled=true; return loadSlots(); }
+  if(t.dataset.time){ BK.time=t.dataset.time; $$('.time').forEach(d=>d.setAttribute('aria-pressed',d.dataset.time===BK.time)); $('[data-bk=next]').disabled=false; return; }
+  if(t.dataset.who){ collect(); if(t.dataset.who!==BK.who){ BK.who=t.dataset.who; if(BK.who==='child'){ BK.p={guardian_name:BK.p.full_name||'',phone:BK.p.phone,email:BK.p.email}; } else { BK.p={full_name:BK.p.guardian_name||'',phone:BK.p.phone,email:BK.p.email}; } } return bookRender(); }
+  const yn = t.closest('[data-yn]'); if(yn){ BK.a[yn.dataset.yn]=t.textContent; yn.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t)); return; }
+  const a = t.dataset.bk; if(!a) return;
+  if(a==='back'){ collect(); if(BK.step===0) location.hash=''; else { BK.step--; bookRender(); } window.scrollTo(0,0); return; }
+  if(a==='start'){ BK.step=1; bookRender(); return; }
+  if(a==='goto3'){ collect(); BK.step=3; bookRender(); return; }
+  if(a==='next'){ collect(); const err=validStep(); if(err) return toast(err); BK.step++; bookRender(); window.scrollTo(0,0); return; }
+  if(a==='book'){
+    collect(); busy(t,true);
+    const p={...BK.p}; const em=(BK.a.emergency||'').trim();
+    ['allergies','medications','insurance'].forEach(k=>{ if(BK.a[k]) p[k]=BK.a[k]; }); if(em){ p.emergency_name=em; }
+    try{
+      const r = await rpc('book_visit',{p_slug:BK.slug,p_provider:BK.prov,p_type:BK.type,p_start:BK.time,p_patient:p,p_answers:BK.a,p_signature:BK.sig,p_consent:BK.consent,p_marketing:BK.mk,p_reason:BK.a.reason||null});
+      const type=BK.C.types.find(x=>x.id===BK.type);
+      saveVisit(r.token,{clinic:BK.C.clinic.name,visit:type.name,starts_at:BK.time,patient:BK.p.full_name});
+      const slug=BK.slug; Object.keys(BK).forEach(k=>delete BK[k]);
+      location.hash = '#v/'+r.token+'/new';
+    }catch(x){ toast(x.message); busy(t,false); if(/taken/.test(x.message)){ BK.step=2; BK.time=null; bookRender(); } }
+  }
+});
+
+/* ---------- visit page ---------- */
+async function visitPage(tok, isNew){
+  app.innerHTML = spin();
+  let V; try{ V = await rpc('visit_by_token',{p_token:tok}); }catch(e){ app.innerHTML=`<div class="wrap"><div class="empty">${esc(e.message)}</div></div>`; return; }
+  if(!V){ app.innerHTML=`<div class="wrap"><div class="empty"><h2>Visit not found</h2><p>This link may be wrong. <a href="#me">My visits</a></p></div></div>`; return; }
+  saveVisit(tok,{clinic:V.clinic.name,visit:V.visit,starts_at:V.starts_at,patient:V.patient});
+  UI.V = V;
+  const future = new Date(V.starts_at) > new Date(), live = V.status==='booked' && future;
+  const ST = {booked:['Booked','blue'],arrived:['Checked in','amber'],with_doctor:['With the doctor',''],done:['Completed','grey'],no_show:['Missed','red'],cancelled:['Cancelled','red']}[V.status];
+  const c = V.clinic, maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}`;
+  const inv = V.invoice;
+  app.innerHTML = `<div class="top"><a class="iconbtn" href="#me" aria-label="My visits">${I('back')}</a><div class="ttl grow">Your visit</div></div>
+  <div class="wrap">
+    ${isNew?`<div class="banner green">${I('check')}<div><b>You're booked.</b> Your form has been sent to ${esc(c.name)}. Save this page, or find it later under My visits.</div></div>`:''}
+    <div class="hero" style="margin-top:14px"><div class="row between"><span class="chip">${ST[0]}</span><span class="s small">File ${esc(V.file_no)}</span></div>
+      <h1 style="color:#fff;margin-top:14px;font-size:26px">${esc(V.visit)}</h1>
+      <p class="s" style="margin-top:6px">${esc(V.provider)} · ${esc(c.name)}</p>
+      <div class="row" style="margin-top:16px;gap:18px;flex-wrap:wrap"><span class="row" style="gap:8px">${I('cal')} ${dlong(V.starts_at)}</span><span class="row" style="gap:8px">${I('clock')} ${tl(V.starts_at)}</span></div></div>
+    <div class="row" style="margin-top:14px;flex-wrap:wrap">
+      ${live?`<button class="btn" data-v="ics">${I('cal')} Add to calendar</button>`:''}
+      <a class="btn" target="_blank" rel="noopener" href="${maps}">${I('pin')} Directions</a>
+      ${c.phone?`<a class="btn" href="tel:${esc(c.phone)}">${I('phone')} Call clinic</a>`:''}
+    </div>
+    ${inv?invoiceCard(inv,V):''}
+    ${live?`<div class="sh"><h2>Need to change it?</h2></div><div class="list"><button class="li" data-v="move"><span class="tile">${I('clock')}</span><div class="grow"><div class="t">Change the time</div><div class="s">Pick another free time</div></div>${I('chev')}</button><button class="li" data-v="cancel"><span class="tile" style="background:var(--red-bg);color:var(--red)">${I('x')}</span><div class="grow"><div class="t">Cancel visit</div><div class="s">Let the clinic give the time to someone else</div></div>${I('chev')}</button></div>`:''}
+    <div class="card flat" style="margin-top:18px"><h3>${esc(c.name)}</h3><p class="note" style="margin-top:6px">${esc([c.address,c.parish].filter(Boolean).join(', '))}</p>${c.phone?`<p class="note">${esc(c.phone)}</p>`:''}</div>
+    ${FOOT()}
+  </div>`;
+}
+function invoiceCard(inv,V){
+  return `<div class="card" style="margin-top:16px" id="receipt"><div class="row between"><div><h3>${inv.status==='paid'?'Receipt':'Invoice'} ${esc(inv.number)}</h3><p class="note small">${dl(inv.created_at)}${inv.method?' · '+esc(inv.method):''}</p></div><span class="chip ${inv.status==='paid'?'':'amber'}">${inv.status==='paid'?'Paid':inv.status==='part'?'Part paid':'Unpaid'}</span></div>
+  <table class="inv" style="margin-top:10px">${(inv.items||[]).map(i=>`<tr><td>${esc(i.name)}${(i.qty||1)!=1?' × '+i.qty:''}</td><td>${money(i.price*(i.qty||1))}</td></tr>`).join('')}
+  ${+inv.discount?`<tr><td>Discount</td><td>−${money(inv.discount)}</td></tr>`:''}<tr class="tot"><td>Total</td><td>${money(inv.total)}</td></tr>
+  ${+inv.insurance_cover?`<tr><td>Insurance</td><td>−${money(inv.insurance_cover)}</td></tr>`:''}<tr><td>Paid</td><td>${money(inv.paid)}</td></tr>
+  <tr class="tot"><td>Balance</td><td>${money(Math.max(0,inv.total-inv.insurance_cover-inv.paid))}</td></tr></table>
+  <button class="btn sm noprint" style="margin-top:12px" onclick="window.print()">${I('print')} Print or save as PDF</button></div>`;
+}
+function icsFor(V){
+  const f = d => new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Docket//EN','BEGIN:VEVENT',`UID:${V.token}@docket`,`DTSTAMP:${f(Date.now())}`,`DTSTART:${f(V.starts_at)}`,`DTEND:${f(V.ends_at)}`,
+    `SUMMARY:${V.visit} at ${V.clinic.name}`,`LOCATION:${[V.clinic.address,V.clinic.parish].filter(Boolean).join(', ')}`,`DESCRIPTION:With ${V.provider}. Manage: ${location.origin}/#v/${V.token}`,
+    'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Doctor visit','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='visit.ics'; a.click();
+}
+async function moveSheet(V){
+  const days=[]; for(let i=0;i<21;i++) days.push(addDays(today(),i));
+  UI.mv={day:days[0],time:null};
+  const s=sheet(`${sheetHead('Change the time')}<p class="note">${esc(V.visit)} with ${esc(V.provider)}</p>
+   <div class="daystrip" style="margin-top:14px">${days.map(d=>`<button class="day" data-mday="${d}" aria-pressed="${d===days[0]}"><span>${fmt(d+'T12:00:00-05:00',{weekday:'short'})}</span><b>${+d.slice(8)}</b><span>${fmt(d+'T12:00:00-05:00',{month:'short'})}</span></button>`).join('')}</div>
+   <div id="mslots" style="margin-top:14px"></div><button class="btn pri wide" style="margin-top:16px" id="mgo" disabled>Move my visit</button>`,{nofocus:true});
+  const load=async()=>{ const b=s.querySelector('#mslots'); b.innerHTML=spin(); const sl=await rpc('reschedule_slots',{p_token:V.token,p_day:UI.mv.day}).catch(()=>[]); b.innerHTML=sl.length?`<div class="times">${sl.map(t=>`<button class="time" data-mtime="${t}">${tl(t)}</button>`).join('')}</div>`:'<div class="empty">No free times this day.</div>'; };
+  s.addEventListener('click', async e=>{ const t=e.target.closest('button'); if(!t) return;
+    if(t.dataset.mday){ UI.mv.day=t.dataset.mday; UI.mv.time=null; s.querySelectorAll('[data-mday]').forEach(d=>d.setAttribute('aria-pressed',d===t)); s.querySelector('#mgo').disabled=true; load(); }
+    if(t.dataset.mtime){ UI.mv.time=t.dataset.mtime; s.querySelectorAll('[data-mtime]').forEach(d=>d.setAttribute('aria-pressed',d===t)); s.querySelector('#mgo').disabled=false; }
+    if(t.id==='mgo'){ busy(t,true); try{ await rpc('reschedule_by_token',{p_token:V.token,p_start:UI.mv.time}); closeSheet(); toast('Your visit has been moved.'); visitPage(V.token); }catch(x){ toast(x.message); busy(t,false); load(); } }
+  });
+  load();
+}
+document.addEventListener('click', async e => {
+  const t=e.target.closest('[data-v]'); if(!t||!UI.V) return; const V=UI.V;
+  if(t.dataset.v==='ics') icsFor(V);
+  if(t.dataset.v==='move') moveSheet(V);
+  if(t.dataset.v==='cancel'){
+    const s=sheet(`${sheetHead('Cancel this visit?')}<p class="note">${esc(V.visit)} on ${dlong(V.starts_at)} at ${tl(V.starts_at)}.</p><div class="row" style="margin-top:18px"><button class="btn grow" data-close>Keep it</button><button class="btn dark grow" id="cgo">Cancel visit</button></div>`);
+    s.querySelector('#cgo').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await rpc('cancel_by_token',{p_token:V.token}); closeSheet(); toast('Visit cancelled.'); visitPage(V.token); }catch(x){ toast(x.message); busy(ev.currentTarget,false); } };
+  }
+});
+
+/* ---------- My visits ---------- */
+async function mePage(){
+  const saved = LS.get('docket.visits',[]);
+  let acct = [], sharing = [];
+  if(S.session && !S.clinics.length){ try{ acct = await rpc('my_visits'); sharing = await rpc('my_sharing'); }catch(e){} }
+  const all = [...acct]; saved.forEach(v=>{ if(!all.find(a=>a.token===v.token)) all.push(v); });
+  const up = all.filter(v=>new Date(v.starts_at)>new Date() && v.status!=='cancelled').sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
+  const past = all.filter(v=>!up.includes(v)).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
+  const row = v => `<a class="li" href="#v/${v.token}"><span class="tile">${I(v.invoice?'receipt':'cal')}</span><div class="grow"><div class="t">${esc(v.visit)}</div><div class="s">${dl(v.starts_at)}, ${tl(v.starts_at)} · ${esc(v.clinic)}${v.patient?' · '+esc(firstName(v.patient)):''}</div></div>${v.status==='cancelled'?'<span class="chip red">Cancelled</span>':''}${I('chev')}</a>`;
+  app.innerHTML = `<div class="top"><a class="iconbtn" href="#" aria-label="Home">${I('back')}</a><div class="ttl grow">My visits</div></div>
+  <div class="wrap">
+    <div class="sh" style="margin-top:6px"><h2>Upcoming</h2></div>
+    ${up.length?`<div class="list">${up.map(row).join('')}</div>`:`<div class="card flat empty"><div class="tile">${I('cal')}</div>No upcoming visits. Use the link or QR code from your clinic to book.</div>`}
+    ${past.length?`<div class="sh"><h2>Past and receipts</h2></div><div class="list">${past.map(row).join('')}</div>`:''}
+    ${S.session && !S.clinics.length ? `
+      <div class="sh"><h2>Clinics that hold your details</h2></div>
+      ${sharing.length?`<div class="list">${sharing.map(x=>`<div class="li"><span class="tile">${I('folder')}</span><div class="grow"><div class="t">${esc(x.clinic)}</div><div class="s">File ${esc(x.file_no)} · ${esc(x.patient)}</div></div></div>`).join('')}</div>`:'<p class="note">None yet.</p>'}
+      <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn" data-me="out">${I('logout')} Sign out</button><button class="btn danger" data-me="del">${I('trash')} Delete my account</button></div>`
+    : `<div class="card flat" style="margin-top:22px"><h3>See your visits on any phone</h3><p class="note" style="margin-top:6px">Visits booked on this phone are saved here. Sign in with your email to keep them across phones.</p>
+      <label for="me-e">Email</label><input id="me-e" type="email" autocomplete="email"><button class="btn pri wide" style="margin-top:12px" data-me="code">Email me a sign-in code</button></div>`}
+    ${FOOT()}</div>`;
+}
+document.addEventListener('click', async e => {
+  const t=e.target.closest('[data-me]'); if(!t) return; const a=t.dataset.me;
+  if(a==='code'){
+    const em=$('#me-e').value.trim(); if(!/^\S+@\S+\.\S+$/.test(em)) return toast('Enter your email.');
+    busy(t,true);
+    try{ await q(sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:location.origin+'/#me'}}));
+      const s=sheet(`${sheetHead('Check your email')}<p class="note">We sent a code to ${esc(em)}. Enter it below, or tap the link in the email.</p><label for="otp">Code</label><input id="otp" inputmode="numeric" maxlength="8" autocomplete="one-time-code"><button class="btn pri wide" style="margin-top:14px" id="otpgo">Sign in</button>`);
+      s.querySelector('#otpgo').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await q(sb.auth.verifyOtp({email:em,token:s.querySelector('#otp').value.trim(),type:'email'})); closeSheet(); }catch(x){ toast(x.message); busy(ev.currentTarget,false); } };
+    }catch(x){ toast(x.message); } busy(t,false);
+  }
+  if(a==='out'){ await sb.auth.signOut(); location.hash='#me'; route(); }
+  if(a==='del'){
+    const s=sheet(`${sheetHead('Delete your account?')}<p class="note">This removes your ${esc(BRAND.name)} profile and sign-in. Records you already gave a clinic stay with that clinic, as the law requires. Ask the clinic directly if you want those changed.</p><div class="row" style="margin-top:18px"><button class="btn grow" data-close>Keep account</button><button class="btn dark grow" id="dgo">Delete</button></div>`);
+    s.querySelector('#dgo').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await rpc('delete_my_account'); await sb.auth.signOut(); LS.set('docket.visits',[]); closeSheet(); toast('Your account has been deleted.'); location.hash=''; }catch(x){ toast(x.message); busy(ev.currentTarget,false); } };
+  }
+});
+
+/* ============ Clinic workspace ============ */
+const NAV = [['today','Today','home'],['calendar','Calendar','cal'],['patients','Patients','folder'],['dashboard','Dashboard','chart'],['more','More','more']];
+const ROLE = {manager:'Manager',doctor:'Doctor',receptionist:'Receptionist'};
+const STATUS = {booked:['Booked','blue'],arrived:['Waiting','amber'],with_doctor:['With doctor',''],done:['Done','grey'],no_show:['No-show','red'],cancelled:['Cancelled','red']};
+const isMgr = () => S.role==='manager';
+const isClin = () => S.role==='manager'||S.role==='doctor';
+
+async function loadClinic(){
+  S.clinics = await rpc('my_clinics');
+  if(!S.clinics.length){ S.clinic=null; return; }
+  const want = LS.get('docket.clinic',null);
+  const c = S.clinics.find(x=>x.id===want) || S.clinics[0];
+  const [cl, pr, ty, te, ho, me] = await Promise.all([
+    q(sb.from('clinics').select('*').eq('id',c.id).single()),
+    q(sb.from('providers').select('*').eq('clinic_id',c.id).order('sort').order('name')),
+    q(sb.from('visit_types').select('*').eq('clinic_id',c.id).order('sort').order('name')),
+    q(sb.from('templates').select('*').eq('clinic_id',c.id).order('created_at')),
+    q(sb.from('hours').select('*').eq('clinic_id',c.id).order('weekday')),
+    q(sb.from('members').select('*').eq('clinic_id',c.id).order('created_at'))]);
+  Object.assign(S,{clinic:cl,role:c.role,myName:c.my_name,providers:pr,types:ty,templates:te,hours:ho,members:me});
+  LS.set('docket.clinic',c.id);
+}
+
+function shell(tab, inner, opts={}){
+  const c=S.clinic;
+  const navBtn = ([k,l,i]) => `<button class="nav" data-go="${k}" aria-current="${tab===k?'page':'false'}">${I(i)}<span>${l}</span></button>`;
+  const side = `<aside class="side"><a class="brand" href="#app">${BRANDMARK}${esc(BRAND.name)}</a>
+    ${NAV.slice(0,4).map(navBtn).join('')}${navBtn(['forms','Forms','form'])}${navBtn(['team','Team','users'])}${navBtn(['settings','Settings','settings'])}${isMgr()?navBtn(['activity','Access log','log']):''}
+    <span class="grow"></span><div class="clinicbox"><div class="small" style="font-weight:700">${esc(c.name)}</div><div class="note small">${esc(S.myName)} · ${ROLE[S.role]}</div>
+    ${S.clinics.length>1?`<button class="btn sm ghost" style="padding:0;margin-top:6px" data-go="switch">Switch clinic</button>`:''}</div></aside>`;
+  const tabbar = `<nav class="tabbar" aria-label="Main">${NAV.map(([k,l,i])=>`<button data-go="${k}" aria-current="${(tab===k||(k==='more'&&['forms','team','settings','activity','more'].includes(tab)))?'page':'false'}" aria-label="${l}">${I(i)}<span class="lb">${l}</span></button>`).join('')}</nav>`;
+  app.innerHTML = `<div class="ws">${side}<main class="main">${opts.top||''}<div class="wrap">${trialBar()}${inner}</div></main></div>${tabbar}`;
+}
+function trialBar(){
+  const c=S.clinic; if(!c||c.plan!=='trial') return '';
+  const d=Math.ceil((new Date(c.trial_ends)-Date.now())/864e5);
+  if(d>7) return '';
+  return `<div class="banner ${d<=0?'red':''}" style="margin:0 0 14px">${I('alert')}<div>${d<=0?'Your free trial has ended. Online booking is paused until you subscribe.':`${d} day${d===1?'':'s'} left in your free trial.`} <a href="#app/settings">See plan</a></div></div>`;
+}
+const pageTop = (title, right='') => `<div class="top ws-top"><div class="grow"><h1 style="font-size:24px">${title}</h1></div>${right}</div>`;
+
+/* ---------- auth ---------- */
+function staffAuth(mode='in'){
+  app.innerHTML = `<div class="top"><a class="iconbtn" href="#" aria-label="Back">${I('back')}</a><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
+  <div class="wrap" style="max-width:440px">
+    <h1 style="margin-top:20px">${mode==='up'?'Create your clinic account':'Clinic sign in'}</h1>
+    <p class="note" style="margin-top:6px">${mode==='up'?'For doctors, clinic managers and reception staff.':'Welcome back.'}</p>
+    <label for="a-e">Email</label><input id="a-e" type="email" autocomplete="email">
+    <label for="a-p">Password</label><input id="a-p" type="password" autocomplete="${mode==='up'?'new-password':'current-password'}" placeholder="${mode==='up'?'At least 10 characters':''}">
+    <button class="btn pri wide" style="margin-top:18px" data-auth="${mode}">${mode==='up'?'Create account':'Sign in'}</button>
+    <p class="center note" style="margin-top:16px">${mode==='up'?'Already have an account? <a href="#" data-auth="toin">Sign in</a>':'New here? <a href="#" data-auth="toup">Create an account</a>'}</p>
+    ${mode==='in'?'<p class="center note"><a href="#" data-auth="reset">Forgot password?</a></p>':''}
+    ${FOOT()}</div>`;
+}
+document.addEventListener('click', async e => {
+  const t=e.target.closest('[data-auth]'); if(!t) return; e.preventDefault(); const a=t.dataset.auth;
+  if(a==='toin') return staffAuth('in'); if(a==='toup') return staffAuth('up');
+  const em=$('#a-e')?.value.trim(), pw=$('#a-p')?.value||'';
+  if(a==='reset'){ if(!em) return toast('Enter your email first.'); try{ await q(sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+'/#app'})); toast('Check your email for a reset link.'); }catch(x){ toast(x.message); } return; }
+  if(!/^\S+@\S+\.\S+$/.test(em)) return toast('Enter your email.');
+  if(a==='up' && pw.length<10) return toast('Use at least 10 characters for your password.');
+  busy(t,true);
+  try{
+    if(a==='up'){ const r=await q(sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+'/#app'}})); if(!r.session){ busy(t,false); sheet(`${sheetHead('Confirm your email')}<p class="note">We sent a link to ${esc(em)}. Tap it to finish creating your account, then sign in.</p><button class="btn pri wide" style="margin-top:16px" data-close>OK</button>`); return; } }
+    else await q(sb.auth.signInWithPassword({email:em,password:pw}));
+    const { data } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if(data && data.nextLevel==='aal2' && data.currentLevel!=='aal2'){ busy(t,false); return mfaPrompt(); }
+    route();
+  }catch(x){ toast(x.message); busy(t,false); }
+});
+
+/* ---------- onboarding ---------- */
+function onboarding(){
+  app.innerHTML = `<div class="top"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span><button class="btn sm" data-ob="out">Sign out</button></div>
+  <div class="wrap">
+    <h1 style="margin-top:14px">Set up your clinic</h1><p class="note" style="margin-top:6px">Takes about two minutes. You can change everything later in Settings.</p>
+    <div class="card" style="margin-top:18px">
+      <label for="o-n" style="margin-top:0">Clinic name</label><input id="o-n" placeholder="Portmore Family Medical">
+      <div class="grid2"><div><label for="o-me">Your name</label><input id="o-me" placeholder="Dr Andrea Brown" autocomplete="name"></div>
+      <div><label for="o-t">Your title</label><input id="o-t" placeholder="General practitioner"></div></div>
+      <label class="check" style="margin-top:12px"><input type="checkbox" id="o-doc" checked><span>I see patients at this clinic. <span class="note">Untick if you only manage the clinic.</span></span></label>
+      <div class="grid2"><div><label for="o-p">Clinic phone</label><input id="o-p" type="tel" placeholder="876 555 0100"></div><div><label for="o-e">Clinic email</label><input id="o-e" type="email"></div></div>
+      <label for="o-a">Address</label><input id="o-a" placeholder="Shop 12, Portmore Mall">
+      <label for="o-pa">Parish</label><select id="o-pa">${['Kingston','St Andrew','St Catherine','Clarendon','Manchester','St Elizabeth','Westmoreland','Hanover','St James','Trelawny','St Ann','St Mary','Portland','St Thomas'].map(p=>`<option>${p}</option>`).join('')}</select>
+      <label class="check" style="margin-top:14px"><input type="checkbox" id="o-dpa"><span>I agree to the <a href="#terms" target="_blank">terms</a> and the data processing terms: ${esc(BRAND.name)} stores patient data for my clinic, and my clinic remains responsible for its patient records.</span></label>
+      <button class="btn pri wide" style="margin-top:18px" data-ob="create">Create my clinic</button>
+    </div>
+    <div class="card flat" style="margin-top:14px"><h3>Joining a clinic?</h3><p class="note" style="margin-top:4px">Ask your clinic manager for an invite code.</p>
+      <div class="grid2"><div><label for="j-c">Invite code</label><input id="j-c" placeholder="6 letters" style="text-transform:uppercase"></div><div><label for="j-n">Your name</label><input id="j-n" autocomplete="name"></div></div>
+      <button class="btn wide" style="margin-top:14px" data-ob="join">Join clinic</button></div>
+  </div>`;
+}
+document.addEventListener('click', async e => {
+  const t=e.target.closest('[data-ob]'); if(!t) return; const a=t.dataset.ob;
+  if(a==='out'){ await sb.auth.signOut(); location.hash='#'; return; }
+  if(a==='create'){
+    if(!$('#o-dpa').checked) return toast('Please agree to the terms first.');
+    busy(t,true);
+    try{ const id=await rpc('create_clinic',{p:{name:$('#o-n').value,my_name:$('#o-me').value,title:$('#o-t').value,i_am_doctor:$('#o-doc').checked,phone:$('#o-p').value,email:$('#o-e').value,address:$('#o-a').value,parish:$('#o-pa').value}});
+      LS.set('docket.clinic',id); await loadClinic(); location.hash='#app/today'; route(); setTimeout(welcomeSheet,300);
+    }catch(x){ toast(x.message); busy(t,false); }
+  }
+  if(a==='join'){ busy(t,true); try{ const id=await rpc('accept_invite',{p_code:$('#j-c').value,p_name:$('#j-n').value}); LS.set('docket.clinic',id); await loadClinic(); location.hash='#app/today'; route(); toast('Welcome to the team.'); }catch(x){ toast(x.message); busy(t,false); } }
+});
+function welcomeSheet(){
+  sheet(`${sheetHead('Your clinic is ready')}<p class="note">We added standard forms, three visit types and your opening hours. Check them before you share your link.</p>
+  <div class="list" style="margin-top:14px">
+   <a class="li" href="#app/settings" data-close><span class="tile">${I('clock')}</span><div class="grow"><div class="t">Check hours and prices</div><div class="s">Settings</div></div>${I('chev')}</a>
+   <a class="li" href="#app/forms" data-close><span class="tile">${I('form')}</span><div class="grow"><div class="t">Review your forms</div><div class="s">New patient, returning and child</div></div>${I('chev')}</a>
+   <a class="li" href="#app/settings/link" data-close><span class="tile">${I('qr')}</span><div class="grow"><div class="t">Get your booking link and QR poster</div><div class="s">Share it with patients</div></div>${I('chev')}</a>
+  </div>`);
+}
+
+/* ---------- Today ---------- */
+async function pToday(){
+  const d=today();
+  shell('today', spin());
+  const rows = await q(sb.from('appointments').select('*,file:files(id,full_name,file_no,phone,email,allergies,dob),prov:providers(name)').eq('clinic_id',S.clinic.id).gte('starts_at',dayStart(d)).lt('starts_at',dayStart(addDays(d,1))).order('starts_at'));
+  let pend=0; try{ pend = (await rpc('dashboard',{p_clinic:S.clinic.id,p_from:dayStart(d),p_to:dayStart(addDays(d,1))})).pending_forms; }catch(e){}
+  UI.todayRows = rows;
+  const tab = UI.ttab||'upcoming';
+  const groups = { upcoming:rows.filter(r=>r.status==='booked'), waiting:rows.filter(r=>['arrived','with_doctor'].includes(r.status)), done:rows.filter(r=>['done','no_show','cancelled'].includes(r.status)) };
+  const waiting = rows.filter(r=>r.status==='arrived');
+  const hr=+fmt(Date.now(),{hour:'numeric',hour12:false}), greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  const left = groups.upcoming.filter(r=>new Date(r.ends_at)>new Date()), next = left[0], late = groups.upcoming.length-left.length;
+  shell('today', `
+    <div class="row between hello" style="align-items:flex-end"><div><p class="note">${dlong(Date.now())}</p><h1 style="font-size:26px">${greet}, ${esc(firstName(S.myName))}</h1></div><button class="btn pri" data-new="book" aria-label="New booking">${I('plus')}<span class="hide-sm">New booking</span></button></div>
+    <div class="grid2">
+      <div class="hero"><div class="row between"><span class="chip">${I('door')} Waiting room</span><span class="s small">${waiting.length} waiting</span></div>
+        ${waiting.length?`<h2 style="margin-top:14px;color:#fff">${esc(waiting[0].file.full_name)}</h2><p class="s">${esc(waiting[0].visit_name)} · arrived ${tl(waiting[0].arrived_at||waiting[0].starts_at)}</p><div class="row" style="margin-top:14px"><button class="btn sm" data-file="${waiting[0].file.id}">Open file</button></div>`:`<h2 style="margin-top:14px;color:#fff">No one waiting</h2><p class="s">Mark patients arrived when they come in.</p>`}</div>
+      <div class="card"><div class="row between"><span class="chip blue">${I('clock')} Next up</span><span class="note small">${left.length} still to come</span></div>
+        ${next?`<h2 style="margin-top:14px">${esc(next.file.full_name)}</h2><p class="note">${tl(next.starts_at)} · ${esc(next.visit_name)}${S.providers.length>1?' · '+esc(next.prov.name):''}</p><div class="row" style="margin-top:14px"><button class="btn sm pri" data-st="arrived" data-id="${next.id}">Mark arrived</button><button class="btn sm" data-file="${next.file.id}">Open file</button></div>`:late?`<h2 style="margin-top:14px">${late} past their time</h2><p class="note">Mark them arrived, no-show or cancelled below.</p>`:`<h2 style="margin-top:14px">All clear</h2><p class="note">No more bookings today.</p>`}</div>
+    </div>
+    ${pend?`<button class="banner" style="width:100%;text-align:left" data-go="patients?f=forms">${I('form')}<div><b>${pend} form${pend===1?'':'s'} not yet reviewed.</b> ${isClin()?'Open the files to read and mark them reviewed.':'The doctor will review them.'}</div></button>`:''}
+    <div class="sh"><h2>Today's schedule</h2></div><div class="seg" style="margin-bottom:12px">${[['upcoming','Upcoming'],['waiting','In clinic'],['done','Finished']].map(([k,l])=>`<button data-ttab="${k}" aria-pressed="${tab===k}">${l} ${groups[k].length}</button>`).join('')}</div>
+    <div class="appts">${groups[tab].length?groups[tab].map(apptCard).join(''):`<div class="card flat empty"><div class="tile">${I('cal')}</div>${tab==='upcoming'?'Nothing left to come today.':tab==='waiting'?'No patients in the clinic right now.':'No finished visits yet today.'}</div>`}</div>
+    <div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn" data-new="walkin">${I('door')} Add walk-in</button><button class="btn" data-go="calendar">${I('cal')} Full calendar</button></div>
+  `);
+}
+function apptCard(a){
+  const f=a.file||{}, st=STATUS[a.status];
+  const acts = {
+    booked:[['arrived','Mark arrived','pri'],['no_show','No-show',''],['cancelled','Cancel','']],
+    arrived:[['with_doctor','Send in to doctor','pri']],
+    with_doctor:[['checkout','Checkout','pri']],
+  }[a.status]||[];
+  const wa = f.phone && a.status==='booked' ? `https://wa.me/${waNum(f.phone)}?text=${encodeURIComponent(`Hi ${firstName(f.full_name)}, this is ${S.clinic.name}. Reminder of your ${a.visit_name} on ${dl(a.starts_at)} at ${tl(a.starts_at)}${S.providers.length>1?' with '+a.prov.name:''}. Reply YES to confirm or call us to change it.`)}` : '';
+  return `<div class="appt s-${a.status}"><div class="tm">${tl(a.starts_at)}<small>${Math.round((new Date(a.ends_at)-new Date(a.starts_at))/6e4)} min</small></div>
+   <div class="grow"><div class="row between" style="align-items:flex-start"><div><button class="nm" data-file="${f.id}" style="text-align:left">${esc(f.full_name)}</button><div class="sub">${esc(f.file_no)} · ${esc(a.visit_name)}${S.providers.length>1?' · '+esc(a.prov?.name||''):''}</div></div><span class="chip ${st[1]}">${st[0]}</span></div>
+   ${a.reason?`<div class="sub" style="margin-top:4px">“${esc(a.reason.slice(0,90))}”</div>`:''}
+   <div class="tags">${f.allergies && !/^\s*(none|no|n\/?a|nil)\s*$/i.test(f.allergies)?`<span class="chip red">${I('alert')} Allergy</span>`:''}${a.source==='link'?'<span class="chip">Booked online</span>':a.source==='walkin'?'<span class="chip grey">Walk-in</span>':''}</div>
+   ${acts.length||wa?`<div class="acts">${acts.map(([s,l,c])=>s==='checkout'?`<button class="btn sm ${c}" data-co="${a.id}">${I('receipt')} ${l}</button>`:`<button class="btn sm ${c}" data-st="${s}" data-id="${a.id}">${l}</button>`).join('')}${wa?`<a class="btn sm" target="_blank" rel="noopener" href="${wa}">${I('wa')} Remind</a>`:''}</div>`:''}
+   </div></div>`;
+}
+
+/* ---------- calendar ---------- */
+async function pCalendar(){
+  UI.cday = UI.cday || today(); UI.cview = UI.cview || 'day'; UI.cprov = UI.cprov || '';
+  const d=UI.cday, wk=UI.cview==='week';
+  const from = wk ? addDays(d,-((dow(d)+6)%7)) : d, to = addDays(from, wk?7:1);
+  shell('calendar', spin(), {top:pageTop('Calendar', `<button class="btn pri sm" data-new="book">${I('plus')} Book</button>`)});
+  let qq = sb.from('appointments').select('*,file:files(id,full_name,file_no,phone,allergies),prov:providers(name)').eq('clinic_id',S.clinic.id).gte('starts_at',dayStart(from)).lt('starts_at',dayStart(to)).order('starts_at');
+  if(UI.cprov) qq = qq.eq('provider_id',UI.cprov);
+  const rows = await q(qq);
+  const head = `<div class="row between" style="flex-wrap:wrap;gap:12px"><div class="seg"><button data-cview="day" aria-pressed="${!wk}">Day</button><button data-cview="week" aria-pressed="${wk}">Week</button></div>
+    <div class="row"><button class="iconbtn" data-cnav="-1" aria-label="Previous">${I('back')}</button><button class="btn sm" data-cnav="0">Today</button><button class="iconbtn" data-cnav="1" aria-label="Next">${I('chev')}</button></div></div>
+    <h2 style="margin:16px 0 4px">${wk?`${dl(from+'T12:00:00-05:00')} to ${dl(addDays(from,6)+'T12:00:00-05:00')}`:dlong(d+'T12:00:00-05:00')}</h2>
+    ${S.providers.length>1?`<div class="pills" style="margin-top:10px"><button class="pill" data-cprov="" aria-pressed="${!UI.cprov}">All doctors</button>${S.providers.map(p=>`<button class="pill" data-cprov="${p.id}" aria-pressed="${UI.cprov===p.id}">${esc(p.name)}</button>`).join('')}</div>`:''}`;
+  let body='';
+  if(wk){
+    body = `<div class="week" style="margin-top:14px">${[0,1,2,3,4,5,6].map(i=>{const dd=addDays(from,i), list=rows.filter(r=>ymd(r.starts_at)===dd); return `<div class="wd"><h4>${fmt(dd+'T12:00:00-05:00',{weekday:'short',day:'numeric'})} ${dd===today()?'<span class="chip" style="margin-left:4px">Today</span>':''}</h4>${list.map(r=>`<div class="mini s-${r.status}" data-file="${r.file.id}"><b>${tl(r.starts_at)}</b> ${esc(r.file.full_name)}</div>`).join('')||'<div class="note small">No bookings</div>'}</div>`}).join('')}</div>`;
+  } else {
+    const h = S.hours.find(x=>x.weekday===dow(d));
+    const o = h&&!h.closed ? +h.opens.slice(0,2) : 8, c = h&&!h.closed ? Math.ceil(+h.closes.slice(0,2)+(+h.closes.slice(3,5)>0?1:0)) : 17;
+    const hrs=[]; for(let x=Math.min(o,...rows.map(r=>+fmt(r.starts_at,{hour:'numeric',hour12:false}))); x<Math.max(c,...rows.map(r=>+fmt(r.starts_at,{hour:'numeric',hour12:false})+1)); x++) hrs.push(x);
+    body = (h&&h.closed&&!rows.length) ? `<div class="card flat empty" style="margin-top:14px">The clinic is closed on this day.</div>` :
+      `<div class="timeline" style="margin-top:14px">${hrs.map(x=>{const l=rows.filter(r=>+fmt(r.starts_at,{hour:'numeric',hour12:false})===x); return `<div class="hr ${l.length?'':'e'}">${(x%12)||12} ${x<12?'am':'pm'}</div><div class="slot ${l.length?'':'e'}">${l.map(apptCard).join('')}</div>`}).join('')}</div>`;
+  }
+  shell('calendar', head+body, {top:pageTop('Calendar', `<button class="btn pri sm" data-new="book">${I('plus')} Book</button>`)});
+}
+
+/* ---------- booking sheet (desk) ---------- */
+async function bookSheet(mode, file){
+  const walk = mode==='walkin';
+  UI.nb = {file:file||null, prov:S.providers.length===1?S.providers[0].id:'', type:S.types.find(t=>t.active)?.id||'', day:UI.cday||today(), time:'', source:walk?'walkin':'phone'};
+  const s = sheet(`${sheetHead(walk?'Add walk-in':'New booking')}
+   <label>Patient</label><div id="nb-pt"></div>
+   <div class="grid2"><div><label for="nb-prov">Doctor</label><select id="nb-prov">${S.providers.filter(p=>p.active).map(p=>`<option value="${p.id}" ${UI.nb.prov===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+   <div><label for="nb-type">Visit type</label><select id="nb-type">${S.types.filter(t=>t.active).map(t=>`<option value="${t.id}">${esc(t.name)} · ${money(t.price_jmd)}</option>`).join('')}</select></div></div>
+   ${walk?'':`<div class="grid2"><div><label for="nb-day">Date</label><input id="nb-day" type="date" value="${UI.nb.day}"></div><div><label for="nb-time">Time</label><input id="nb-time" type="time" step="300"></div></div>
+   <div id="nb-sug" style="margin-top:10px"></div>
+   <label>Booked by</label><div class="seg"><button data-nbsrc="phone" aria-pressed="true">Phone call</button><button data-nbsrc="desk" aria-pressed="false">At the desk</button></div>`}
+   <label for="nb-r">Reason <span class="optl">(optional)</span></label><input id="nb-r">
+   <button class="btn pri wide" style="margin-top:18px" id="nb-go">${walk?'Add to waiting room':'Book visit'}</button>`,{nofocus:true});
+  if(!UI.nb.prov && S.providers[0]) UI.nb.prov=S.providers[0].id;
+  const ptBox = s.querySelector('#nb-pt');
+  const drawPt = () => {
+    if(UI.nb.file){ ptBox.innerHTML = `<div class="summary"><span class="av">${esc(initials(UI.nb.file.full_name))}</span><div class="grow"><b>${esc(UI.nb.file.full_name)}</b><div class="note small">${esc(UI.nb.file.file_no)}${UI.nb.file.phone?' · '+esc(UI.nb.file.phone):''}</div></div><button class="btn sm ghost" id="nb-clear">Change</button></div>`; s.querySelector('#nb-clear').onclick=()=>{UI.nb.file=null;drawPt();}; return; }
+    ptBox.innerHTML = `<input id="nb-q" placeholder="Search name, phone or file number" autocomplete="off"><div id="nb-res"></div>
+      <details style="margin-top:10px"><summary class="btn sm ghost" style="padding:0">New patient</summary>
+       <div class="grid2"><div><label for="np-n">Full name</label><input id="np-n"></div><div><label for="np-d">Date of birth</label><input id="np-d" type="date" max="${today()}"></div>
+       <div><label for="np-p">Phone</label><input id="np-p" type="tel"></div><div><label for="np-e">Email <span class="optl">(for receipts)</span></label><input id="np-e" type="email"></div></div></details>`;
+    let tm; s.querySelector('#nb-q').oninput = e => { clearTimeout(tm); const v=e.target.value.trim(); tm=setTimeout(async()=>{ const box=s.querySelector('#nb-res'); if(v.length<2){box.innerHTML='';return;} const r=await rpc('file_list',{p_clinic:S.clinic.id,p_q:v}).catch(()=>[]); box.innerHTML = r.length?`<div class="list" style="margin-top:8px">${r.slice(0,6).map(f=>`<button class="li" data-pick='${esc(JSON.stringify({id:f.id,full_name:f.full_name,file_no:f.file_no,phone:f.phone}))}'><span class="av">${esc(initials(f.full_name))}</span><div class="grow"><div class="t">${esc(f.full_name)}</div><div class="s">${esc(f.file_no)} · ${dobFmt(f.dob)}${f.phone?' · '+esc(f.phone):''}</div></div></button>`).join('')}</div>`:'<p class="note small" style="margin-top:8px">No match. Add them as a new patient below.</p>'; },250); };
+  };
+  drawPt();
+  const sug = async () => { const box=s.querySelector('#nb-sug'); if(!box) return; UI.nb.prov=s.querySelector('#nb-prov').value; UI.nb.type=s.querySelector('#nb-type').value; UI.nb.day=s.querySelector('#nb-day').value;
+    const sl = await rpc('free_slots',{p_slug:S.clinic.slug,p_provider:UI.nb.prov,p_type:UI.nb.type,p_day:UI.nb.day}).catch(()=>[]);
+    box.innerHTML = sl.length?`<p class="note small" style="margin-bottom:8px">Free times</p><div class="times">${sl.slice(0,16).map(t=>`<button class="time" data-nbt="${fmt(t,{hour:'2-digit',minute:'2-digit',hour12:false})}">${tl(t)}</button>`).join('')}</div>`:'<p class="note small">No free online times that day. You can still type a time.</p>'; };
+  if(!walk){ ['#nb-prov','#nb-type','#nb-day'].forEach(id=>s.querySelector(id).onchange=sug); sug(); }
+  s.addEventListener('click', async e => {
+    const t=e.target.closest('button'); if(!t) return;
+    if(t.dataset.pick){ UI.nb.file=JSON.parse(t.dataset.pick); drawPt(); }
+    if(t.dataset.nbt){ s.querySelector('#nb-time').value=t.dataset.nbt; s.querySelectorAll('[data-nbt]').forEach(b=>b.setAttribute('aria-pressed',b===t)); }
+    if(t.dataset.nbsrc){ UI.nb.source=t.dataset.nbsrc; s.querySelectorAll('[data-nbsrc]').forEach(b=>b.setAttribute('aria-pressed',b===t)); }
+    if(t.id==='nb-go'){
+      const p = UI.nb.file?null:{full_name:s.querySelector('#np-n')?.value,dob:s.querySelector('#np-d')?.value,phone:s.querySelector('#np-p')?.value,email:s.querySelector('#np-e')?.value};
+      if(!UI.nb.file && !(p.full_name||'').trim()) return toast('Pick a patient or add a new one.');
+      let start=null; if(!walk){ const tm=s.querySelector('#nb-time').value; if(!tm) return toast('Pick a time.'); start=atJ(s.querySelector('#nb-day').value, tm); }
+      busy(t,true);
+      try{ await rpc('desk_booking',{p_clinic:S.clinic.id,p_provider:s.querySelector('#nb-prov').value,p_type:s.querySelector('#nb-type').value,p_start:start,p_patient:p||{},p_file:UI.nb.file?.id||null,p_source:UI.nb.source,p_reason:s.querySelector('#nb-r').value});
+        closeSheet(); toast(walk?'Added to the waiting room.':'Booked.'); route();
+      }catch(x){ toast(x.message); busy(t,false); }
+    }
+  });
+}
+
+/* ---------- checkout ---------- */
+async function checkoutSheet(id){
+  const a = (UI.todayRows||[]).find(r=>r.id===id) || await q(sb.from('appointments').select('*,file:files(id,full_name,file_no,email)').eq('id',id).single());
+  UI.co = { items:[{name:a.visit_name,price:+a.price_jmd,qty:1}] };
+  const s = sheet(`${sheetHead('Checkout')}<div class="summary"><span class="av">${esc(initials(a.file.full_name))}</span><div class="grow"><b>${esc(a.file.full_name)}</b><div class="note small">${esc(a.file.file_no)} · ${esc(a.visit_name)}</div></div></div>
+   <div id="co-items"></div><button class="btn sm ghost" style="padding:0;margin-top:8px" id="co-add">${I('plus')} Add a service</button>
+   <div class="grid2"><div><label for="co-disc">Discount (J$)</label><input id="co-disc" inputmode="decimal" value="0"></div><div><label for="co-ins">Insurance covers (J$)</label><input id="co-ins" inputmode="decimal" value="0"></div></div>
+   <div class="grid2"><div><label for="co-paid">Amount paid now (J$)</label><input id="co-paid" inputmode="decimal"></div><div><label for="co-m">Paid by</label><select id="co-m">${['Cash','Card','Bank transfer','Lynk','Insurance only','Not paid yet'].map(x=>`<option>${x}</option>`).join('')}</select></div></div>
+   <label for="co-note">Note on receipt <span class="optl">(optional)</span></label><input id="co-note">
+   <div class="card flat" style="margin-top:14px" id="co-sum"></div>
+   <p class="note small" style="margin-top:10px">${a.file.email?`A receipt will be emailed to ${esc(a.file.email)}.`:'No email on file, so no receipt will be emailed. You can print it after.'}</p>
+   <button class="btn pri wide" style="margin-top:14px" id="co-go">Complete visit</button>`,{nofocus:true});
+  const draw = () => {
+    s.querySelector('#co-items').innerHTML = UI.co.items.map((it,i)=>`<div class="grid2" style="grid-template-columns:1fr 120px auto;display:grid;gap:8px;margin-top:10px;align-items:center"><input data-ci="${i}" data-k="name" value="${esc(it.name)}" aria-label="Service"><input data-ci="${i}" data-k="price" inputmode="decimal" value="${it.price}" aria-label="Price"><button class="iconbtn" data-cdel="${i}" aria-label="Remove">${I('x')}</button></div>`).join('');
+    sum();
+  };
+  const num = id => Math.max(0, parseFloat(s.querySelector(id).value)||0);
+  const sum = () => { const sub=UI.co.items.reduce((t,i)=>t+(+i.price||0)*(i.qty||1),0), tot=Math.max(0,sub-num('#co-disc')), paidEl=s.querySelector('#co-paid');
+    if(!paidEl.dataset.touched) paidEl.value = Math.max(0,tot-num('#co-ins'));
+    const bal=tot-num('#co-ins')-num('#co-paid');
+    s.querySelector('#co-sum').innerHTML = `<table class="inv"><tr><td>Subtotal</td><td>${money(sub)}</td></tr>${num('#co-disc')?`<tr><td>Discount</td><td>−${money(num('#co-disc'))}</td></tr>`:''}<tr class="tot"><td>Total</td><td>${money(tot)}</td></tr>${num('#co-ins')?`<tr><td>Insurance</td><td>−${money(num('#co-ins'))}</td></tr>`:''}<tr><td>Paid now</td><td>${money(num('#co-paid'))}</td></tr><tr class="tot"><td>Balance</td><td>${money(Math.max(0,bal))}</td></tr></table>`; };
+  s.addEventListener('input', e => { const el=e.target; if(el.dataset.ci){ UI.co.items[+el.dataset.ci][el.dataset.k] = el.dataset.k==='price'?(parseFloat(el.value)||0):el.value; } if(el.id==='co-paid') el.dataset.touched=1; sum(); });
+  s.addEventListener('change', e => { if(e.target.id==='co-m' && /Not paid|Insurance only/.test(e.target.value)){ const p=s.querySelector('#co-paid'); p.value=0; p.dataset.touched=1; sum(); } });
+  s.addEventListener('click', async e => {
+    const t=e.target.closest('button'); if(!t) return;
+    if(t.id==='co-add'){ UI.co.items.push({name:'',price:0,qty:1}); draw(); s.querySelector(`[data-ci="${UI.co.items.length-1}"]`).focus(); }
+    if(t.dataset.cdel){ if(UI.co.items.length===1) return toast('Keep at least one item.'); UI.co.items.splice(+t.dataset.cdel,1); draw(); }
+    if(t.id==='co-go'){
+      const items=UI.co.items.filter(i=>i.name.trim()); if(!items.length) return toast('Add at least one service.');
+      busy(t,true);
+      try{ const m=s.querySelector('#co-m').value; const r=await rpc('checkout',{p_appt:id,p_items:items,p_discount:num('#co-disc'),p_insurance:num('#co-ins'),p_paid:num('#co-paid'),p_method:/Not paid/.test(m)?null:m,p_note:s.querySelector('#co-note').value});
+        closeSheet(); sheet(`${sheetHead('Visit complete')}<div class="banner green">${I('check')}<div><b>${esc(r.number)}</b> · ${money(r.total)} · ${r.status==='paid'?'Paid':r.status==='part'?'Part paid':'Unpaid'}<br>${r.emailed?'The receipt is being emailed to the patient.':'No email on file.'}</div></div>
+          <div class="row" style="margin-top:16px;flex-wrap:wrap"><button class="btn" data-inv="${r.id}" data-close>${I('print')} View and print</button><button class="btn pri grow" data-close>Done</button></div>`);
+        route();
+      }catch(x){ toast(x.message); busy(t,false); }
+    }
+  });
+  draw();
+}
+async function invoiceView(id){
+  const inv = await q(sb.from('invoices').select('*,file:files(full_name,file_no,phone,email),appt:appointments(starts_at,visit_name,prov:providers(name))').eq('id',id).single());
+  const c=S.clinic, bal=Math.max(0,inv.total-inv.insurance_cover-inv.paid);
+  shell('patients', `<div class="noprint row" style="margin-bottom:14px"><button class="btn sm" onclick="history.back()">${I('back')} Back</button><button class="btn sm pri" onclick="window.print()">${I('print')} Print or save as PDF</button></div>
+   <div class="card" style="max-width:680px"><div class="row between" style="align-items:flex-start"><div><h2>${esc(c.name)}</h2><p class="note small">${esc([c.address,c.parish].filter(Boolean).join(', '))}${c.phone?'<br>'+esc(c.phone):''}</p></div>
+   <div style="text-align:right"><h2>${inv.status==='paid'?'Receipt':'Invoice'}</h2><p class="note small">${esc(inv.number)}<br>${dl(inv.created_at)}</p></div></div>
+   <div style="margin-top:20px"><b>${esc(inv.file.full_name)}</b><p class="note small">File ${esc(inv.file.file_no)}${inv.appt?` · ${esc(inv.appt.visit_name)} with ${esc(inv.appt.prov?.name||'')}, ${dl(inv.appt.starts_at)}`:''}</p></div>
+   <table class="inv" style="margin-top:16px">${inv.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${money(i.price*(i.qty||1))}</td></tr>`).join('')}
+   ${+inv.discount?`<tr><td>Discount</td><td>−${money(inv.discount)}</td></tr>`:''}<tr class="tot"><td>Total</td><td>${money(inv.total)}</td></tr>
+   ${+inv.insurance_cover?`<tr><td>Insurance</td><td>−${money(inv.insurance_cover)}</td></tr>`:''}<tr><td>Paid${inv.method?' ('+esc(inv.method)+')':''}</td><td>${money(inv.paid)}</td></tr><tr class="tot"><td>Balance due</td><td>${money(bal)}</td></tr></table>
+   ${inv.note?`<p class="note" style="margin-top:12px">${esc(inv.note)}</p>`:''}<p class="note small" style="margin-top:20px">Thank you for visiting ${esc(c.name)}.</p></div>`);
+}
+
+/* ---------- patients ---------- */
+async function pPatients(){
+  const params = new URLSearchParams(location.hash.split('?')[1]||'');
+  UI.pf = params.get('f') || UI.pf || 'all'; UI.psort = UI.psort || 'last';
+  shell('patients', spin(), {top:pageTop('Patients', `<button class="btn pri sm" data-new="book">${I('plus')} New</button>`)});
+  const all = await rpc('file_list',{p_clinic:S.clinic.id,p_q:UI.pq||null});
+  const wk = Date.now()-7*864e5;
+  const F = { all:()=>true, week:f=>f.last_visit&&new Date(f.last_visit)>wk, forms:f=>f.pending_forms>0, missed:f=>f.no_shows>0, kids:f=>f.is_child, dupes:f=>f.possible_match };
+  let list = all.filter(F[UI.pf]||F.all);
+  if(UI.pdoc) list = list.filter(f=>(f.doctors||[]).includes(UI.pdoc));
+  const sorters = { last:(a,b)=>new Date(b.last_visit||b.created_at)-new Date(a.last_visit||a.created_at), name:(a,b)=>a.full_name.localeCompare(b.full_name), file:(a,b)=>a.file_no.localeCompare(b.file_no), new:(a,b)=>new Date(b.created_at)-new Date(a.created_at) };
+  list.sort(sorters[UI.psort]);
+  const chips = [['all','All'],['week','Seen this week'],['forms','Forms to review'],['missed','Missed visits'],['kids','Children'],['dupes','Possible duplicates']];
+  shell('patients', `
+    <div class="row" style="gap:8px"><div class="grow" style="position:relative"><input id="pq" placeholder="Search name, file number, phone or date of birth" value="${esc(UI.pq||'')}" style="padding-left:42px" autocomplete="off"><span style="position:absolute;left:14px;top:13px;color:var(--mute)">${I('search')}</span></div>
+    <select id="psort" style="width:auto">${[['last','Last visit'],['name','Name A to Z'],['file','File number'],['new','Newest patients']].map(([k,l])=>`<option value="${k}" ${UI.psort===k?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="pills" style="margin-top:12px">${chips.map(([k,l])=>`<button class="pill" data-pf="${k}" aria-pressed="${UI.pf===k}">${l}${k!=='all'?' '+all.filter(F[k]).length:''}</button>`).join('')}
+     ${S.providers.length>1?`<select id="pdoc" style="width:auto;border-radius:999px;padding:8px 14px"><option value="">All doctors</option>${S.providers.map(p=>`<option value="${p.id}" ${UI.pdoc===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}</div>
+    <p class="note small" style="margin:14px 0 8px">${list.length} patient${list.length===1?'':'s'}</p>
+    ${list.length?`<div class="list">${list.map(f=>`<button class="li" data-file="${f.id}"><span class="av">${esc(initials(f.full_name))}</span><div class="grow"><div class="t">${esc(f.full_name)}</div><div class="s">${esc(f.file_no)}${f.legacy_no?' · old file '+esc(f.legacy_no):''} · ${f.dob?age(f.dob)+' yrs':''} · ${f.last_visit?'Last visit '+dl(f.last_visit):'New patient'}</div>
+      <div class="tags">${f.pending_forms?'<span class="chip amber">Form to review</span>':''}${f.has_allergy?'<span class="chip red">Allergy on record</span>':''}${f.is_child?'<span class="chip blue">Child</span>':''}${f.possible_match?'<span class="chip amber">Possible duplicate</span>':''}${!f.last_visit&&!f.next_visit?'':''}${f.next_visit?'<span class="chip">Booked '+dl(f.next_visit)+'</span>':''}</div></div>${I('chev')}</button>`).join('')}</div>`
+    :`<div class="card flat empty"><div class="tile">${I('folder')}</div>${UI.pq?'No patient matches that search.':'No patients here yet. Files are created automatically when patients book.'}</div>`}
+  `, {top:pageTop('Patients', `<button class="btn pri sm" data-new="book">${I('plus')} New</button>`)});
+  const inp=$('#pq'); if(inp && UI.pqFocus){ inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); }
+}
+let pqT; document.addEventListener('input', e => { if(e.target.id==='pq'){ clearTimeout(pqT); UI.pq=e.target.value.trim(); UI.pqFocus=1; pqT=setTimeout(pPatients,300); } });
+document.addEventListener('change', e => { if(e.target.id==='psort'){ UI.psort=e.target.value; pPatients(); } if(e.target.id==='pdoc'){ UI.pdoc=e.target.value; pPatients(); } });
+
+/* ---------- patient file ---------- */
+async function pFile(id){
+  shell('patients', spin());
+  let D; try{ D = await rpc('open_file',{p_file:id}); }catch(e){ shell('patients',`<div class="empty">${esc(e.message)}</div>`); return; }
+  UI.D = D; const f=D.file, tab=UI.ftab||'profile';
+  const pend = D.forms.filter(x=>!x.reviewed_at).length;
+  const tabs = [['profile','Profile'],['forms',`Forms${pend?' ('+pend+')':''}`],['visits',`Visits (${D.visits.length})`]].concat(D.activity?[['activity','Activity']]:[]);
+  let body='';
+  if(tab==='profile'){
+    const fld=(k,l,type='text')=>`<div><label for="fp-${k}">${l}</label>${type==='area'?`<textarea id="fp-${k}" data-fp="${k}">${esc(f[k]||'')}</textarea>`:`<input id="fp-${k}" data-fp="${k}" type="${type}" value="${esc(f[k]||'')}">`}</div>`;
+    body = `<div class="card"><div class="grid2">${fld('full_name','Full name')}${fld('dob','Date of birth','date')}${fld('phone','Phone','tel')}${fld('email','Email','email')}
+      <div><label for="fp-sex">Sex</label><select id="fp-sex" data-fp="sex"><option value="">Not stated</option>${['Female','Male'].map(x=>`<option ${f.sex===x?'selected':''}>${x}</option>`).join('')}</select></div>${fld('legacy_no','Old paper file number')}
+      ${fld('emergency_name','Emergency contact')}${fld('emergency_phone','Emergency phone','tel')}${f.guardian_name!=null||age(f.dob)<18?fld('guardian_name','Parent or guardian'):''}${fld('insurance','Insurance')}</div>
+      <div class="grid2">${fld('allergies','Allergies','area')}${fld('medications','Current medications','area')}</div>
+      <button class="btn pri" style="margin-top:16px" data-fsave>Save changes</button></div>
+      ${D.children.length?`<div class="sh"><h2>Children</h2></div><div class="list">${D.children.map(k=>`<button class="li" data-file="${k.id}"><span class="av">${esc(initials(k.full_name))}</span><div class="grow"><div class="t">${esc(k.full_name)}</div><div class="s">${esc(k.file_no)}</div></div>${I('chev')}</button>`).join('')}</div>`:''}
+      <p class="note small" style="margin-top:14px">${f.marketing_opt_in?'Agreed to receive updates and offers.':'Has not agreed to receive offers.'} File created ${dl(f.created_at)}.</p>`;
+  }
+  if(tab==='forms'){
+    body = D.forms.length ? D.forms.map(s=>`<div class="card" style="margin-bottom:12px"><div class="row between" style="align-items:flex-start"><div><h3>${esc(s.name)}</h3><p class="note small">Signed by ${esc(s.signature)} · ${dl(s.signed_at)}, ${tl(s.signed_at)}</p></div>${s.reviewed_at?'<span class="chip">Reviewed</span>':'<span class="chip amber">Not reviewed</span>'}</div>
+      ${s.answers?`<dl class="kv" style="margin-top:14px">${(s.fields||[]).map(q=>`<dt>${esc(q.label)}</dt><dd>${esc(s.answers[q.key]||'—')}</dd>`).join('')||Object.entries(s.answers).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+       <div class="row noprint" style="margin-top:14px">${!s.reviewed_at?`<button class="btn sm pri" data-rev="${s.id}">${I('check')} Mark reviewed</button>`:''}<button class="btn sm" onclick="window.print()">${I('print')} Print</button></div>`
+      :`<p class="note" style="margin-top:10px">${I('shield')} Only doctors and managers can read form answers.</p>`}</div>`).join('') : `<div class="card flat empty"><div class="tile">${I('form')}</div>No forms yet.</div>`;
+  }
+  if(tab==='visits'){
+    body = D.visits.length ? `<div class="list">${D.visits.map(v=>`<div class="li"><span class="tile">${I(v.invoice?'receipt':'cal')}</span><div class="grow"><div class="t">${esc(v.visit)}</div><div class="s">${dl(v.starts_at)}, ${tl(v.starts_at)} · ${esc(v.provider)}${v.reason?' · '+esc(v.reason.slice(0,60)):''}</div>
+      ${v.invoice?`<div class="tags"><span class="chip ${v.invoice.status==='paid'?'':'amber'}">${esc(v.invoice.number)} · ${money(v.invoice.total)}</span></div>`:''}</div>
+      <span class="chip ${STATUS[v.status][1]}">${STATUS[v.status][0]}</span>${v.invoice?`<button class="iconbtn" data-inv="${v.invoice.id}" aria-label="View receipt">${I('receipt')}</button>`:''}${v.status==='with_doctor'?`<button class="btn sm pri" data-co="${v.id}">Checkout</button>`:''}</div>`).join('')}</div>` : `<div class="card flat empty">No visits yet.</div>`;
+  }
+  if(tab==='activity'){
+    body = `<p class="note small" style="margin-bottom:10px">Every time someone opens or changes this file, it is recorded here.</p><div class="list">${D.activity.map(l=>`<div class="li"><span class="tile">${I('log')}</span><div class="grow"><div class="t">${esc(l.action)}${l.detail?' · <span class="light">'+esc(l.detail)+'</span>':''}</div><div class="s">${esc(l.who)} · ${dl(l.at)}, ${tl(l.at)}</div></div></div>`).join('')}</div>`;
+  }
+  shell('patients', `
+    <button class="btn sm ghost noprint" style="padding:0;margin-bottom:10px" data-go="patients">${I('back')} Patients</button>
+    <div class="row" style="align-items:center;gap:16px;flex-wrap:wrap"><span class="av lg">${esc(initials(f.full_name))}</span><div class="grow"><h1 style="font-size:26px">${esc(f.full_name)}</h1>
+      <p class="note">${esc(f.file_no)} · ${f.dob?dobFmt(f.dob)+' ('+age(f.dob)+' yrs)':''}${f.phone?' · '+esc(f.phone):''}</p>
+      <div class="tags">${f.allergies&&!/^\s*(none|no|n\/?a|nil)\s*$/i.test(f.allergies)?`<span class="chip red">${I('alert')} Allergy: ${esc(f.allergies.slice(0,40))}</span>`:''}${pend?'<span class="chip amber">Form to review</span>':''}${f.legacy_no?`<span class="chip grey">Old file ${esc(f.legacy_no)}</span>`:''}</div></div>
+      <div class="row noprint fileacts" style="flex-wrap:wrap"><button class="btn sm pri" data-new="bookfile">${I('cal')} Book</button>${f.phone?`<a class="btn sm" href="https://wa.me/${waNum(f.phone)}" target="_blank" rel="noopener">${I('wa')} WhatsApp</a>`:''}</div></div>
+    ${D.match?`<div class="banner">${I('merge')}<div class="grow"><b>Possible match: ${esc(D.match.full_name)}, ${esc(D.match.file_no)}</b><br>Same name and birthday${D.match.phone?', different phone ('+esc(D.match.phone)+')':''}. Is this the same person?
+      <div class="row" style="margin-top:10px"><button class="btn sm dark" data-match="1">Yes, merge files</button><button class="btn sm" data-match="0">No, different person</button></div></div></div>`:''}
+    <div class="tabs noprint">${tabs.map(([k,l])=>`<button data-ftab="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>
+    ${body}`);
+}
+document.addEventListener('click', async e => {
+  const t=e.target.closest('button'); if(!t || !location.hash.startsWith('#app')) return;
+  if(t.dataset.ftab){ UI.ftab=t.dataset.ftab; return pFile(UI.D.file.id); }
+  if(t.hasAttribute('data-fsave')){ const p={}; $$('[data-fp]').forEach(el=>p[el.dataset.fp]=el.value.trim()); busy(t,true); try{ await rpc('update_file',{p_file:UI.D.file.id,p}); toast('Saved.'); pFile(UI.D.file.id); }catch(x){ toast(x.message); busy(t,false); } }
+  if(t.dataset.rev){ busy(t,true); try{ await rpc('review_form',{p_id:t.dataset.rev}); toast('Marked reviewed.'); pFile(UI.D.file.id); }catch(x){ toast(x.message); busy(t,false); } }
+  if(t.dataset.match){ busy(t,true); try{ const id=await rpc('confirm_match',{p_file:UI.D.file.id,p_same:t.dataset.match==='1'}); toast(t.dataset.match==='1'?'Files merged.':'Marked as a different person.'); location.hash='#app/file/'+id; }catch(x){ toast(x.message); busy(t,false); } }
+});
+
+/* ---------- dashboard ---------- */
+async function pDashboard(){
+  UI.dr = UI.dr || 'week';
+  const d=today(), from = UI.dr==='today'?d : UI.dr==='week'? addDays(d,-6) : addDays(d,-29), to=addDays(d,1);
+  shell('dashboard', spin(), {top:pageTop('Dashboard')});
+  const D = await rpc('dashboard',{p_clinic:S.clinic.id,p_from:dayStart(from),p_to:dayStart(to)});
+  const mx = Math.max(1,...D.by_day.map(x=>+x.revenue));
+  const showRate = D.appointments? Math.round(100*D.no_show/Math.max(1,D.appointments)) : 0;
+  shell('dashboard', `
+    <div class="seg">${[['today','Today'],['week','7 days'],['month','30 days']].map(([k,l])=>`<button data-dr="${k}" aria-pressed="${UI.dr===k}">${l}</button>`).join('')}</div>
+    <div class="stats" style="margin-top:16px">
+      ${[['receipt','Collected',money(D.revenue)],['cal','Appointments',D.appointments],['users','New patients',D.new_patients],['alert','No-shows',D.no_show+(D.appointments?` <span class="note small">(${showRate}%)</span>`:'')]].map(([i,l,v])=>`<div class="stat"><div class="tile">${I(i)}</div><div class="lb">${l}</div><div class="v">${v}</div></div>`).join('')}
+    </div>
+    ${UI.dr!=='today'?`<div class="card" style="margin-top:14px"><div class="row between"><h3>Money collected by day</h3><span class="note small">Billed ${money(D.billed)}</span></div>
+      <div class="bars">${D.by_day.map(x=>`<div class="b"><i class="${+x.revenue?'':'z'}" style="height:${Math.max(2,(+x.revenue/mx)*100)}%" title="${money(x.revenue)}"></i><span>${UI.dr==='week'?fmt(x.day+'T12:00:00-05:00',{weekday:'narrow'}):(+x.day.slice(8)%5===1?+x.day.slice(8):'')}</span></div>`).join('')}</div></div>`:''}
+    <div class="grid2" style="margin-top:14px">
+      <div class="card flat"><h3>Booked online</h3><p class="v" style="font-size:24px;font-weight:700;margin-top:6px">${D.online}</p><p class="note small">Bookings that came through your link or QR code.</p></div>
+      <div class="card flat"><h3>Forms waiting</h3><p class="v" style="font-size:24px;font-weight:700;margin-top:6px">${D.pending_forms}</p><p class="note small">Signed forms a doctor has not marked reviewed.</p></div>
+    </div>
+    ${D.email_pending?`<div class="banner">${I('mail')}<div><b>${D.email_pending} email${D.email_pending===1?'':'s'} waiting to send.</b> Email sending is not switched on yet. Use the WhatsApp remind button on each booking until it is.</div></div>`:''}
+  `, {top:pageTop('Dashboard')});
+}
+
+/* ---------- more ---------- */
+function pMore(){
+  shell('more', `<div class="hello"><h1>More</h1><p class="note">${esc(S.clinic.name)} · ${ROLE[S.role]}</p></div>
+  <div class="list">
+   ${[['forms','form','Forms','Your intake form templates'],['team','users','Team','Staff, roles and invite codes'],['settings','settings','Settings','Clinic details, hours, prices, link and QR'],['settings/security','shield','2-step sign-in','Protect your account with a code']].concat(isMgr()?[['activity','log','Access log','Who opened which file, and when']]:[]).map(([k,i,t,s])=>`<button class="li" data-go="${k}"><span class="tile">${I(i)}</span><div class="grow"><div class="t">${t}</div><div class="s">${s}</div></div>${I('chev')}</button>`).join('')}
+   ${S.clinics.length>1?`<button class="li" data-go="switch"><span class="tile">${I('folder')}</span><div class="grow"><div class="t">Switch clinic</div></div>${I('chev')}</button>`:''}
+   <button class="li" data-go="signout"><span class="tile">${I('logout')}</span><div class="grow"><div class="t">Sign out</div></div></button>
+  </div>${FOOT()}`);
+}
+
+/* ---------- forms ---------- */
+function pForms(){
+  const ro = !isMgr();
+  shell('forms', `${ro?'<p class="note">Only managers can edit forms.</p>':''}
+   <div class="list">${S.templates.map(t=>`<button class="li" data-tpl="${t.id}"><span class="tile">${I('form')}</span><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${t.fields.length} questions · used for ${S.types.filter(v=>v.template_id===t.id).map(v=>esc(v.name)).join(', ')||'no visit type yet'}</div></div>${I('chev')}</button>`).join('')}</div>
+   ${!ro?`<button class="btn" style="margin-top:14px" data-tplnew>${I('plus')} New form</button>`:''}
+   <p class="note small" style="margin-top:14px">Questions marked "fills from profile" are filled in for returning patients automatically.</p>`, {top:pageTop('Forms')});
+}
+function tplEditor(id){
+  const t = id ? JSON.parse(JSON.stringify(S.templates.find(x=>x.id===id))) : {name:'New form',kind:'new',fields:[{key:'reason',label:'What brings you in today?',type:'textarea',required:true}]};
+  UI.tpl=t; const ro=!isMgr();
+  const draw = () => { const s=$('.sheet'); s.querySelector('#tf').innerHTML = t.fields.map((f,i)=>`<div class="card flat" style="margin-top:10px;padding:14px"><div class="row"><input data-tf="${i}" data-k="label" value="${esc(f.label)}" ${ro?'disabled':''} aria-label="Question"><button class="iconbtn" data-tfdel="${i}" ${ro?'disabled':''} aria-label="Remove">${I('trash')}</button></div>
+     <div class="row" style="margin-top:8px;flex-wrap:wrap"><select data-tf="${i}" data-k="type" style="width:auto" ${ro?'disabled':''}>${[['text','Short answer'],['textarea','Long answer'],['yesno','Yes or no'],['choice','Pick one'],['date','Date'],['number','Number']].map(([k,l])=>`<option value="${k}" ${f.type===k?'selected':''}>${l}</option>`).join('')}</select>
+     <label class="row small" style="margin:0;gap:6px"><input type="checkbox" data-tf="${i}" data-k="required" ${f.required?'checked':''} ${ro?'disabled':''} style="width:18px;height:18px">Required</label>${f.profile?'<span class="chip">Fills from profile</span>':''}</div>
+     ${f.type==='choice'?`<input data-tf="${i}" data-k="options" value="${esc((f.options||[]).join(', '))}" placeholder="Options, separated by commas" style="margin-top:8px" ${ro?'disabled':''}>`:''}</div>`).join(''); };
+  sheet(`${sheetHead(ro?'Form':'Edit form')}<label for="tn">Form name</label><input id="tn" value="${esc(t.name)}" ${ro?'disabled':''}><div id="tf"></div>
+   ${ro?'':`<button class="btn sm ghost" style="padding:0;margin-top:12px" id="tfadd">${I('plus')} Add question</button><button class="btn pri wide" style="margin-top:18px" id="tfsave">Save form</button>`}`,{nofocus:true});
+  draw();
+  const s=$('.sheet');
+  s.addEventListener('input', e => { const el=e.target; if(el.id==='tn') t.name=el.value; if(el.dataset.tf){ const f=t.fields[+el.dataset.tf]; const k=el.dataset.k; f[k] = k==='required'?el.checked : k==='options'? el.value.split(',').map(x=>x.trim()).filter(Boolean) : el.value; if(k==='type') draw(); } });
+  s.addEventListener('change', e => { const el=e.target; if(el.dataset.tf && (el.dataset.k==='type'||el.dataset.k==='required')){ t.fields[+el.dataset.tf][el.dataset.k] = el.dataset.k==='required'?el.checked:el.value; draw(); } });
+  s.addEventListener('click', async e => { const b=e.target.closest('button'); if(!b) return;
+    if(b.id==='tfadd'){ t.fields.push({key:'q'+Date.now().toString(36),label:'',type:'text',required:false}); draw(); }
+    if(b.dataset.tfdel){ t.fields.splice(+b.dataset.tfdel,1); draw(); }
+    if(b.id==='tfsave'){
+      if(!t.name.trim()) return toast('Give the form a name.'); if(t.fields.some(f=>!f.label.trim())) return toast('Fill in every question or remove it.');
+      busy(b,true);
+      try{ if(t.id) await q(sb.from('templates').update({name:t.name,fields:t.fields}).eq('id',t.id)); else await q(sb.from('templates').insert({clinic_id:S.clinic.id,name:t.name,kind:'custom',fields:t.fields}));
+        await loadClinic(); closeSheet(); toast('Form saved.'); pForms(); }catch(x){ toast(x.message); busy(b,false); } }
+  });
+}
+
+/* ---------- team ---------- */
+function pTeam(){
+  shell('team', `<div class="list">${S.members.map(m=>`<div class="li"><span class="av">${esc(initials(m.name))}</span><div class="grow"><div class="t">${esc(m.name)}${m.user_id===S.session.user.id?' <span class="light">(you)</span>':''}</div><div class="s">${ROLE[m.role]}${m.active?'':' · Removed'}</div></div>
+     ${isMgr()&&m.user_id!==S.session.user.id&&m.active?`<select data-mrole="${m.user_id}" style="width:auto">${Object.entries(ROLE).map(([k,l])=>`<option value="${k}" ${m.role===k?'selected':''}>${l}</option>`).join('')}</select><button class="iconbtn" data-mdel="${m.user_id}" aria-label="Remove">${I('trash')}</button>`:''}</div>`).join('')}</div>
+   ${isMgr()?`<div class="card" style="margin-top:16px"><h3>Invite staff</h3><p class="note" style="margin-top:4px">Each person gets their own login. Receptionists see bookings and contact details. Only doctors and managers can read form answers.</p>
+     <div class="row" style="margin-top:12px;flex-wrap:wrap"><select id="ir" style="width:auto">${Object.entries(ROLE).map(([k,l])=>`<option value="${k}" ${k==='receptionist'?'selected':''}>${l}</option>`).join('')}</select><button class="btn pri" data-invite>Create invite code</button></div><div id="icode"></div></div>`:''}
+   <div class="sh"><h2>Doctors patients can book</h2></div>
+   <div class="list">${S.providers.map(p=>`<div class="li"><span class="av">${esc(initials(p.name))}</span><div class="grow"><div class="t">${esc(p.name)}</div><div class="s">${esc(p.title||'')}${p.active?'':' · Hidden from booking'}</div></div>${isMgr()?`<button class="btn sm" data-pvt="${p.id}">${p.active?'Hide':'Show'}</button>`:''}</div>`).join('')}</div>
+   ${isMgr()?`<button class="btn" style="margin-top:12px" data-pvadd>${I('plus')} Add a doctor without a login</button>`:''}`, {top:pageTop('Team')});
+}
+document.addEventListener('click', async e => {
+  const t=e.target.closest('button'); if(!t||!location.hash.startsWith('#app')) return;
+  if(t.hasAttribute('data-invite')){ busy(t,true); try{ const code=await rpc('create_invite',{p_clinic:S.clinic.id,p_role:$('#ir').value}); $('#icode').innerHTML=`<div class="banner green">${I('key')}<div>Invite code <b style="font-size:20px;letter-spacing:.12em">${code}</b><br>Valid for 7 days, one person. They create an account at ${esc(location.origin)}/#app and enter this code.</div></div>`; }catch(x){ toast(x.message); } busy(t,false); }
+  if(t.dataset.mdel){ if(!confirm('Remove this person from the clinic? They lose access straight away.')) return; try{ await rpc('set_member',{p_clinic:S.clinic.id,p_user:t.dataset.mdel,p_role:null,p_active:false}); await loadClinic(); pTeam(); toast('Removed.'); }catch(x){ toast(x.message); } }
+  if(t.dataset.pvt){ const p=S.providers.find(x=>x.id===t.dataset.pvt); try{ await q(sb.from('providers').update({active:!p.active}).eq('id',p.id)); await loadClinic(); pTeam(); }catch(x){ toast(x.message); } }
+  if(t.hasAttribute('data-pvadd')){ const s=sheet(`${sheetHead('Add a doctor')}<label for="pv-n">Name</label><input id="pv-n" placeholder="Dr Kevin Grant"><label for="pv-t">Title</label><input id="pv-t" placeholder="Paediatrician"><button class="btn pri wide" style="margin-top:16px" id="pv-go">Add doctor</button>`);
+    s.querySelector('#pv-go').onclick=async ev=>{ const n=s.querySelector('#pv-n').value.trim(); if(n.length<2) return toast('Enter a name.'); busy(ev.currentTarget,true); try{ await q(sb.from('providers').insert({clinic_id:S.clinic.id,name:n,title:s.querySelector('#pv-t').value.trim()||null,sort:S.providers.length})); await loadClinic(); closeSheet(); pTeam(); }catch(x){ toast(x.message); busy(ev.currentTarget,false); } }; }
+});
+document.addEventListener('change', async e => { if(e.target.dataset.mrole){ try{ await rpc('set_member',{p_clinic:S.clinic.id,p_user:e.target.dataset.mrole,p_role:e.target.value,p_active:true}); await loadClinic(); toast('Role updated.'); }catch(x){ toast(x.message); pTeam(); } } });
+
+/* ---------- settings ---------- */
+function pSettings(sub){
+  const c=S.clinic, ro=!isMgr(), link=`${location.origin}/#c/${c.slug}`;
+  const W=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  if(sub==='security') return pSecurity();
+  const daysLeft = Math.ceil((new Date(c.trial_ends)-Date.now())/864e5);
+  shell('settings', `
+   <div class="card" id="link"><div class="row between"><h3>Booking link and QR poster</h3><span class="chip">${I('link')} Live</span></div>
+     <p class="note" style="margin-top:4px">Put this link in your WhatsApp status and Instagram bio. Print the poster for the front desk.</p>
+     <div class="row" style="margin-top:12px"><input readonly value="${esc(link)}" id="lk"><button class="btn" data-copy>Copy</button></div>
+     <div class="row" style="margin-top:12px;flex-wrap:wrap"><a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener">${I('chev')} Open booking page</a><button class="btn sm" data-poster>${I('qr')} Print QR poster</button></div></div>
+   <div class="card" style="margin-top:14px"><h3>Clinic details</h3>
+     <div class="grid2">${[['name','Clinic name'],['phone','Phone'],['email','Email'],['address','Address'],['parish','Parish']].map(([k,l])=>`<div><label for="cs-${k}">${l}</label><input id="cs-${k}" data-cs="${k}" value="${esc(c[k]||'')}" ${ro?'disabled':''}></div>`).join('')}
+     <div><label for="cs-rh">Email reminder, hours before visit</label><input id="cs-rh" data-cs="reminder_hours" type="number" min="2" max="72" value="${c.reminder_hours}" ${ro?'disabled':''}></div></div>
+     <label for="cs-about">About the clinic <span class="optl">(shown on your booking page)</span></label><textarea id="cs-about" data-cs="about" ${ro?'disabled':''}>${esc(c.about||'')}</textarea>
+     ${ro?'':'<button class="btn pri" style="margin-top:14px" data-csave>Save details</button>'}</div>
+   <div class="card" style="margin-top:14px"><h3>Opening hours</h3>
+     ${S.hours.map(h=>`<div class="row" style="margin-top:10px;flex-wrap:wrap"><b style="width:100px">${W[h.weekday]}</b><label class="row small" style="margin:0;gap:6px"><input type="checkbox" data-hc="${h.weekday}" ${h.closed?'':'checked'} ${ro?'disabled':''} style="width:18px;height:18px">Open</label>
+       <input type="time" data-ho="${h.weekday}" value="${h.opens.slice(0,5)}" style="width:auto" ${ro||h.closed?'disabled':''}><span class="note">to</span><input type="time" data-hcl="${h.weekday}" value="${h.closes.slice(0,5)}" style="width:auto" ${ro||h.closed?'disabled':''}></div>`).join('')}
+     ${ro?'':'<button class="btn pri" style="margin-top:14px" data-hsave>Save hours</button>'}</div>
+   <div class="card" style="margin-top:14px"><h3>Visit types and prices</h3><p class="note" style="margin-top:4px">The price fills in automatically at checkout. You can change it per patient.</p>
+     ${S.types.map(v=>`<div class="vtrow">
+       <input data-vt="${v.id}" data-k="name" value="${esc(v.name)}" ${ro?'disabled':''} aria-label="Name"><input data-vt="${v.id}" data-k="duration_min" type="number" value="${v.duration_min}" ${ro?'disabled':''} aria-label="Minutes"><input data-vt="${v.id}" data-k="price_jmd" inputmode="decimal" value="${+v.price_jmd}" ${ro?'disabled':''} aria-label="Price">
+       <select data-vt="${v.id}" data-k="template_id" ${ro?'disabled':''} aria-label="Form"><option value="">No form</option>${S.templates.map(t=>`<option value="${t.id}" ${v.template_id===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>
+       <label class="row small" style="margin:0;gap:6px"><input type="checkbox" data-vt="${v.id}" data-k="active" ${v.active?'checked':''} ${ro?'disabled':''} style="width:18px;height:18px">On</label></div>`).join('')}
+     <p class="note small" style="margin-top:6px">Name · minutes · price (J$) · form</p>
+     ${ro?'':`<div class="row" style="margin-top:14px"><button class="btn pri" data-vsave>Save visit types</button><button class="btn" data-vadd>${I('plus')} Add visit type</button></div>`}</div>
+   <div class="card" style="margin-top:14px"><h3>Plan</h3><p class="note" style="margin-top:4px">${c.plan==='trial'?(daysLeft>0?`Free trial · ${daysLeft} days left`:'Free trial ended'):c.plan==='active'?'Subscribed':'Not active'}. ${esc(BRAND.name)} Clinic is J$12,000 a month per clinic, with unlimited patients and staff.</p>
+     ${BRAND.supportWhatsApp?`<a class="btn pri" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/${BRAND.supportWhatsApp}?text=${encodeURIComponent('Hi, I want to subscribe '+c.name+' ('+c.slug+') to '+BRAND.name)}">Subscribe</a>`:'<p class="note small" style="margin-top:8px">To subscribe, contact the '+esc(BRAND.name)+' team.</p>'}</div>
+   ${isMgr()?`<div class="card" style="margin-top:14px"><h3>Patient contact list</h3><p class="note" style="margin-top:4px">Download patients who agreed to receive updates and offers. This download is recorded in the access log.</p><button class="btn" style="margin-top:12px" data-export>${I('download')} Download contact list</button></div>`:''}
+   <div class="list" style="margin-top:14px"><button class="li" data-go="settings/security"><span class="tile">${I('shield')}</span><div class="grow"><div class="t">2-step sign-in</div><div class="s">Require a code from your phone when you sign in</div></div>${I('chev')}</button>
+   <a class="li" href="#privacy"><span class="tile">${I('shield')}</span><div class="grow"><div class="t">Privacy notice</div><div class="s">What patients are told about their data</div></div>${I('chev')}</a></div>
+  `, {top:pageTop('Settings')});
+  if(sub==='link') setTimeout(()=>$('#link')?.scrollIntoView({behavior:'smooth'}),50);
+}
+document.addEventListener('change', e => { const el=e.target; if(el.dataset.hc!=null){ const d=el.dataset.hc; $(`[data-ho="${d}"]`).disabled=!el.checked; $(`[data-hcl="${d}"]`).disabled=!el.checked; } });
+document.addEventListener('click', async e => {
+  const t=e.target.closest('button'); if(!t||!location.hash.startsWith('#app')) return;
+  if(t.hasAttribute('data-copy')){ try{ await navigator.clipboard.writeText($('#lk').value); toast('Link copied.'); }catch(x){ $('#lk').select(); } }
+  if(t.hasAttribute('data-csave')){ const p={}; $$('[data-cs]').forEach(el=>p[el.dataset.cs]= el.dataset.cs==='reminder_hours'?Math.min(72,Math.max(2,+el.value||24)) : (el.value.trim()||null)); if(!p.name) return toast('Enter the clinic name.'); busy(t,true); try{ await q(sb.from('clinics').update(p).eq('id',S.clinic.id)); await loadClinic(); toast('Saved.'); }catch(x){ toast(x.message); } busy(t,false); }
+  if(t.hasAttribute('data-hsave')){ busy(t,true); try{ for(const h of S.hours){ const open=$(`[data-hc="${h.weekday}"]`).checked, o=$(`[data-ho="${h.weekday}"]`).value, c=$(`[data-hcl="${h.weekday}"]`).value; if(open && o>=c) throw new Error('Closing time must be after opening time.'); await q(sb.from('hours').update({closed:!open,opens:o,closes:c}).eq('clinic_id',S.clinic.id).eq('weekday',h.weekday)); } await loadClinic(); toast('Hours saved.'); }catch(x){ toast(x.message); } busy(t,false); }
+  if(t.hasAttribute('data-vsave')){ busy(t,true); try{ for(const v of S.types){ const g=k=>$(`[data-vt="${v.id}"][data-k="${k}"]`); const row={name:g('name').value.trim(),duration_min:+g('duration_min').value,price_jmd:+g('price_jmd').value||0,template_id:g('template_id').value||null,active:g('active').checked}; if(!row.name) throw new Error('Every visit type needs a name.'); if(row.duration_min<5||row.duration_min>240) throw new Error('Visit length must be 5 to 240 minutes.'); await q(sb.from('visit_types').update(row).eq('id',v.id)); } await loadClinic(); toast('Visit types saved.'); pSettings(); }catch(x){ toast(x.message); busy(t,false); } }
+  if(t.hasAttribute('data-vadd')){ try{ await q(sb.from('visit_types').insert({clinic_id:S.clinic.id,name:'New visit type',duration_min:20,price_jmd:5000,sort:S.types.length+1,template_id:S.templates[0]?.id||null})); await loadClinic(); pSettings(); }catch(x){ toast(x.message); } }
+  if(t.hasAttribute('data-export')){ busy(t,true); try{ const r=await rpc('export_contacts',{p_clinic:S.clinic.id}); if(!r.length){ toast('No patients have agreed to updates yet.'); } else { const csv='Name,Email,Phone,File\n'+r.map(x=>[x.name,x.email,x.phone||'',x.file_no].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='contacts.csv'; a.click(); } }catch(x){ toast(x.message); } busy(t,false); }
+  if(t.hasAttribute('data-poster')) poster();
+});
+function poster(){
+  const c=S.clinic, link=`${location.origin}/#c/${c.slug}`;
+  let svg=''; try{ const qr=qrcode(0,'M'); qr.addData(link); qr.make(); svg=qr.createSvgTag({cellSize:8,margin:2,scalable:true}); }catch(e){ svg='<p>QR unavailable</p>'; }
+  const w=window.open('','_blank'); if(!w) return toast('Allow pop-ups to print the poster.');
+  w.document.write(`<!doctype html><title>${esc(c.name)} poster</title><style>body{font-family:Arial,sans-serif;text-align:center;padding:40px;color:#0F1A16}h1{font-size:44px;margin:10px 0}p{font-size:22px;color:#33413B}.q{width:360px;height:360px;margin:30px auto}.q svg{width:100%;height:100%}.s{font-size:16px;color:#6B7C75;margin-top:30px}</style>
+   <p style="color:#0B7A55;font-weight:bold;letter-spacing:.06em">SKIP THE CLIPBOARD</p><h1>${esc(c.name)}</h1><p>Scan to book your visit and fill in your forms on your phone.</p><div class="q">${svg}</div><p class="s">${esc(link)}</p><script>setTimeout(()=>print(),300)<\/script>`);
+  w.document.close();
+}
+async function pSecurity(){
+  shell('settings', spin(), {top:pageTop('2-step sign-in')});
+  const { data } = await sb.auth.mfa.listFactors(); const f=(data?.totp||[]).find(x=>x.status==='verified');
+  shell('settings', `<button class="btn sm ghost" style="padding:0;margin-bottom:10px" data-go="settings">${I('back')} Settings</button>
+   <div class="card"><div class="row"><span class="tile">${I('shield')}</span><div class="grow"><h3>${f?'2-step sign-in is on':'Protect patient files with a code'}</h3><p class="note">${f?'You will be asked for a code from your authenticator app when you sign in.':'Recommended for everyone with access to patient files. You will need an authenticator app such as Google Authenticator or Microsoft Authenticator.'}</p></div></div>
+   ${f?`<button class="btn danger" style="margin-top:14px" data-mfaoff="${f.id}">Turn off</button>`:`<button class="btn pri" style="margin-top:14px" data-mfaon>Turn on 2-step sign-in</button>`}<div id="mfa-box"></div></div>`, {top:pageTop('2-step sign-in')});
+}
+document.addEventListener('click', async e => {
+  const t=e.target.closest('button'); if(!t) return;
+  if(t.hasAttribute('data-mfaon')){ busy(t,true); try{
+      const { data:old } = await sb.auth.mfa.listFactors(); for(const x of (old?.totp||[]).filter(x=>x.status!=='verified')) await sb.auth.mfa.unenroll({factorId:x.id});
+      const r=await q(sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Docket '+Date.now()}));
+      $('#mfa-box').innerHTML=`<ol class="note" style="margin-top:14px;padding-left:18px"><li>Open your authenticator app and scan this code.</li><li>Type the 6-digit code it shows.</li></ol><div class="qrbox" style="margin-top:10px"><img src="${r.totp.qr_code}" alt="QR code for your authenticator app"></div><p class="note small" style="margin-top:8px;word-break:break-all">Can't scan? Enter this key: ${esc(r.totp.secret)}</p><label for="mfa-v">Code</label><input id="mfa-v" inputmode="numeric" maxlength="6"><button class="btn pri" style="margin-top:12px" data-mfaverify="${r.id}">Confirm</button>`;
+      t.remove(); }catch(x){ toast(x.message); busy(t,false); } }
+  if(t.dataset.mfaverify){ busy(t,true); try{ const ch=await q(sb.auth.mfa.challenge({factorId:t.dataset.mfaverify})); await q(sb.auth.mfa.verify({factorId:t.dataset.mfaverify,challengeId:ch.id,code:$('#mfa-v').value.trim()})); toast('2-step sign-in is on.'); pSecurity(); }catch(x){ toast(x.message); busy(t,false); } }
+  if(t.dataset.mfaoff){ if(!confirm('Turn off 2-step sign-in? Your account will be easier to break into.')) return; try{ await q(sb.auth.mfa.unenroll({factorId:t.dataset.mfaoff})); toast('Turned off.'); pSecurity(); }catch(x){ toast(x.message); } }
+});
+
+/* ---------- access log ---------- */
+async function pActivity(){
+  shell('activity', spin(), {top:pageTop('Access log')});
+  const r = await rpc('clinic_activity',{p_clinic:S.clinic.id});
+  shell('activity', `<p class="note" style="margin-bottom:12px">The last 200 actions at your clinic. Keep this for your Data Protection Act records.</p>
+   <div class="list">${r.map(l=>`<div class="li"><span class="tile">${I('log')}</span><div class="grow"><div class="t">${esc(l.action)}${l.patient?' · '+esc(l.patient)+' <span class="light">'+esc(l.file_no)+'</span>':''}</div><div class="s">${esc(l.who)} · ${dl(l.at)}, ${tl(l.at)}${l.detail?' · '+esc(l.detail):''}</div></div></div>`).join('')||'<div class="empty">Nothing yet.</div>'}</div>`, {top:pageTop('Access log')});
+}
+
+/* ---------- shared clicks ---------- */
+document.addEventListener('click', async e => {
+  if(!location.hash.startsWith('#app')) return;
+  const t=e.target.closest('[data-go],[data-file],[data-st],[data-co],[data-new],[data-ttab],[data-cview],[data-cnav],[data-cprov],[data-pf],[data-dr],[data-inv],[data-tpl],[data-tplnew]'); if(!t) return;
+  const d=t.dataset;
+  if(d.go){ if(d.go==='signout'){ await sb.auth.signOut(); S.clinics=[]; location.hash=''; return; }
+    if(d.go==='switch'){ const s=sheet(`${sheetHead('Switch clinic')}<div class="list">${S.clinics.map(c=>`<button class="li" data-sw="${c.id}"><div class="grow"><div class="t">${esc(c.name)}</div><div class="s">${ROLE[c.role]}</div></div>${c.id===S.clinic.id?I('check'):''}</button>`).join('')}</div>`); s.onclick=async ev=>{const b=ev.target.closest('[data-sw]'); if(!b) return; LS.set('docket.clinic',b.dataset.sw); closeSheet(); await loadClinic(); route();}; return; }
+    if(d.go.startsWith('patients?')){ UI.pf=new URLSearchParams(d.go.split('?')[1]).get('f'); location.hash='#app/patients'; return; }
+    location.hash='#app/'+d.go; return; }
+  if(d.file){ UI.ftab='profile'; location.hash='#app/file/'+d.file; return; }
+  if(d.st){ t.disabled=true; try{ await rpc('set_status',{p_appt:d.id,p_status:d.st}); toast({arrived:'Marked arrived.',with_doctor:'Sent in to the doctor.',no_show:'Marked no-show.',cancelled:'Cancelled.'}[d.st]); route(); }catch(x){ toast(x.message); t.disabled=false; } return; }
+  if(d.co){ return checkoutSheet(d.co); }
+  if(d.new){ if(d.new==='bookfile') return bookSheet('book',{id:UI.D.file.id,full_name:UI.D.file.full_name,file_no:UI.D.file.file_no,phone:UI.D.file.phone}); return bookSheet(d.new); }
+  if(d.ttab){ UI.ttab=d.ttab; return pToday(); }
+  if(d.cview){ UI.cview=d.cview; return pCalendar(); }
+  if(d.cnav!=null){ const n=+d.cnav; UI.cday = n===0?today():addDays(UI.cday, n*(UI.cview==='week'?7:1)); return pCalendar(); }
+  if(d.cprov!=null){ UI.cprov=d.cprov; return pCalendar(); }
+  if(d.pf){ UI.pf=d.pf; UI.pqFocus=0; if(location.hash!=='#app/patients') location.hash='#app/patients'; else pPatients(); return; }
+  if(d.dr){ UI.dr=d.dr; return pDashboard(); }
+  if(d.inv){ closeSheet(); location.hash='#app/invoice/'+d.inv; return; }
+  if(d.tpl){ return tplEditor(d.tpl); }
+  if(t.hasAttribute('data-tplnew')) return tplEditor(null);
+});
+
+async function staffRoute(h){
+  if(!S.session) return staffAuth('in');
+  if(!S.clinic){ try{ await loadClinic(); }catch(e){ if(/MFA|code/.test(e.message)) return; toast(e.message); } }
+  if(!S.clinic) return onboarding();
+  const [, page, arg] = h.split('/');
+  try{
+    if(!page || page==='today') return await pToday();
+    if(page==='calendar') return await pCalendar();
+    if(page==='patients') return await pPatients();
+    if(page==='file') return await pFile(arg);
+    if(page==='invoice') return await invoiceView(arg);
+    if(page==='dashboard') return await pDashboard();
+    if(page==='more') return pMore();
+    if(page==='forms') return pForms();
+    if(page==='team') return pTeam();
+    if(page==='settings') return await pSettings(arg);
+    if(page==='activity') return await pActivity();
+    return await pToday();
+  }catch(e){ shell(page||'today', `<div class="card flat empty"><div class="tile">${I('alert')}</div>${esc(e.message)}<div style="margin-top:12px"><button class="btn sm" onclick="route()">Try again</button></div></div>`); }
+}
+
+/* ============ Router ============ */
+async function route(){
+  closeSheet();
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/,''));
+  window.scrollTo(0,0);
+  if(h==='privacy'||h==='terms') return legal(h);
+  if(h.startsWith('c/')) return clinicPage(h.slice(2).split('/')[0]);
+  if(h.startsWith('v/')){ const [,tok,flag]=h.split('/'); return visitPage(tok, flag==='new'); }
+  if(h==='me') return mePage();
+  if(h.startsWith('app')) return staffRoute(h);
+  if(S.session && S.clinics.length) { location.hash='#app/today'; return; }
+  return landing();
+}
+window.addEventListener('hashchange', route);
+(async function boot(){
+  try{ const { data } = await sb.auth.getSession(); S.session = data.session; }catch(e){}
+  if(S.session){ try{ S.clinics = await rpc('my_clinics'); }catch(e){} }
+  sb.auth.onAuthStateChange((ev, session) => {
+    const was = !!S.session; S.session = session;
+    if(ev==='SIGNED_OUT'){ Object.assign(S,{clinics:[],clinic:null,role:null}); }
+    if(ev==='SIGNED_IN' && !was){ S.clinic=null; rpc('my_clinics').then(c=>{ S.clinics=c; route(); }).catch(()=>route()); }
+  });
+  route();
+})();
+
+</script>
+</body>
+</html>

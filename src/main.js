@@ -1,0 +1,24 @@
+/* ============ Router ============ */
+async function route(){
+  closeSheet();
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/,''));
+  window.scrollTo(0,0);
+  if(h==='privacy'||h==='terms') return legal(h);
+  if(h.startsWith('c/')) return clinicPage(h.slice(2).split('/')[0]);
+  if(h.startsWith('v/')){ const [,tok,flag]=h.split('/'); return visitPage(tok, flag==='new'); }
+  if(h==='me') return mePage();
+  if(h.startsWith('app')) return staffRoute(h);
+  if(S.session && S.clinics.length) { location.hash='#app/today'; return; }
+  return landing();
+}
+window.addEventListener('hashchange', route);
+(async function boot(){
+  try{ const { data } = await sb.auth.getSession(); S.session = data.session; }catch(e){}
+  if(S.session){ try{ S.clinics = await rpc('my_clinics'); }catch(e){} }
+  sb.auth.onAuthStateChange((ev, session) => {
+    const was = !!S.session; S.session = session;
+    if(ev==='SIGNED_OUT'){ Object.assign(S,{clinics:[],clinic:null,role:null}); }
+    if(ev==='SIGNED_IN' && !was){ S.clinic=null; rpc('my_clinics').then(c=>{ S.clinics=c; route(); }).catch(()=>route()); }
+  });
+  route();
+})();
