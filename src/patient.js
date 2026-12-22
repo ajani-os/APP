@@ -311,7 +311,7 @@ async function findPage(){
     <div class="row between" style="margin:16px 2px 10px"><span class="note">${list.length} doctor${list.length===1?'':'s'}${FIND.parish?' in '+esc(FIND.parish):''}</span>${todayN?`<span class="chip">${todayN} with times today</span>`:''}</div>
     ${FIND.view==='map'?`<div id="map"></div><p class="note small" style="margin-top:8px">Only clinics that have pinned their location show on the map.</p>`:
       list.length?`<div class="docs">${list.map(card).join('')}</div>`:`<div class="card empty"><div class="tile">${I('search')}</div>No doctors match yet. Try another area or clear the filters.<div style="margin-top:12px"><button class="btn sm" data-fclear>Clear filters</button></div></div>`}
-    <div class="card" style="margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="grow"><h3>Run a clinic?</h3><p class="note">List your doctors here and take bookings online. 30 days free.</p></div><a class="btn dark" href="#login?as=clinic">Get started</a></div>
+    <div class="card" style="margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="grow"><h3>Run a clinic?</h3><p class="note">List your doctors here and take bookings online. 7 days free.</p></div><a class="btn dark" href="#pricing">See plans</a></div>
     ${FOOT()}
   </div>${ptTabs('find')}`;
   if(FIND.view==='map') drawMap(list);

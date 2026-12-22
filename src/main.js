@@ -10,7 +10,8 @@ async function route(){
   if(h==='welcome') return welcomePage();
   if(h.startsWith('find')) return findPage();
   if(h.startsWith('d/')) return doctorPage(h.slice(2));
-  if(h.startsWith('login')) return loginChooser(new URLSearchParams(h.split('?')[1]||'').get('as'));
+  if(h==='pricing') return pPricing();
+  if(h.startsWith('login')){ const qs=new URLSearchParams(h.split('?')[1]||''); if(qs.get('tier')) LS.set('mds.tier',qs.get('tier')); if(qs.get('mode')==='up') return S.session?(location.hash='#app'):staffAuth('up'); return loginChooser(qs.get('as')); }
   if(h.startsWith('app')) return staffRoute(h);
   if(S.session && S.clinics.length) { location.hash='#app/today'; return; }
   return landing();

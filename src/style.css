@@ -508,3 +508,78 @@ table.inv tr.tot td{font-weight:600;border-bottom:0;padding-top:12px}
   .ibt{height:100%}
 }
 .ibt-h .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Plans and pricing ---------- */
+.toplink{font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none;padding:8px 12px;margin-right:4px;border-radius:999px}
+.toplink:hover{background:rgba(255,255,255,.6)}
+.pricing{max-width:1120px}
+.phero{text-align:center;max-width:640px;margin:18px auto 26px}
+.phero .disp{font-size:clamp(40px,7vw,64px);margin:16px 0 10px;line-height:1.02}
+.phero .note{font-size:16px;max-width:480px;margin:0 auto 18px}
+.seg.cyc{display:inline-flex;margin:0 auto}
+.seg.cyc .save{font-size:11px;font-weight:600;color:#0E8A62;background:rgba(14,138,98,.12);padding:2px 7px;border-radius:999px;margin-left:4px}
+.seg.cyc [aria-pressed=true] .save{background:rgba(255,255,255,.2);color:#C6F7A6}
+.pgrid{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:900px){.pgrid{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.pcard{position:relative;display:flex;flex-direction:column;padding:26px 24px;border-radius:28px;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--sh)}
+.pcard.pop{background:linear-gradient(160deg,#0F1F1A 0%,#0B2E22 60%,#0E5A3D 120%);color:#fff;border-color:transparent;box-shadow:0 24px 60px rgba(10,60,40,.35)}
+.pcard.pop .pblurb,.pcard.pop .psub,.pcard.pop .pprice span{color:rgba(255,255,255,.68)}
+.pcard.pop .plist svg{color:#7FE3B2}
+.pcard.cur{outline:2px solid #0E8A62;outline-offset:2px}
+.pbadge{position:absolute;top:18px;right:18px;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:linear-gradient(120deg,#B8F5A0,#6EE0A8);color:#063D2A}
+.pbadge.cur{background:#0E8A62;color:#fff}
+.pbadge+.pbadge{top:48px}
+.pcard h3{font-size:20px;margin:0}
+.pblurb{font-size:13.5px;color:var(--mute);margin:4px 0 18px;min-height:2.6em}
+.pprice{display:flex;align-items:baseline;gap:6px}
+.pprice b{font-size:38px;font-weight:600;letter-spacing:-.03em}
+.pprice span{color:var(--mute);font-size:14px}
+.psub{font-size:12.5px;color:var(--mute);margin:2px 0 18px}
+.pcard .btn.wide{margin-bottom:20px}
+.plist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.plist li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
+.plist svg{width:17px;height:17px;flex:none;color:#0E8A62;stroke-width:2.6;margin-top:1px}
+.plist.two{grid-template-columns:1fr}
+@media (min-width:700px){.plist.two{grid-template-columns:1fr 1fr}}
+.every{margin-top:18px}
+.every h3{margin-bottom:14px}
+.faq{display:grid;gap:10px}
+.faq details{padding:16px 18px}
+.faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:'+';font-size:20px;line-height:1;color:var(--mute)}
+.faq details[open] summary::after{content:'–'}
+.faq details p{margin-top:8px}
+.phead{border-radius:28px;padding:24px;color:#fff;background:linear-gradient(140deg,#0B7D55,#13A06C 60%,#4CC991);box-shadow:0 18px 40px rgba(12,138,94,.25)}
+.phead.trial{background:linear-gradient(140deg,#0F1F1A,#0B3A29 70%,#11714C)}
+.phead.warn{background:linear-gradient(140deg,#2A1715,#5A2219 70%,#9B3A26)}
+.phead .chip{background:rgba(255,255,255,.16);color:#fff}
+.phead h2{font-size:30px;margin:12px 0 4px;letter-spacing:-.02em}
+.phead p{color:rgba(255,255,255,.8);max-width:560px}
+.pgrid.in .pcard{padding:22px 20px}
+.pgrid.in .pprice b{font-size:30px}
+.meter{margin-top:14px}
+.meter span{font-size:14px;color:var(--ink-2)}
+.meter .bar{height:8px;border-radius:999px;background:rgba(13,20,18,.07);margin-top:7px;overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:999px;background:var(--grad)}
+.meter .bar i.full{background:#C2412D}
+.lockcard{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:linear-gradient(120deg,rgba(255,255,255,.75),rgba(255,255,255,.5));border:1px dashed rgba(14,138,98,.4)}
+.lockcard>svg{width:22px;height:22px;flex:none;color:#0E8A62}
+.lockcard .s{font-size:13px;color:var(--mute);margin-top:2px}
+.banner.tb{text-decoration:none;color:inherit;align-items:center}
+.banner.tb .btn{flex:none}
+.trialpill{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:8px 14px;border-radius:999px;background:rgba(14,138,98,.1);color:var(--em-ink);font-size:13.5px;font-weight:500;text-decoration:none}
+.trialpill svg{width:15px;height:15px}
+.trialpill span{color:var(--mute);font-weight:400;margin-left:4px;text-decoration:underline}
+.paysum{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid var(--glass-b)}
+.paysum b{font-size:26px;letter-spacing:-.02em}
+.paysum .s{font-size:13px;color:var(--mute)}
+.paysum .seg.cyc button{padding:7px 12px;font-size:13px}
+.bankbox{margin-top:14px;padding:6px 16px;border-radius:18px;background:#fff;border:1px solid var(--glass-b)}
+.bankbox .row{padding:10px 0;border-top:1px solid var(--line);gap:10px;align-items:center}
+.bankbox .row:first-child{border-top:0}
+.bankbox span{color:var(--mute);font-size:13.5px}
+.bankbox b{margin-left:auto;font-weight:600;font-size:14.5px}
+.iconbtn.sm{width:32px;height:32px}.iconbtn.sm svg{width:15px;height:15px}
+.adm{margin-bottom:12px}
+.adm h3{margin:0}
+body.paywall .tabbar{display:none}

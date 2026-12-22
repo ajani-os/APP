@@ -149,7 +149,7 @@ async function landing(){
   app.innerHTML = spin();
   try{ [meta, docs] = await Promise.all([rpc('directory_meta'), rpc('directory',{p_parish:null,p_specialty:null,p_q:null})]); }catch(e){}
   const faces = docs.slice(0,4).map(d=>AV(d.name)).join('');
-  app.innerHTML = `<div class="top clear"><a class="brand" href="#">${LOCKUP}</a><span class="grow"></span>${acctBtn()}</div>
+  app.innerHTML = `<div class="top clear"><a class="brand" href="#">${LOCKUP}</a><span class="grow"></span><a class="toplink" href="#pricing">For clinics</a>${acctBtn()}</div>
   <div class="wrap wide" style="max-width:1080px">
     <div class="grid2" style="align-items:center;margin-top:6px">
       <div>
@@ -164,7 +164,7 @@ async function landing(){
     </div>
     <div class="bento" style="margin-top:22px">
       <a class="tilebig green span2" href="#find"><span class="arrow">${I('chev')}</span><span class="lb">For patients</span><div><div class="big">Find a doctor<br>near you</div><p class="s" style="margin-top:6px">By parish, area or specialty. Free to use.</p></div></a>
-      <a class="tilebig dark span2" href="#login?as=clinic"><span class="arrow">${I('chev')}</span><span class="lb">For clinics</span><div><div class="big">Run your front desk<br>from one screen</div><p class="s" style="margin-top:6px">Bookings, forms, patient files and receipts. 30 days free.</p></div></a>
+      <a class="tilebig dark span2" href="#pricing"><span class="arrow">${I('chev')}</span><span class="lb">For clinics</span><div><div class="big">Run your front desk<br>from one screen</div><p class="s" style="margin-top:6px">Bookings, forms, patient files and receipts. 7 days free. See plans and pricing.</p></div></a>
       <div class="tilebig"><span class="lb">Digital forms</span><div class="big" style="font-size:20px">Signed on your phone</div></div>
       <div class="tilebig"><span class="lb">Reminders</span><div class="big" style="font-size:20px">Never miss a visit</div></div>
       <div class="tilebig"><span class="lb">Receipts</span><div class="big" style="font-size:20px">Emailed to you</div></div>
@@ -185,7 +185,7 @@ function loginChooser(as){
     <div style="display:grid;gap:12px;margin-top:24px">
       <a class="role tilebig green" href="#me" style="min-height:170px"><span class="arrow">${I('chev')}</span><span class="lb">Patient</span><div><div class="big">My visits and receipts</div><p class="s" style="margin-top:6px">Sign in with a code sent to your email. No password.</p></div></a>
       <a class="role tilebig dark" href="#login?as=clinic" style="min-height:170px"><span class="arrow">${I('chev')}</span><span class="lb">Clinic</span><div><div class="big">Doctors and front desk</div><p class="s" style="margin-top:6px">Email and password, with optional 2-step sign-in.</p></div></a>
-    </div>${FOOT()}</div>`;
+    </div><p class="center note" style="margin-top:16px">New clinic? <a href="#pricing">See plans and start a 7-day free trial</a></p>${FOOT()}</div>`;
 }
 
 /* ---------- MFA ---------- */

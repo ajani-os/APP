@@ -30,7 +30,7 @@ function threadRow(t, cur){
 
 function setupStrip(){
   const w=S.chan?.whatsapp?.status||'off', m=S.chan?.email?.status||'off';
-  if(w==='connected'&&m==='connected') return '';
+  if((w==='connected'||!ENT().wa)&&m==='connected') return '';
   return `<button class="setup" data-go="settings/channels"><span class="setup-ic">${I('wa')}${I('mail')}</span><div class="grow"><b>${w==='off'&&m==='off'?'Connect WhatsApp and email':'Finish connecting your channels'}</b>
     <div class="s">WhatsApp: ${CHSTAT[w][0]} · Email: ${CHSTAT[m][0]}</div></div>${I('chev')}</button>`;
 }
@@ -64,6 +64,7 @@ function bubbles(msgs, ch){
 
 function composer(D){
   const t=D.thread, st=D.channel_status;
+  if(t.channel==='whatsapp' && !ENT().wa) return `<div class="cmp-note">${I('key')}<div>Replying on WhatsApp from MdSuite is on the Clinic and Medical Centre plans. ${isMgr()?'<a href="#app/plan">See plans</a>.':'Ask your manager about upgrading.'}${D.file?.phone?` Or <a href="https://wa.me/${waNum(D.file.phone)}" target="_blank" rel="noopener">open WhatsApp on this device</a>.`:''}</div></div>`;
   if(t.channel==='whatsapp' && st!=='connected') return `<div class="cmp-note">${I('wa')}<div>WhatsApp is not connected yet. <a href="#app/settings/channels">Connect it</a> to reply from here.${D.file?.phone?` Or <a href="https://wa.me/${waNum(D.file.phone)}" target="_blank" rel="noopener">open WhatsApp on this device</a>.`:''}</div></div>`;
   if(t.channel==='whatsapp' && !D.window_ends) return `<div class="cmp-note">${I('clock')}<div><b>The 24-hour reply window has closed.</b> WhatsApp only lets businesses reply within 24 hours of the patient's last message. When they message again, you can reply here. Reminder templates are coming soon.</div></div>`;
   const left = D.window_ends ? Math.max(0,Math.round((new Date(D.window_ends)-Date.now())/36e5)) : 0;
@@ -188,7 +189,8 @@ async function pChannels(){
   await loadChannels();
   const W=S.chan.whatsapp, E=S.chan.email, ro=!isMgr();
   const chip = st => `<span class="chip ${CHSTAT[st][1]}">${st==='connected'?I('check')+' ':''}${CHSTAT[st][0]}</span>`;
-  const wa = W.status==='off' ? `
+  const wa = !ENT().wa ? `<p class="note">Answer patients' WhatsApp messages from MdSuite, linked to their files.</p>${upgradeCard('On the Clinic and Medical Centre plans','Your '+esc(ENT().name)+' plan includes the email inbox. Upgrade to add WhatsApp.')}`
+    : W.status==='off' ? `
       <label for="ch-wa">Clinic WhatsApp number</label><input id="ch-wa" type="tel" inputmode="tel" value="${esc(W.address?prettyContact({channel:'whatsapp',contact:W.address}):(S.clinic.phone||''))}" placeholder="876 555 0100" ${ro?'disabled':''}>
       <p class="note small" style="margin-top:6px">Use the number patients already message. You can keep the WhatsApp Business app on the front desk phone. Messages sent from the phone also show up here.</p>
       <label class="check" style="margin-top:12px"><input type="checkbox" id="ch-wa-ok" ${ro?'disabled':''}><span>This clinic owns this number, and patients agreed to be contacted on WhatsApp.</span></label>
@@ -213,7 +215,7 @@ async function pChannels(){
     <button class="btn sm ghost" style="padding:0;margin-bottom:12px" data-go="settings">${I('back')} Settings</button>
     <p class="note" style="max-width:620px">Answer WhatsApp and email from MdSuite. Every conversation is matched to the patient's file, so your team sees who they're talking to and when they're booked.</p>
     <div class="grid2" style="margin-top:16px;align-items:start">
-      <div class="card chcard"><div class="row between"><div class="row" style="gap:12px"><span class="tile big wa">${I('wa')}</span><div><h3>WhatsApp Business</h3><div class="s">Official WhatsApp Business Platform</div></div></div>${chip(W.status)}</div>
+      <div class="card chcard"><div class="row between"><div class="row" style="gap:12px"><span class="tile big wa">${I('wa')}</span><div><h3>WhatsApp Business</h3><div class="s">Official WhatsApp Business Platform</div></div></div>${ENT().wa?chip(W.status):`<span class="chip grey">${I('key')} Not on your plan</span>`}</div>
         <div style="margin-top:16px">${wa}</div>
         <div class="soon">${I('phone')} WhatsApp calls in MdSuite are coming later.</div></div>
       <div class="card chcard"><div class="row between"><div class="row" style="gap:12px"><span class="tile big">${I('mail')}</span><div><h3>Email</h3><div class="s">Send and receive from your inbox</div></div></div>${chip(E.status)}</div>

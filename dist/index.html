@@ -523,6 +523,81 @@ table.inv tr.tot td{font-weight:600;border-bottom:0;padding-top:12px}
   .ibt{height:100%}
 }
 .ibt-h .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Plans and pricing ---------- */
+.toplink{font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none;padding:8px 12px;margin-right:4px;border-radius:999px}
+.toplink:hover{background:rgba(255,255,255,.6)}
+.pricing{max-width:1120px}
+.phero{text-align:center;max-width:640px;margin:18px auto 26px}
+.phero .disp{font-size:clamp(40px,7vw,64px);margin:16px 0 10px;line-height:1.02}
+.phero .note{font-size:16px;max-width:480px;margin:0 auto 18px}
+.seg.cyc{display:inline-flex;margin:0 auto}
+.seg.cyc .save{font-size:11px;font-weight:600;color:#0E8A62;background:rgba(14,138,98,.12);padding:2px 7px;border-radius:999px;margin-left:4px}
+.seg.cyc [aria-pressed=true] .save{background:rgba(255,255,255,.2);color:#C6F7A6}
+.pgrid{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:900px){.pgrid{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.pcard{position:relative;display:flex;flex-direction:column;padding:26px 24px;border-radius:28px;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--sh)}
+.pcard.pop{background:linear-gradient(160deg,#0F1F1A 0%,#0B2E22 60%,#0E5A3D 120%);color:#fff;border-color:transparent;box-shadow:0 24px 60px rgba(10,60,40,.35)}
+.pcard.pop .pblurb,.pcard.pop .psub,.pcard.pop .pprice span{color:rgba(255,255,255,.68)}
+.pcard.pop .plist svg{color:#7FE3B2}
+.pcard.cur{outline:2px solid #0E8A62;outline-offset:2px}
+.pbadge{position:absolute;top:18px;right:18px;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:linear-gradient(120deg,#B8F5A0,#6EE0A8);color:#063D2A}
+.pbadge.cur{background:#0E8A62;color:#fff}
+.pbadge+.pbadge{top:48px}
+.pcard h3{font-size:20px;margin:0}
+.pblurb{font-size:13.5px;color:var(--mute);margin:4px 0 18px;min-height:2.6em}
+.pprice{display:flex;align-items:baseline;gap:6px}
+.pprice b{font-size:38px;font-weight:600;letter-spacing:-.03em}
+.pprice span{color:var(--mute);font-size:14px}
+.psub{font-size:12.5px;color:var(--mute);margin:2px 0 18px}
+.pcard .btn.wide{margin-bottom:20px}
+.plist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.plist li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
+.plist svg{width:17px;height:17px;flex:none;color:#0E8A62;stroke-width:2.6;margin-top:1px}
+.plist.two{grid-template-columns:1fr}
+@media (min-width:700px){.plist.two{grid-template-columns:1fr 1fr}}
+.every{margin-top:18px}
+.every h3{margin-bottom:14px}
+.faq{display:grid;gap:10px}
+.faq details{padding:16px 18px}
+.faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:'+';font-size:20px;line-height:1;color:var(--mute)}
+.faq details[open] summary::after{content:'–'}
+.faq details p{margin-top:8px}
+.phead{border-radius:28px;padding:24px;color:#fff;background:linear-gradient(140deg,#0B7D55,#13A06C 60%,#4CC991);box-shadow:0 18px 40px rgba(12,138,94,.25)}
+.phead.trial{background:linear-gradient(140deg,#0F1F1A,#0B3A29 70%,#11714C)}
+.phead.warn{background:linear-gradient(140deg,#2A1715,#5A2219 70%,#9B3A26)}
+.phead .chip{background:rgba(255,255,255,.16);color:#fff}
+.phead h2{font-size:30px;margin:12px 0 4px;letter-spacing:-.02em}
+.phead p{color:rgba(255,255,255,.8);max-width:560px}
+.pgrid.in .pcard{padding:22px 20px}
+.pgrid.in .pprice b{font-size:30px}
+.meter{margin-top:14px}
+.meter span{font-size:14px;color:var(--ink-2)}
+.meter .bar{height:8px;border-radius:999px;background:rgba(13,20,18,.07);margin-top:7px;overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:999px;background:var(--grad)}
+.meter .bar i.full{background:#C2412D}
+.lockcard{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:linear-gradient(120deg,rgba(255,255,255,.75),rgba(255,255,255,.5));border:1px dashed rgba(14,138,98,.4)}
+.lockcard>svg{width:22px;height:22px;flex:none;color:#0E8A62}
+.lockcard .s{font-size:13px;color:var(--mute);margin-top:2px}
+.banner.tb{text-decoration:none;color:inherit;align-items:center}
+.banner.tb .btn{flex:none}
+.trialpill{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:8px 14px;border-radius:999px;background:rgba(14,138,98,.1);color:var(--em-ink);font-size:13.5px;font-weight:500;text-decoration:none}
+.trialpill svg{width:15px;height:15px}
+.trialpill span{color:var(--mute);font-weight:400;margin-left:4px;text-decoration:underline}
+.paysum{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px;border-radius:20px;background:rgba(255,255,255,.75);border:1px solid var(--glass-b)}
+.paysum b{font-size:26px;letter-spacing:-.02em}
+.paysum .s{font-size:13px;color:var(--mute)}
+.paysum .seg.cyc button{padding:7px 12px;font-size:13px}
+.bankbox{margin-top:14px;padding:6px 16px;border-radius:18px;background:#fff;border:1px solid var(--glass-b)}
+.bankbox .row{padding:10px 0;border-top:1px solid var(--line);gap:10px;align-items:center}
+.bankbox .row:first-child{border-top:0}
+.bankbox span{color:var(--mute);font-size:13.5px}
+.bankbox b{margin-left:auto;font-weight:600;font-size:14.5px}
+.iconbtn.sm{width:32px;height:32px}.iconbtn.sm svg{width:15px;height:15px}
+.adm{margin-bottom:12px}
+.adm h3{margin:0}
+body.paywall .tabbar{display:none}
 </style>
 </head>
 <body>
@@ -533,7 +608,7 @@ table.inv tr.tot td{font-weight:600;border-bottom:0;padding-top:12px}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>/* ============ MdSuite core ============ */
-const BRAND = /*BRAND*/{"name": "MdSuite", "tagline": "Bookings, forms and patient files for private clinics.", "supportEmail": "", "supportWhatsApp": ""}/*END*/;
+const BRAND = /*BRAND*/{"name": "MdSuite", "tagline": "Bookings, forms and patient files for private clinics.", "supportEmail": "", "supportWhatsApp": "", "pay": {"bankName": "", "branch": "", "accountName": "", "accountNumber": "", "accountType": "", "cardLink": ""}}/*END*/;
 const CFG = { url:'https://isrtkfnbbbektxprhgjx.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzcnRrZm5iYmJla3R4cHJoZ2p4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4OTE5MjAsImV4cCI6MjExMzQ2NzkyMH0.0RkyCxI-a8-KIgqROuRJDGK72mOLayC8vuNB6da8SmY' };
 const FROM_AUTH_LINK = /access_token|refresh_token|type=(magiclink|signup|recovery|email)|[?&]code=/.test(location.hash+location.search);
 const sb = window.MOCK_SB || window.supabase.createClient(CFG.url, CFG.key, { auth:{ persistSession:true, detectSessionInUrl:true } });
@@ -683,7 +758,7 @@ async function landing(){
   app.innerHTML = spin();
   try{ [meta, docs] = await Promise.all([rpc('directory_meta'), rpc('directory',{p_parish:null,p_specialty:null,p_q:null})]); }catch(e){}
   const faces = docs.slice(0,4).map(d=>AV(d.name)).join('');
-  app.innerHTML = `<div class="top clear"><a class="brand" href="#">${LOCKUP}</a><span class="grow"></span>${acctBtn()}</div>
+  app.innerHTML = `<div class="top clear"><a class="brand" href="#">${LOCKUP}</a><span class="grow"></span><a class="toplink" href="#pricing">For clinics</a>${acctBtn()}</div>
   <div class="wrap wide" style="max-width:1080px">
     <div class="grid2" style="align-items:center;margin-top:6px">
       <div>
@@ -698,7 +773,7 @@ async function landing(){
     </div>
     <div class="bento" style="margin-top:22px">
       <a class="tilebig green span2" href="#find"><span class="arrow">${I('chev')}</span><span class="lb">For patients</span><div><div class="big">Find a doctor<br>near you</div><p class="s" style="margin-top:6px">By parish, area or specialty. Free to use.</p></div></a>
-      <a class="tilebig dark span2" href="#login?as=clinic"><span class="arrow">${I('chev')}</span><span class="lb">For clinics</span><div><div class="big">Run your front desk<br>from one screen</div><p class="s" style="margin-top:6px">Bookings, forms, patient files and receipts. 30 days free.</p></div></a>
+      <a class="tilebig dark span2" href="#pricing"><span class="arrow">${I('chev')}</span><span class="lb">For clinics</span><div><div class="big">Run your front desk<br>from one screen</div><p class="s" style="margin-top:6px">Bookings, forms, patient files and receipts. 7 days free. See plans and pricing.</p></div></a>
       <div class="tilebig"><span class="lb">Digital forms</span><div class="big" style="font-size:20px">Signed on your phone</div></div>
       <div class="tilebig"><span class="lb">Reminders</span><div class="big" style="font-size:20px">Never miss a visit</div></div>
       <div class="tilebig"><span class="lb">Receipts</span><div class="big" style="font-size:20px">Emailed to you</div></div>
@@ -719,7 +794,7 @@ function loginChooser(as){
     <div style="display:grid;gap:12px;margin-top:24px">
       <a class="role tilebig green" href="#me" style="min-height:170px"><span class="arrow">${I('chev')}</span><span class="lb">Patient</span><div><div class="big">My visits and receipts</div><p class="s" style="margin-top:6px">Sign in with a code sent to your email. No password.</p></div></a>
       <a class="role tilebig dark" href="#login?as=clinic" style="min-height:170px"><span class="arrow">${I('chev')}</span><span class="lb">Clinic</span><div><div class="big">Doctors and front desk</div><p class="s" style="margin-top:6px">Email and password, with optional 2-step sign-in.</p></div></a>
-    </div>${FOOT()}</div>`;
+    </div><p class="center note" style="margin-top:16px">New clinic? <a href="#pricing">See plans and start a 7-day free trial</a></p>${FOOT()}</div>`;
 }
 
 /* ---------- MFA ---------- */
@@ -1066,7 +1141,7 @@ async function findPage(){
     <div class="row between" style="margin:16px 2px 10px"><span class="note">${list.length} doctor${list.length===1?'':'s'}${FIND.parish?' in '+esc(FIND.parish):''}</span>${todayN?`<span class="chip">${todayN} with times today</span>`:''}</div>
     ${FIND.view==='map'?`<div id="map"></div><p class="note small" style="margin-top:8px">Only clinics that have pinned their location show on the map.</p>`:
       list.length?`<div class="docs">${list.map(card).join('')}</div>`:`<div class="card empty"><div class="tile">${I('search')}</div>No doctors match yet. Try another area or clear the filters.<div style="margin-top:12px"><button class="btn sm" data-fclear>Clear filters</button></div></div>`}
-    <div class="card" style="margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="grow"><h3>Run a clinic?</h3><p class="note">List your doctors here and take bookings online. 30 days free.</p></div><a class="btn dark" href="#login?as=clinic">Get started</a></div>
+    <div class="card" style="margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="grow"><h3>Run a clinic?</h3><p class="note">List your doctors here and take bookings online. 7 days free.</p></div><a class="btn dark" href="#pricing">See plans</a></div>
     ${FOOT()}
   </div>${ptTabs('find')}`;
   if(FIND.view==='map') drawMap(list);
@@ -1181,15 +1256,9 @@ function shell(tab, inner, opts={}){
     ${[NAV[0],NAV[1],NAV[2],['inbox','Inbox','inbox'],NAV[3]].map(navBtn).join('')}${navBtn(['forms','Forms','form'])}${navBtn(['team','Team','users'])}${navBtn(['settings','Settings','settings'])}${isMgr()?navBtn(['activity','Access log','log']):''}
     <span class="grow"></span><div class="clinicbox"><div class="small" style="font-weight:700">${esc(c.name)}</div><div class="note small">${esc(S.myName)} · ${ROLE[S.role]}</div>
     ${S.clinics.length>1?`<button class="btn sm ghost" style="padding:0;margin-top:6px" data-go="switch">Switch clinic</button>`:''}</div></aside>`;
-  const tb = ([k,l,i]) => `<button data-go="${k}" aria-current="${(tab===k||(k==='more'&&['forms','team','settings','activity','more','dashboard','calendar'].includes(tab)))?'page':'false'}" aria-label="${l}">${I(i)}${k==='inbox'?unreadBadge():''}</button>`;
+  const tb = ([k,l,i]) => `<button data-go="${k}" aria-current="${(tab===k||(k==='more'&&['forms','team','settings','activity','more','dashboard','calendar','plan'].includes(tab)))?'page':'false'}" aria-label="${l}">${I(i)}${k==='inbox'?unreadBadge():''}</button>`;
   const tabbar = `<nav class="tabbar staff" aria-label="Main">${tb(NAV[0])}${tb(['inbox','Inbox','inbox'])}<button class="cta" data-new="book"><span class="orb">${I('plus')}</span>Book</button>${tb(NAV[2])}${tb(NAV[4])}</nav>`;
   app.innerHTML = `<div class="ws">${side}<main class="main">${opts.top||''}<div class="wrap">${trialBar()}${inner}</div></main></div>${tabbar}`;
-}
-function trialBar(){
-  const c=S.clinic; if(!c||c.plan!=='trial') return '';
-  const d=Math.ceil((new Date(c.trial_ends)-Date.now())/864e5);
-  if(d>7) return '';
-  return `<div class="banner ${d<=0?'red':''}" style="margin:0 0 14px">${I('alert')}<div>${d<=0?'Your free trial has ended. Online booking is paused until you subscribe.':`${d} day${d===1?'':'s'} left in your free trial.`} <a href="#app/settings">See plan</a></div></div>`;
 }
 const pageTop = (title, right='') => `<div class="top ws-top" style="background:transparent"><div class="grow"><h1 class="disp" style="font-size:34px">${title}</h1></div>${right}</div>`;
 
@@ -1198,7 +1267,7 @@ function staffAuth(mode='in'){
   app.innerHTML = `<div class="top clear"><a class="iconbtn" href="#login" aria-label="Back">${I('back')}</a><a class="brand" href="#">${LOCKUP}</a></div>
   <div class="wrap" style="max-width:460px"><div class="orbart sm" style="min-height:120px;margin-bottom:6px">${PULSE}</div>
     <h1 class="disp" style="margin-top:20px;font-size:40px">${mode==='up'?'Create your<br><b>clinic account</b>':'Clinic<br><b>sign in</b>'}</h1>
-    <p class="note" style="margin-top:6px">${mode==='up'?'For doctors, clinic managers and reception staff.':'Welcome back.'}</p>
+    <p class="note" style="margin-top:6px">${mode==='up'?'For doctors, clinic managers and reception staff.':'Welcome back.'}</p>${mode==='up'?`<a class="trialpill" href="#pricing">${I('clock')} 7-day free trial · ${esc((PLANS_FALLBACK.find(p=>p.tier===(LS.get('mds.tier')||'clinic'))||PLANS_FALLBACK[1]).name)} plan <span>Change</span></a>`:''}
     <label for="a-e">Email</label><input id="a-e" type="email" autocomplete="email">
     <label for="a-p">Password</label><input id="a-p" type="password" autocomplete="${mode==='up'?'new-password':'current-password'}" placeholder="${mode==='up'?'At least 10 characters':''}">
     <button class="btn pri wide" style="margin-top:18px" data-auth="${mode}">${mode==='up'?'Create account':'Sign in'}</button>
@@ -1239,6 +1308,8 @@ function onboarding(){
       <div><label for="o-ar">Area or town</label><input id="o-ar" list="areas" placeholder="Portmore"><datalist id="areas">${AREAS.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></div></div>
       <label for="o-sp">Your specialty</label><select id="o-sp">${SPECIALTIES.map(p=>`<option>${p}</option>`).join('')}</select>
       <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn sm" type="button" data-ob="geo">${I('pin')} Pin my clinic on the map</button><span class="note small" id="o-geo">Do this while you are at the clinic.</span></div>
+      <label for="o-tier">Plan for your free trial</label><select id="o-tier">${PLANS_FALLBACK.map(p=>`<option value="${p.tier}" ${(LS.get('mds.tier')||'clinic')===p.tier?'selected':''}>${p.name} · ${jmd(p.monthly_jmd)} a month after the trial</option>`).join('')}</select>
+      <p class="note small" style="margin-top:6px">7 days free, no card needed. <a href="#pricing" target="_blank">Compare plans</a></p>
       <label class="check" style="margin-top:14px"><input type="checkbox" id="o-dpa"><span>I agree to the <a href="#terms" target="_blank">terms</a> and the data processing terms: ${esc(BRAND.name)} stores patient data for my clinic, and my clinic remains responsible for its patient records.</span></label>
       <button class="btn pri wide" style="margin-top:18px" data-ob="create">Create my clinic</button>
     </div>
@@ -1254,7 +1325,7 @@ document.addEventListener('click', async e => {
   if(a==='create'){
     if(!$('#o-dpa').checked) return toast('Please agree to the terms first.');
     busy(t,true);
-    try{ const id=await rpc('create_clinic',{p:{name:$('#o-n').value,my_name:$('#o-me').value,title:$('#o-t').value,i_am_doctor:$('#o-doc').checked,phone:$('#o-p').value,email:$('#o-e').value,address:$('#o-a').value,parish:$('#o-pa').value,area:$('#o-ar').value,specialty:$('#o-sp').value,lat:UI.geo?.lat??'',lng:UI.geo?.lng??''}});
+    try{ const id=await rpc('create_clinic',{p:{tier:$('#o-tier').value,name:$('#o-n').value,my_name:$('#o-me').value,title:$('#o-t').value,i_am_doctor:$('#o-doc').checked,phone:$('#o-p').value,email:$('#o-e').value,address:$('#o-a').value,parish:$('#o-pa').value,area:$('#o-ar').value,specialty:$('#o-sp').value,lat:UI.geo?.lat??'',lng:UI.geo?.lng??''}});
       LS.set('docket.clinic',id); await loadClinic(); location.hash='#app/today'; route(); setTimeout(welcomeSheet,300);
     }catch(x){ toast(x.message); busy(t,false); }
   }
@@ -1522,11 +1593,11 @@ async function pDashboard(){
   const mx = Math.max(1,...D.by_day.map(x=>+x.revenue));
   const showRate = D.appointments? Math.round(100*D.no_show/Math.max(1,D.appointments)) : 0;
   shell('dashboard', `
-    <div class="seg">${[['today','Today'],['week','7 days'],['month','30 days']].map(([k,l])=>`<button data-dr="${k}" aria-pressed="${UI.dr===k}">${l}</button>`).join('')}</div>
+    ${D.full===false?`<p class="note">This month so far</p>${upgradeCard('See any date range','Daily money charts and longer ranges are on the Clinic and Medical Centre plans.')}`:`<div class="seg">${[['today','Today'],['week','7 days'],['month','30 days']].map(([k,l])=>`<button data-dr="${k}" aria-pressed="${UI.dr===k}">${l}</button>`).join('')}</div>`}
     <div class="stats" style="margin-top:16px">
       ${[['receipt','Collected',money(D.revenue)],['cal','Appointments',D.appointments],['users','New patients',D.new_patients],['alert','No-shows',D.no_show+(D.appointments?` <span class="note small">(${showRate}%)</span>`:'')]].map(([i,l,v],n)=>`<div class="stat ${n===0?'green':''}"><div class="tile">${I(i)}</div><div class="lb">${l}</div><div class="v">${v}</div></div>`).join('')}
     </div>
-    ${UI.dr!=='today'?`<div class="card" style="margin-top:14px"><div class="row between"><h3>Money collected by day</h3><span class="note small">Billed ${money(D.billed)}</span></div>
+    ${UI.dr!=='today'&&D.full!==false?`<div class="card" style="margin-top:14px"><div class="row between"><h3>Money collected by day</h3><span class="note small">Billed ${money(D.billed)}</span></div>
       <div class="bars">${D.by_day.map(x=>`<div class="b"><i class="${+x.revenue?'':'z'}" style="height:${Math.max(2,(+x.revenue/mx)*100)}%" title="${money(x.revenue)}"></i><span>${UI.dr==='week'?fmt(x.day+'T12:00:00-05:00',{weekday:'narrow'}):(+x.day.slice(8)%5===1?+x.day.slice(8):'')}</span></div>`).join('')}</div></div>`:''}
     <div class="grid2" style="margin-top:14px">
       <div class="card flat"><h3>Booked online</h3><p class="v" style="font-size:24px;font-weight:700;margin-top:6px">${D.online}</p><p class="note small">Bookings that came through your link or QR code.</p></div>
@@ -1541,6 +1612,8 @@ function pMore(){
   shell('more', `<div class="hello"><h1 class="disp" style="font-size:38px">More</h1><p class="note">${esc(S.clinic.name)} · ${ROLE[S.role]}</p></div>
   <div class="list">
    ${[['calendar','cal','Calendar','Day and week view of every booking'],['inbox','inbox','Inbox','WhatsApp and email in one place'],['dashboard','chart','Dashboard','Bookings, patients and money collected'],['forms','form','Forms','Your intake form templates'],['team','users','Team','Staff, roles and invite codes'],['settings','settings','Settings','Clinic details, hours, prices, link and QR'],['settings/security','shield','2-step sign-in','Protect your account with a code']].concat(isMgr()?[['activity','log','Access log','Who opened which file, and when']]:[]).map(([k,i,t,s])=>`<button class="li" data-go="${k}"><span class="tile">${I(i)}</span><div class="grow"><div class="t">${t}</div><div class="s">${s}</div></div>${I('chev')}</button>`).join('')}
+   <button class="li" data-go="plan"><span class="tile">${I('receipt')}</span><div class="grow"><div class="t">Plan and billing</div><div class="s">${S.ps?esc(S.ps.plan.name)+' · '+({trial:'Free trial',active:'Active',grace:'Ended',expired:'Paused',suspended:'Suspended'})[S.ps.status]:'Your plan and payments'}</div></div>${I('chev')}</button>
+   ${S.isAdmin?`<button class="li" data-go="admin"><span class="tile">${I('shield')}</span><div class="grow"><div class="t">MdSuite admin</div><div class="s">Confirm clinic payments</div></div>${I('chev')}</button>`:''}
    ${S.clinics.length>1?`<button class="li" data-go="switch"><span class="tile">${I('folder')}</span><div class="grow"><div class="t">Switch clinic</div></div>${I('chev')}</button>`:''}
    <button class="li" data-go="signout"><span class="tile">${I('logout')}</span><div class="grow"><div class="t">Sign out</div></div></button>
   </div>${FOOT()}`);
@@ -1582,11 +1655,13 @@ function tplEditor(id){
 function pTeam(){
   shell('team', `<div class="list">${S.members.map(m=>`<div class="li">${AV(m.name)}<div class="grow"><div class="t">${esc(m.name)}${m.user_id===S.session.user.id?' <span class="light">(you)</span>':''}</div><div class="s">${ROLE[m.role]}${m.active?'':' · Removed'}</div></div>
      ${isMgr()&&m.user_id!==S.session.user.id&&m.active?`<select data-mrole="${m.user_id}" style="width:auto">${Object.entries(ROLE).map(([k,l])=>`<option value="${k}" ${m.role===k?'selected':''}>${l}</option>`).join('')}</select><button class="iconbtn" data-mdel="${m.user_id}" aria-label="Remove">${I('trash')}</button>`:''}</div>`).join('')}</div>
-   ${isMgr()?`<div class="card" style="margin-top:16px"><h3>Invite staff</h3><p class="note" style="margin-top:4px">Each person gets their own login. Receptionists see bookings and contact details. Only doctors and managers can read form answers.</p>
+   ${S.ps&&S.ps.plan.max_logins!=null?`<p class="note small" style="margin-top:10px">${S.ps.usage.logins} of ${S.ps.plan.max_logins} team logins used on the ${esc(S.ps.plan.name)} plan.</p>`:''}
+   ${isMgr()&&S.ps&&S.ps.plan.max_logins!=null&&S.ps.usage.logins>=S.ps.plan.max_logins?`<div style="margin-top:16px">${upgradeCard('All team logins are in use','Upgrade your plan to invite more people.')}</div>`:''}
+   ${isMgr()&&!(S.ps&&S.ps.plan.max_logins!=null&&S.ps.usage.logins>=S.ps.plan.max_logins)?`<div class="card" style="margin-top:16px"><h3>Invite staff</h3><p class="note" style="margin-top:4px">Each person gets their own login. Receptionists see bookings and contact details. Only doctors and managers can read form answers.</p>
      <div class="row" style="margin-top:12px;flex-wrap:wrap"><select id="ir" style="width:auto">${Object.entries(ROLE).map(([k,l])=>`<option value="${k}" ${k==='receptionist'?'selected':''}>${l}</option>`).join('')}</select><button class="btn pri" data-invite>Create invite code</button></div><div id="icode"></div></div>`:''}
    <div class="sh"><h2>Doctors patients can book</h2></div>
    <div class="list">${S.providers.map(p=>`<div class="li">${AV(p.name)}<div class="grow"><div class="t">${esc(p.name)}</div><div class="s">${esc(p.specialty||'')}${p.title?' · '+esc(p.title):''}${p.active?'':' · Hidden from booking'}</div></div>${isMgr()||p.user_id===S.session.user.id?`<button class="btn sm" data-pved="${p.id}">Edit</button>`:''}${isMgr()?`<button class="btn sm" data-pvt="${p.id}">${p.active?'Hide':'Show'}</button>`:''}</div>`).join('')}</div>
-   ${isMgr()?`<button class="btn" style="margin-top:12px" data-pvadd>${I('plus')} Add a doctor without a login</button>`:''}`, {top:pageTop('Team')});
+   ${isMgr()&&S.ps&&S.ps.plan.max_doctors!=null&&S.providers.filter(p=>p.active).length>=S.ps.plan.max_doctors?`<div style="margin-top:12px">${upgradeCard('Doctor limit reached','Your '+esc(S.ps.plan.name)+' plan includes '+S.ps.plan.max_doctors+' doctor'+(S.ps.plan.max_doctors===1?'':'s')+'. Upgrade to add more.')}</div>`:isMgr()?`<button class="btn" style="margin-top:12px" data-pvadd>${I('plus')} Add a doctor without a login</button>`:''}`, {top:pageTop('Team')});
 }
 document.addEventListener('click', async e => {
   const t=e.target.closest('button'); if(!t||!location.hash.startsWith('#app')) return;
@@ -1635,9 +1710,9 @@ function pSettings(sub){
        <label class="row small" style="margin:0;gap:6px"><input type="checkbox" data-vt="${v.id}" data-k="active" ${v.active?'checked':''} ${ro?'disabled':''} style="width:18px;height:18px">On</label></div>`).join('')}
      <p class="note small" style="margin-top:6px">Name · minutes · price (J$) · form</p>
      ${ro?'':`<div class="row" style="margin-top:14px"><button class="btn pri" data-vsave>Save visit types</button><button class="btn" data-vadd>${I('plus')} Add visit type</button></div>`}</div>
-   <div class="card" style="margin-top:14px"><h3>Plan</h3><p class="note" style="margin-top:4px">${c.plan==='trial'?(daysLeft>0?`Free trial · ${daysLeft} days left`:'Free trial ended'):c.plan==='active'?'Subscribed':'Not active'}. ${esc(BRAND.name)} Clinic is J$12,000 a month per clinic, with unlimited patients and staff.</p>
-     ${BRAND.supportWhatsApp?`<a class="btn pri" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/${BRAND.supportWhatsApp}?text=${encodeURIComponent('Hi, I want to subscribe '+c.name+' ('+c.slug+') to '+BRAND.name)}">Subscribe</a>`:'<p class="note small" style="margin-top:8px">To subscribe, contact the '+esc(BRAND.name)+' team.</p>'}</div>
-   ${isMgr()?`<div class="card" style="margin-top:14px"><h3>Patient contact list</h3><p class="note" style="margin-top:4px">Download patients who agreed to receive updates and offers. This download is recorded in the access log.</p><button class="btn" style="margin-top:12px" data-export>${I('download')} Download contact list</button></div>`:''}
+   <button class="card chlink" style="margin-top:14px" data-go="plan"><span class="tile">${I('receipt')}</span><div class="grow"><h3>Plan and billing</h3><div class="s">${S.ps?esc(S.ps.plan.name)+' plan · '+(S.ps.status==='trial'?Math.max(0,daysTo(S.ps.trial_ends))+' days left in free trial':S.ps.paid_until?'paid until '+dl(S.ps.paid_until):'active'):'See your plan'}</div></div>${I('chev')}</button>
+   ${isMgr()&&!ENT().export?`<div style="margin-top:14px">${upgradeCard('Patient contact list','Download patients who agreed to receive offers. On the Clinic and Medical Centre plans.')}</div>`:''}
+   ${isMgr()&&ENT().export?`<div class="card" style="margin-top:14px"><h3>Patient contact list</h3><p class="note" style="margin-top:4px">Download patients who agreed to receive updates and offers. This download is recorded in the access log.</p><button class="btn" style="margin-top:12px" data-export>${I('download')} Download contact list</button></div>`:''}
    <div class="list" style="margin-top:14px"><button class="li" data-go="settings/security"><span class="tile">${I('shield')}</span><div class="grow"><div class="t">2-step sign-in</div><div class="s">Require a code from your phone when you sign in</div></div>${I('chev')}</button>
    <a class="li" href="#privacy"><span class="tile">${I('shield')}</span><div class="grow"><div class="t">Privacy notice</div><div class="s">What patients are told about their data</div></div>${I('chev')}</a></div>
   `, {top:pageTop('Settings')});
@@ -1716,15 +1791,21 @@ document.addEventListener('click', async e => {
 
 async function staffRoute(h){
   if(!S.session) return staffAuth('in');
+  document.body.classList.remove('paywall');
+  if(h.split('/')[1]==='admin') return pAdmin();
+  if(S.isAdmin===undefined){ S.isAdmin=false; rpc('is_admin').then(v=>{ S.isAdmin=!!v; }).catch(()=>{}); }
   if(!S.clinic){ try{ await loadClinic(); }catch(e){ if(/MFA|code/.test(e.message)) return; toast(e.message); } }
   if(!S.clinic) return onboarding();
   const [, page, arg] = h.split('/');
+  if(!S.ps || S.ps._for!==S.clinic.id || page==='plan' || !page || page==='today'){ await loadPlan(); if(S.ps) S.ps._for=S.clinic.id; }
+  if(S.ps && !S.ps.active) return pPlan();
   try{
     if(!page || page==='today') return await pToday();
     if(page==='calendar') return await pCalendar();
     if(page==='patients') return await pPatients();
     if(page==='file') return await pFile(arg);
     if(page==='inbox') return await pInbox(arg);
+    if(page==='plan') return await pPlan();
     if(page==='invoice') return await invoiceView(arg);
     if(page==='dashboard') return await pDashboard();
     if(page==='more') return pMore();
@@ -1786,7 +1867,7 @@ function threadRow(t, cur){
 
 function setupStrip(){
   const w=S.chan?.whatsapp?.status||'off', m=S.chan?.email?.status||'off';
-  if(w==='connected'&&m==='connected') return '';
+  if((w==='connected'||!ENT().wa)&&m==='connected') return '';
   return `<button class="setup" data-go="settings/channels"><span class="setup-ic">${I('wa')}${I('mail')}</span><div class="grow"><b>${w==='off'&&m==='off'?'Connect WhatsApp and email':'Finish connecting your channels'}</b>
     <div class="s">WhatsApp: ${CHSTAT[w][0]} · Email: ${CHSTAT[m][0]}</div></div>${I('chev')}</button>`;
 }
@@ -1820,6 +1901,7 @@ function bubbles(msgs, ch){
 
 function composer(D){
   const t=D.thread, st=D.channel_status;
+  if(t.channel==='whatsapp' && !ENT().wa) return `<div class="cmp-note">${I('key')}<div>Replying on WhatsApp from MdSuite is on the Clinic and Medical Centre plans. ${isMgr()?'<a href="#app/plan">See plans</a>.':'Ask your manager about upgrading.'}${D.file?.phone?` Or <a href="https://wa.me/${waNum(D.file.phone)}" target="_blank" rel="noopener">open WhatsApp on this device</a>.`:''}</div></div>`;
   if(t.channel==='whatsapp' && st!=='connected') return `<div class="cmp-note">${I('wa')}<div>WhatsApp is not connected yet. <a href="#app/settings/channels">Connect it</a> to reply from here.${D.file?.phone?` Or <a href="https://wa.me/${waNum(D.file.phone)}" target="_blank" rel="noopener">open WhatsApp on this device</a>.`:''}</div></div>`;
   if(t.channel==='whatsapp' && !D.window_ends) return `<div class="cmp-note">${I('clock')}<div><b>The 24-hour reply window has closed.</b> WhatsApp only lets businesses reply within 24 hours of the patient's last message. When they message again, you can reply here. Reminder templates are coming soon.</div></div>`;
   const left = D.window_ends ? Math.max(0,Math.round((new Date(D.window_ends)-Date.now())/36e5)) : 0;
@@ -1944,7 +2026,8 @@ async function pChannels(){
   await loadChannels();
   const W=S.chan.whatsapp, E=S.chan.email, ro=!isMgr();
   const chip = st => `<span class="chip ${CHSTAT[st][1]}">${st==='connected'?I('check')+' ':''}${CHSTAT[st][0]}</span>`;
-  const wa = W.status==='off' ? `
+  const wa = !ENT().wa ? `<p class="note">Answer patients' WhatsApp messages from MdSuite, linked to their files.</p>${upgradeCard('On the Clinic and Medical Centre plans','Your '+esc(ENT().name)+' plan includes the email inbox. Upgrade to add WhatsApp.')}`
+    : W.status==='off' ? `
       <label for="ch-wa">Clinic WhatsApp number</label><input id="ch-wa" type="tel" inputmode="tel" value="${esc(W.address?prettyContact({channel:'whatsapp',contact:W.address}):(S.clinic.phone||''))}" placeholder="876 555 0100" ${ro?'disabled':''}>
       <p class="note small" style="margin-top:6px">Use the number patients already message. You can keep the WhatsApp Business app on the front desk phone. Messages sent from the phone also show up here.</p>
       <label class="check" style="margin-top:12px"><input type="checkbox" id="ch-wa-ok" ${ro?'disabled':''}><span>This clinic owns this number, and patients agreed to be contacted on WhatsApp.</span></label>
@@ -1969,7 +2052,7 @@ async function pChannels(){
     <button class="btn sm ghost" style="padding:0;margin-bottom:12px" data-go="settings">${I('back')} Settings</button>
     <p class="note" style="max-width:620px">Answer WhatsApp and email from MdSuite. Every conversation is matched to the patient's file, so your team sees who they're talking to and when they're booked.</p>
     <div class="grid2" style="margin-top:16px;align-items:start">
-      <div class="card chcard"><div class="row between"><div class="row" style="gap:12px"><span class="tile big wa">${I('wa')}</span><div><h3>WhatsApp Business</h3><div class="s">Official WhatsApp Business Platform</div></div></div>${chip(W.status)}</div>
+      <div class="card chcard"><div class="row between"><div class="row" style="gap:12px"><span class="tile big wa">${I('wa')}</span><div><h3>WhatsApp Business</h3><div class="s">Official WhatsApp Business Platform</div></div></div>${ENT().wa?chip(W.status):`<span class="chip grey">${I('key')} Not on your plan</span>`}</div>
         <div style="margin-top:16px">${wa}</div>
         <div class="soon">${I('phone')} WhatsApp calls in MdSuite are coming later.</div></div>
       <div class="card chcard"><div class="row between"><div class="row" style="gap:12px"><span class="tile big">${I('mail')}</span><div><h3>Email</h3><div class="s">Send and receive from your inbox</div></div></div>${chip(E.status)}</div>
@@ -2019,6 +2102,181 @@ document.addEventListener('keydown', e=>{
 });
 addEventListener('hashchange',()=>{ if(!location.hash.startsWith('#app/inbox')){ clearInterval(IB.timer); document.body.classList.remove('in-thread'); } });
 
+/* ============ Plans, pricing and billing ============ */
+const PLANS_FALLBACK = [
+  {tier:'solo',name:'Solo',blurb:'For one doctor running their own practice',monthly_jmd:7500,yearly_jmd:75000,max_doctors:1,max_logins:2,wa:false,wa_month:0,export:false,dash_full:false,sort:1},
+  {tier:'clinic',name:'Clinic',blurb:'For practices with a small team',monthly_jmd:15000,yearly_jmd:150000,max_doctors:5,max_logins:6,wa:true,wa_month:500,export:true,dash_full:true,sort:2},
+  {tier:'centre',name:'Medical Centre',blurb:'For larger centres with many doctors',monthly_jmd:30000,yearly_jmd:300000,max_doctors:null,max_logins:null,wa:true,wa_month:2000,export:true,dash_full:true,sort:3}];
+const EVERY_PLAN = ['Your own booking page and QR poster','Listing in the MdSuite doctor directory','Online intake forms with e-signature','Patient files and full visit history','Email confirmations, reminders and receipts','Calendar, check-in and checkout','Access log and 2-step sign-in'];
+const BILL = { cycle: LS.get('mds.cycle')||'monthly', plans:null };
+const jmd = n => 'J$'+Number(n).toLocaleString('en-JM');
+const lim = (n, one, many) => n==null ? `Unlimited ${many}` : `${n} ${n===1?one:many}`;
+
+function planLines(p){
+  return [
+    lim(p.max_doctors,'doctor','doctors'),
+    lim(p.max_logins,'team login','team logins'),
+    p.wa ? `WhatsApp and email inbox, ${p.wa_month.toLocaleString()} WhatsApp replies a month` : 'Email inbox (WhatsApp on Clinic and up)',
+    p.dash_full ? 'Full dashboard with any date range' : 'This month\'s dashboard',
+    p.export ? 'Patient contact list export' : null,
+    p.tier==='solo' ? 'Set it up yourself in minutes' : p.tier==='clinic' ? 'Guided setup call' : 'We set it up and help move your paper files',
+    p.tier==='centre' ? 'Priority support' : null,
+  ].filter(Boolean);
+}
+async function getPlans(){
+  if(BILL.plans) return BILL.plans;
+  try{ const r = await q(sb.from('plans').select('*').order('sort')); BILL.plans = (r&&r.length)?r:PLANS_FALLBACK; }catch(e){ BILL.plans = PLANS_FALLBACK; }
+  return BILL.plans;
+}
+const priceOf = p => BILL.cycle==='yearly' ? p.yearly_jmd : p.monthly_jmd;
+const cycleToggle = () => `<div class="seg cyc" role="group" aria-label="Billing"><button data-cyc="monthly" aria-pressed="${BILL.cycle==='monthly'}">Monthly</button><button data-cyc="yearly" aria-pressed="${BILL.cycle==='yearly'}">Yearly <span class="save">2 months free</span></button></div>`;
+
+function planCard(p, opts={}){
+  const pop = p.tier==='clinic', cur = opts.current===p.tier;
+  const per = BILL.cycle==='yearly' ? '/year' : '/month';
+  const sub = BILL.cycle==='yearly' ? `That's ${jmd(Math.round(p.yearly_jmd/12))} a month` : `or ${jmd(p.yearly_jmd)} a year`;
+  return `<div class="pcard ${pop?'pop':''} ${cur?'cur':''}">
+    ${pop?'<span class="pbadge">Most popular</span>':''}${cur?'<span class="pbadge cur">Your plan</span>':''}
+    <h3>${esc(p.name)}</h3><p class="pblurb">${esc(p.blurb||'')}</p>
+    <div class="pprice"><b>${jmd(priceOf(p))}</b><span>${per}</span></div><p class="psub">${sub}</p>
+    ${opts.cta||''}
+    <ul class="plist">${planLines(p).map(l=>`<li>${I('check')}<span>${esc(l)}</span></li>`).join('')}</ul>
+  </div>`;
+}
+
+/* ---------- public pricing page ---------- */
+async function pPricing(){
+  const plans = await getPlans();
+  const draw = () => {
+    app.innerHTML = `<div class="top clear"><a class="brand" href="#">${LOCKUP}</a><span class="grow"></span><a class="btn sm" href="#login?as=clinic">Clinic sign in</a></div>
+    <div class="wrap wide pricing">
+      <div class="phero"><span class="chip">${I('clock')} 7-day free trial · no card needed</span>
+        <h1 class="disp">Simple pricing<br><b>for clinics.</b></h1>
+        <p class="note">Every plan includes online booking, digital forms and patient files. Pay for the size of your team.</p>${cycleToggle()}</div>
+      <div class="pgrid">${plans.map(p=>planCard(p,{cta:`<a class="btn ${p.tier==='clinic'?'pri':'dark'} wide" href="#login?as=clinic&mode=up&tier=${p.tier}">Start 7-day free trial</a>`})).join('')}</div>
+      <div class="card every"><h3>Every plan includes</h3><ul class="plist two">${EVERY_PLAN.map(l=>`<li>${I('check')}<span>${esc(l)}</span></li>`).join('')}</ul></div>
+      <div class="sh"><h2>Questions</h2></div>
+      <div class="faq">
+        ${[['How does the free trial work?','You get 7 days to use MdSuite with real patients. No payment details needed. When the trial ends, your clinic is paused until you choose a plan. Nothing is deleted.'],
+           ['How do I pay?','By bank transfer, or by card where available. Pay monthly, or pay yearly and get 2 months free. We confirm your payment and switch your plan on, usually within one business day.'],
+           ['What happens if I don\'t renew?','You get 3 extra days after your plan ends. After that, online booking and your workspace are paused until you pay. Your patient records are kept safe.'],
+           ['Can I change plans?','Yes. Pick a different plan in Plan and billing at any time. Your new plan starts when the payment is confirmed.'],
+           ['Do patients pay anything?','No. Booking a doctor on MdSuite is free for patients.']]
+          .map(([qq,a])=>`<details class="card flat"><summary>${qq}</summary><p class="note">${a}</p></details>`).join('')}
+      </div>
+      ${FOOT()}</div>`;
+  };
+  draw(); BILL.redraw = draw;
+}
+
+/* ---------- in-app: plan status ---------- */
+async function loadPlan(){ try{ S.ps = await rpc('plan_status',{p_clinic:S.clinic.id}); }catch(e){ S.ps = null; } return S.ps; }
+const ENT = () => S.ps?.plan || PLANS_FALLBACK[1];
+const daysTo = iso => Math.ceil((new Date(iso)-Date.now())/864e5);
+
+function trialBar(){
+  const P=S.ps; if(!P) return '';
+  if(P.status==='trial'){ const d=Math.max(0,daysTo(P.trial_ends));
+    return `<a class="banner tb" href="#app/plan">${I('clock')}<div class="grow"><b>${d<=1?'Last day of your free trial':d+' days left in your free trial'}</b> · ${esc(P.plan.name)} plan</div><span class="btn sm pri">Choose plan</span></a>`; }
+  if(P.status==='grace') return `<a class="banner red tb" href="#app/plan">${I('alert')}<div class="grow"><b>Your plan has ended.</b> Renew within ${Math.max(1,3+daysTo(P.paid_until))} days to avoid a pause.</div><span class="btn sm pri">Renew</span></a>`;
+  if(P.status==='active' && P.paid_until && daysTo(P.paid_until)<=5) return `<a class="banner tb" href="#app/plan">${I('clock')}<div class="grow">Your ${esc(P.plan.name)} plan renews in ${daysTo(P.paid_until)} day${daysTo(P.paid_until)===1?'':'s'}.</div><span class="btn sm">Pay now</span></a>`;
+  return '';
+}
+const upgradeCard = (title, text) => `<div class="lockcard">${I('key')}<div class="grow"><b>${title}</b><div class="s">${text}</div></div>${isMgr()?`<a class="btn sm pri" href="#app/plan">See plans</a>`:''}</div>`;
+const meter = (label, used, max) => { const pct = max==null?0:Math.min(100,Math.round(100*used/Math.max(1,max)));
+  return `<div class="meter"><div class="row between"><span>${label}</span><b>${used}${max==null?'':' of '+max}</b></div><div class="bar"><i style="width:${max==null?6:pct}%" class="${pct>=100?'full':''}"></i></div></div>`; };
+
+async function pPlan(){
+  await loadPlan(); const P=S.ps; const plans = P?.plans || await getPlans();
+  const locked = P && !P.active;
+  const statusHero = !P ? '' : P.status==='trial' ? `<div class="phead trial"><span class="chip">${I('clock')} Free trial</span><h2>${Math.max(0,daysTo(P.trial_ends))} days left</h2><p>Your trial of the ${esc(P.plan.name)} plan ends ${dl(P.trial_ends)}. Choose a plan to keep going without a break.</p></div>`
+    : P.status==='active' ? `<div class="phead ok"><span class="chip">${I('check')} Active</span><h2>${esc(P.plan.name)} plan</h2><p>${P.paid_until?`Paid until ${dl(P.paid_until)} · ${P.billing==='yearly'?'yearly':'monthly'}`:'Active'}</p></div>`
+    : P.status==='grace' ? `<div class="phead warn"><span class="chip red">${I('alert')} Ended</span><h2>Renew to avoid a pause</h2><p>Your ${esc(P.plan.name)} plan ended ${dl(P.paid_until)}. You have a few days before your workspace pauses.</p></div>`
+    : `<div class="phead warn"><span class="chip red">${I('alert')} ${P.status==='suspended'?'Suspended':'Paused'}</span><h2>${P.status==='suspended'?'This clinic is suspended':'Your clinic is paused'}</h2><p>${P.status==='suspended'?'Contact MdSuite support.':(P.trial_ends&&P.tier&&!P.paid_until?'Your free trial has ended.':'Your plan has ended.')} Online booking and your workspace are paused until you choose a plan. Your patient records are safe.</p></div>`;
+  const pending = P?.pending ? `<div class="banner">${I('clock')}<div class="grow"><b>Payment sent for confirmation.</b> ${esc(plans.find(x=>x.tier===P.pending.tier)?.name||'')} plan, ${P.pending.billing}, ${jmd(P.pending.amount_jmd)}${P.pending.reference?' · ref '+esc(P.pending.reference):''}. We usually confirm within one business day.</div></div>` : '';
+  const usage = P ? `<div class="card"><h3>This plan's limits</h3>${meter('Doctors',P.usage.doctors,P.plan.max_doctors)}${meter('Team logins',P.usage.logins,P.plan.max_logins)}${P.plan.wa?meter('WhatsApp replies this month',P.usage.wa_month,P.plan.wa_month):''}</div>` : '';
+  const cards = plans.map(p=>planCard(p,{current:P?.status==='active'||P?.status==='grace'?P.tier:null,
+    cta: isMgr() ? `<button class="btn ${p.tier==='clinic'?'pri':'dark'} wide" data-buy="${p.tier}">${(P?.status==='active'&&P.tier===p.tier)?'Renew or pay ahead':'Choose '+esc(p.name)}</button>` : ''})).join('');
+  const hist = P?.history?.length ? `<div class="sh"><h2>Payments</h2></div><div class="list">${P.history.map(h=>`<div class="li"><span class="tile">${I('receipt')}</span><div class="grow"><div class="t">${esc(plans.find(x=>x.tier===h.tier)?.name||h.tier)} · ${h.billing} · ${jmd(h.amount_jmd)}</div><div class="s">${dl(h.created_at)}${h.period_end?' · covers to '+dl(h.period_end):''}${h.decision_note?' · '+esc(h.decision_note):''}</div></div><span class="chip ${({approved:'',pending:'amber',rejected:'red',cancelled:'grey'})[h.status]}">${({approved:'Confirmed',pending:'Waiting',rejected:'Not matched',cancelled:'Replaced'})[h.status]}</span></div>`).join('')}</div>` : '';
+  const body = `${statusHero}${pending}
+    ${isMgr()?'':`<div class="banner">${I('user')}<div>Only a clinic manager can choose or pay for a plan.</div></div>`}
+    <div class="row between" style="margin:18px 0 12px;flex-wrap:wrap;gap:10px"><h2 style="margin:0">Plans</h2>${cycleToggle()}</div>
+    <div class="pgrid in">${cards}</div>
+    ${usage?`<div style="margin-top:16px">${usage}</div>`:''}
+    ${hist}
+    <p class="note small" style="margin-top:16px">Prices are in Jamaican dollars. Questions about billing? ${BRAND.supportEmail?`Email <a href="mailto:${esc(BRAND.supportEmail)}">${esc(BRAND.supportEmail)}</a>`:'Contact the MdSuite team'}${BRAND.supportWhatsApp?` or <a href="https://wa.me/${BRAND.supportWhatsApp}" target="_blank" rel="noopener">WhatsApp us</a>`:''}.</p>`;
+  BILL.redraw = pPlan;
+  if(locked){
+    app.innerHTML = `<div class="top"><a class="brand" href="#app/plan">${LOCKUP}</a><span class="grow"></span>${S.clinics.length>1?`<button class="btn sm" data-go="switch">Switch clinic</button>`:''}<button class="btn sm" data-go="signout">Sign out</button></div>
+      <div class="wrap wide" style="max-width:1080px"><p class="note">${esc(S.clinic.name)}</p>${body}${FOOT()}</div>`;
+    document.body.classList.add('paywall');
+  } else {
+    document.body.classList.remove('paywall');
+    shell('more', body, {top:pageTop('Plan and billing')});
+  }
+}
+
+/* payment sheet */
+function buySheet(tier){
+  const p=(S.ps?.plans||BILL.plans||PLANS_FALLBACK).find(x=>x.tier===tier), amt=priceOf(p), B=BRAND.pay||{}, ref=`MDS-${S.clinic.code||''}`;
+  const hasBank = B.accountNumber && B.bankName;
+  const s=sheet(`${sheetHead('Pay for '+esc(p.name))}
+    <div class="paysum"><div><div class="s">${esc(p.name)} plan · ${BILL.cycle==='yearly'?'1 year':'1 month'}</div><b>${jmd(amt)}</b></div>${cycleToggle()}</div>
+    <div class="seg" style="margin-top:14px" role="group" aria-label="Payment method"><button data-pm="bank" aria-pressed="true">Bank transfer</button>${B.cardLink?'<button data-pm="card" aria-pressed="false">Card</button>':''}</div>
+    <div id="pm-bank">
+      ${hasBank?`<div class="bankbox">${[['Bank',B.bankName],['Branch',B.branch],['Account name',B.accountName],['Account number',B.accountNumber],['Account type',B.accountType],['Description',ref]].filter(x=>x[1]).map(([k,v])=>`<div class="row between"><span>${k}</span><b>${esc(v)}</b>${k==='Account number'||k==='Description'?`<button class="iconbtn sm" data-copy="${esc(v)}" aria-label="Copy ${k}">${I('link')}</button>`:''}</div>`).join('')}</div>
+        <p class="note small" style="margin-top:8px">Send ${jmd(amt)} and put <b>${esc(ref)}</b> in the description so we can match it.</p>`
+       :`<div class="banner">${I('alert')}<div>Bank details are being set up. ${BRAND.supportWhatsApp?`<a href="https://wa.me/${BRAND.supportWhatsApp}?text=${encodeURIComponent('Hi, I want to pay for the '+p.name+' plan for '+S.clinic.name)}" target="_blank" rel="noopener">Message us on WhatsApp</a> for payment details.`:'Contact the MdSuite team for payment details.'}</div></div>`}
+      <label for="pay-ref">Transfer reference from your bank</label><input id="pay-ref" placeholder="For example FT2612210045">
+    </div>
+    <div id="pm-card" hidden><p class="note">Pay securely by card on our payment page, then come back and tap “I've paid”.</p>${B.cardLink?`<a class="btn wide" style="margin-top:10px" href="${esc(B.cardLink)}" target="_blank" rel="noopener">${I('chev')} Open card payment</a>`:''}
+      <label for="pay-cref">Receipt or confirmation number</label><input id="pay-cref" placeholder="From your card receipt"></div>
+    <label for="pay-note">Note <span class="optl">(optional)</span></label><input id="pay-note" placeholder="Anything we should know">
+    <button class="btn pri wide" style="margin-top:16px" id="pay-go">I've paid</button>
+    <p class="note small center" style="margin-top:10px">We confirm your payment and switch your plan on, usually within one business day. You'll get an email.</p>`);
+  let method='bank';
+  s.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{ method=b.dataset.pm; s.querySelectorAll('[data-pm]').forEach(x=>x.setAttribute('aria-pressed',x===b)); s.querySelector('#pm-bank').hidden=method!=='bank'; s.querySelector('#pm-card').hidden=method!=='card'; });
+  s.querySelector('#pay-go').onclick=async ev=>{
+    const ref_ = method==='bank' ? s.querySelector('#pay-ref').value : s.querySelector('#pay-cref').value;
+    if((ref_||'').trim().length<3) return toast(method==='bank'?'Enter the transfer reference from your bank.':'Enter the receipt number.');
+    busy(ev.currentTarget,true);
+    try{ S.ps = await rpc('request_payment',{p_clinic:S.clinic.id,p_tier:tier,p_billing:BILL.cycle,p_method:method,p_reference:ref_,p_note:s.querySelector('#pay-note').value}); closeSheet(); toast('Thanks. We\'ll confirm your payment and email you.'); pPlan(); }
+    catch(e){ toast(e.message); busy(ev.currentTarget,false); }
+  };
+  BILL.sheetTier = tier;
+}
+
+/* ---------- admin: confirm payments (MdSuite team only) ---------- */
+const ADM = { tab:'pending' };
+async function pAdmin(){
+  let ok=false; try{ ok = await rpc('is_admin'); }catch(e){}
+  if(!ok){ app.innerHTML=`<div class="wrap"><div class="card empty" style="margin-top:40px">This page is for the MdSuite team.<div style="margin-top:12px"><a class="btn sm" href="#app">Back</a></div></div></div>`; return; }
+  app.innerHTML = `<div class="top"><a class="brand" href="#app">${LOCKUP}</a><span class="chip" style="margin-left:6px">Admin</span><span class="grow"></span><a class="btn sm" href="#app">Back to clinic</a></div><div class="wrap wide" style="max-width:1000px">${spin()}</div>`;
+  const plans = await getPlans(), nm = t => plans.find(x=>x.tier===t)?.name||t;
+  let rows=[], clinics=[];
+  try{ if(ADM.tab==='clinics') clinics = await rpc('admin_clinics'); else rows = await rpc('admin_payments',{p_status:ADM.tab==='pending'?'pending':null}); }catch(e){ toast(e.message); }
+  const tabs = `<div class="seg" style="margin:6px 0 16px">${[['pending','Waiting'],['all','All payments'],['clinics','Clinics']].map(([k,l])=>`<button data-adt="${k}" aria-pressed="${ADM.tab===k}">${l}</button>`).join('')}</div>`;
+  const pay = r => `<div class="card adm"><div class="row between" style="align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h3>${esc(r.clinic)}</h3><p class="note small">${esc([r.parish,r.phone,r.email].filter(Boolean).join(' · '))}${r.by_name?' · sent by '+esc(r.by_name):''}</p></div>
+      <div style="text-align:right"><b style="font-size:20px">${jmd(r.amount_jmd)}</b><div class="note small">${esc(nm(r.tier))} · ${r.billing} · ${r.method}</div></div></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">${r.reference?`<span class="chip">Ref ${esc(r.reference)}</span>`:''}<span class="chip grey">${dl(r.created_at)}, ${tl(r.created_at)}</span><span class="chip ${r.status==='pending'?'amber':r.status==='approved'?'':'grey'}">${r.status}</span><span class="chip grey">Now: ${esc(nm(r.cur_tier))} · ${r.plan}${r.paid_until?' to '+dl(r.paid_until):''}</span></div>
+    ${r.note?`<p class="note" style="margin-top:8px">“${esc(r.note)}”</p>`:''}
+    ${r.status==='pending'?`<div class="row" style="margin-top:14px;gap:8px"><button class="btn pri sm" data-adok="${r.id}">${I('check')} Confirm payment</button><button class="btn sm" data-adno="${r.id}">Not matched</button></div>`:''}</div>`;
+  const cl = c => `<div class="li"><span class="tile">${I('folder')}</span><div class="grow"><div class="t">${esc(c.name)}</div><div class="s">${esc(nm(c.tier))} · ${c.plan}${c.plan==='trial'?' to '+dl(c.trial_ends):c.paid_until?' to '+dl(c.paid_until):''} · ${c.doctors} doctor${c.doctors==1?'':'s'} · ${c.bookings_30d} bookings in 30 days</div></div><span class="chip ${c.active?'':'red'}">${c.active?'Active':'Paused'}</span></div>`;
+  app.querySelector('.wrap').innerHTML = `<h1 class="disp" style="font-size:36px">Payments</h1>${tabs}
+    ${ADM.tab==='clinics' ? `<div class="list">${clinics.map(cl).join('')||'<div class="empty">No clinics yet.</div>'}</div>` : rows.length ? rows.map(pay).join('') : `<div class="card empty"><div class="tile">${I('check')}</div>${ADM.tab==='pending'?'Nothing waiting. You\'re all caught up.':'No payments yet.'}</div>`}`;
+}
+
+document.addEventListener('click', async e=>{
+  const t=e.target;
+  const c=t.closest('[data-cyc]'); if(c){ BILL.cycle=c.dataset.cyc; LS.set('mds.cycle',BILL.cycle); if(document.querySelector('.sheet') && BILL.sheetTier){ closeSheet(); buySheet(BILL.sheetTier); } else if(BILL.redraw) BILL.redraw(); return; }
+  const b=t.closest('[data-buy]'); if(b) return buySheet(b.dataset.buy);
+  const at=t.closest('[data-adt]'); if(at){ ADM.tab=at.dataset.adt; return pAdmin(); }
+  const ok=t.closest('[data-adok]'); if(ok){ const s=sheet(`${sheetHead('Confirm this payment?')}<p class="note">Only confirm once the money is in your account. The clinic's plan switches on straight away and they get an email.</p><label for="ad-n">Note to clinic <span class="optl">(optional)</span></label><input id="ad-n"><button class="btn pri wide" style="margin-top:16px" id="ad-go">Confirm and switch plan on</button>`);
+    s.querySelector('#ad-go').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await rpc('admin_decide',{p_id:ok.dataset.adok,p_ok:true,p_note:s.querySelector('#ad-n').value}); closeSheet(); toast('Confirmed. Plan is on.'); pAdmin(); }catch(x){ toast(x.message); busy(ev.currentTarget,false); } }; return; }
+  const no=t.closest('[data-adno]'); if(no){ const s=sheet(`${sheetHead('Payment not matched')}<p class="note">The clinic gets an email asking them to check the reference and try again.</p><label for="ad-r">Reason</label><input id="ad-r" placeholder="No transfer with that reference yet"><button class="btn dark wide" style="margin-top:16px" id="ad-go">Send</button>`);
+    s.querySelector('#ad-go').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await rpc('admin_decide',{p_id:no.dataset.adno,p_ok:false,p_note:s.querySelector('#ad-r').value}); closeSheet(); pAdmin(); }catch(x){ toast(x.message); busy(ev.currentTarget,false); } }; return; }
+});
+
 /* ============ Router ============ */
 async function route(){
   closeSheet();
@@ -2031,7 +2289,8 @@ async function route(){
   if(h==='welcome') return welcomePage();
   if(h.startsWith('find')) return findPage();
   if(h.startsWith('d/')) return doctorPage(h.slice(2));
-  if(h.startsWith('login')) return loginChooser(new URLSearchParams(h.split('?')[1]||'').get('as'));
+  if(h==='pricing') return pPricing();
+  if(h.startsWith('login')){ const qs=new URLSearchParams(h.split('?')[1]||''); if(qs.get('tier')) LS.set('mds.tier',qs.get('tier')); if(qs.get('mode')==='up') return S.session?(location.hash='#app'):staffAuth('up'); return loginChooser(qs.get('as')); }
   if(h.startsWith('app')) return staffRoute(h);
   if(S.session && S.clinics.length) { location.hash='#app/today'; return; }
   return landing();
