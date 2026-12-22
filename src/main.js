@@ -16,6 +16,8 @@ async function route(){
   return landing();
 }
 window.addEventListener('hashchange', route);
+addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>8),{passive:true});
+addEventListener('hashchange',()=>document.body.classList.remove('scrolled'));
 (async function boot(){
   try{ const { data } = await sb.auth.getSession(); S.session = data.session; }catch(e){}
   if(S.session){ try{ S.clinics = await rpc('my_clinics'); }catch(e){} }

@@ -377,3 +377,29 @@ table.inv tr.tot td{font-weight:600;border-bottom:0;padding-top:12px}
 .okmark{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 18px 36px rgba(12,138,94,.35);animation:pop .4s ease-out}
 .okmark svg{width:40px;height:40px;stroke-width:2.4}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- MdSuite brand ---------- */
+.mark{display:block;height:22px;width:auto;flex:none;overflow:visible}
+.mark .m1{fill:url(#mg1)}.mark .m2{fill:url(#mg2)}.mark .m3{fill:url(#mg3)}
+.mark.dk .m1{fill:url(#mg1d)}
+.brand{gap:10px}
+.brand .mk{display:none}
+.brand .wm{font-size:22px;font-weight:300;letter-spacing:-.025em;color:var(--ink);line-height:1;white-space:nowrap}
+.wm b{font-weight:700;letter-spacing:-.035em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.side .brand{margin:2px 12px 26px}.side .brand .mark{height:20px}.side .brand .wm{font-size:21px}
+.splash{min-height:100vh;min-height:100dvh;display:grid;place-items:center}
+.splash .mark{height:46px;animation:mkbreathe 1.6s ease-in-out infinite}
+@keyframes mkbreathe{0%,100%{opacity:.5;transform:translateY(2px) scale(.97)}50%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.splash .mark{animation:none}}
+.foot-brand{display:flex;width:max-content;align-items:center;gap:7px;margin:0 auto 12px!important;text-decoration:none;opacity:.9}
+.foot-brand .mark{height:13px}.foot-brand .wm{font-size:15px;font-weight:300;color:var(--ink);letter-spacing:-.02em}
+.mob-mark{display:inline-block;margin:2px 0 14px}.mob-mark .mark{height:18px}
+@media (min-width:980px){.mob-mark{display:none}}
+.inv-foot{margin-top:22px;align-items:center}
+.powered{display:inline-flex;align-items:center;gap:6px;opacity:.75}.powered .mark{height:11px}.powered .wm{font-size:13px;font-weight:300;color:var(--ink)}
+@media print{.powered{opacity:1}}
+.top{transition:background .25s,box-shadow .25s}
+.top.clear{background:transparent}
+.scrolled .top.clear{background:rgba(237,243,240,.78);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.lowend.scrolled .top.clear{background:rgba(237,243,240,.97)}

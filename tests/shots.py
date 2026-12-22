@@ -2,7 +2,7 @@ import asyncio,re,sys
 from playwright.async_api import async_playwright
 html=open('../dist/index.html').read()
 mock=open('mock.js').read()
-html=re.sub(r'<script src="https://cdn[^>]*></script>','',html).replace('<div id="app"></div>','<div id="app"></div><script src="/mock.js"></script>')
+html=re.sub(r'<script src="https://cdn[^>]*></script>','',html).replace('<div id="app">','<script src="/mock.js"></script><div id="app">')
 errs=[]
 async def main():
   async with async_playwright() as p:

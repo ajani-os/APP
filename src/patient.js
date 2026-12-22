@@ -22,12 +22,12 @@ function hoursText(H){
 function bookRender(){
   const C = BK.C, c = C.clinic, step = BK.step;
   const type = C.types.find(t=>t.id===BK.type), prov = C.providers.find(p=>p.id===BK.prov);
-  const top = `<div class="top" style="background:transparent"><button class="iconbtn" data-bk="back" aria-label="Back">${I('back')}</button><div class="grow"><div class="ttl">${esc(c.name)}</div></div><span class="chip glass">Step ${step} of 5</span></div>`;
+  const top = `<div class="top clear"><button class="iconbtn" data-bk="back" aria-label="Back">${I('back')}</button><div class="grow"><div class="ttl">${esc(c.name)}</div></div><span class="chip glass">Step ${step} of 5</span></div>`;
   const bar = n => `<div class="steps">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
   let body = '';
   if(!c.open){ app.innerHTML = top+`<div class="wrap"><div class="empty"><div class="tile">${I('phone')}</div><h2>Online booking is paused</h2><p style="margin-top:6px">Please call ${esc(c.name)}${c.phone?' at <a href="tel:'+esc(c.phone)+'">'+esc(c.phone)+'</a>':''} to book.</p></div></div>`; return; }
   if(step===0){
-    app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#find" aria-label="All doctors">${I('back')}</a><span class="grow"></span>${acctBtn()}</div>
+    app.innerHTML = `<div class="top clear"><a class="iconbtn" href="#find" aria-label="All doctors">${I('back')}</a><span class="grow"></span>${acctBtn()}</div>
     <div class="wrap">
       <div class="orbart" style="margin-top:4px">${PULSE}<div class="in" style="padding-top:30px"><span class="chip glass">${I('pin')} ${esc([c.area,c.parish].filter(Boolean).join(', ')||'Jamaica')}</span>
         <h1 class="disp" style="margin-top:16px;font-size:40px">${esc(c.name)}</h1>
@@ -183,7 +183,7 @@ async function visitPage(tok, isNew){
   const ST = {booked:['Booked','blue'],arrived:['Checked in','amber'],with_doctor:['With the doctor',''],done:['Completed','grey'],no_show:['Missed','red'],cancelled:['Cancelled','red']}[V.status];
   const c = V.clinic, maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}`;
   const inv = V.invoice;
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#me" aria-label="My visits">${I('back')}</a><div class="ttl grow">Your visit</div></div>
+  app.innerHTML = `<div class="top clear"><a class="iconbtn" href="#me" aria-label="My visits">${I('back')}</a><div class="ttl grow">Your visit</div></div>
   <div class="wrap">
     ${isNew?`<div class="banner green">${I('check')}<div><b>You're booked.</b> Your form has been sent to ${esc(c.name)}. Save this page, or find it later under My visits.</div></div>`:''}
     <div class="hero" style="margin-top:14px"><div class="row between"><span class="chip">${ST[0]}</span><span class="s small">File ${esc(V.file_no)}</span></div>
@@ -211,7 +211,7 @@ function invoiceCard(inv,V){
 }
 function icsFor(V){
   const f = d => new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Docket//EN','BEGIN:VEVENT',`UID:${V.token}@docket`,`DTSTAMP:${f(Date.now())}`,`DTSTART:${f(V.starts_at)}`,`DTEND:${f(V.ends_at)}`,
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MdSuite//EN','BEGIN:VEVENT',`UID:${V.token}@mdsuite`,`DTSTAMP:${f(Date.now())}`,`DTSTART:${f(V.starts_at)}`,`DTEND:${f(V.ends_at)}`,
     `SUMMARY:${V.visit} at ${V.clinic.name}`,`LOCATION:${[V.clinic.address,V.clinic.parish].filter(Boolean).join(', ')}`,`DESCRIPTION:With ${V.provider}. Manage: ${location.origin}/#v/${V.token}`,
     'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Doctor visit','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='visit.ics'; a.click();
@@ -249,7 +249,7 @@ async function mePage(){
   const up = all.filter(v=>new Date(v.starts_at)>new Date() && v.status!=='cancelled').sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
   const past = all.filter(v=>!up.includes(v)).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
   const row = v => `<a class="li" href="#v/${v.token}"><span class="tile">${I(v.invoice?'receipt':'cal')}</span><div class="grow"><div class="t">${esc(v.visit)}</div><div class="s">${dl(v.starts_at)}, ${tl(v.starts_at)} · ${esc(v.clinic)}${v.patient?' · '+esc(firstName(v.patient)):''}</div></div>${v.status==='cancelled'?'<span class="chip red">Cancelled</span>':''}${I('chev')}</a>`;
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${acctBtn()}</div>
+  app.innerHTML = `<div class="top clear"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${acctBtn()}</div>
   <div class="wrap">
     <h1 class="disp" style="margin-top:6px">My <b>visits</b></h1>
     <div class="sh"><h2>Upcoming</h2></div>
@@ -297,7 +297,7 @@ async function findPage(){
      <div><div class="sp">${esc(d.specialty)}</div><div class="yr">${esc(d.clinic)}</div>${d.next_free?`<span class="free">${esc(freeLabel(d.next_free))}</span>`:''}</div>
      <div class="nm">${esc(d.name.replace(/^Dr\.?\s+/i,'Dr. '))}</div>
      <div class="ft"><div class="note">${d.km!=null&&FIND.near?d.km.toFixed(1)+' km away':esc(d.area||d.parish||'')}${d.from_price?'<br>from '+money(d.from_price):''}</div>${AV(d.name)}</div></a>`;
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${acctBtn()}</div>
+  app.innerHTML = `<div class="top clear"><a class="brand" href="#">${BRANDMARK}</a><span class="grow"></span>${acctBtn()}</div>
   <div class="wrap wide">
     <div class="row between" style="align-items:flex-end;flex-wrap:wrap;gap:14px;margin-top:4px">
       <h1 class="disp">Find a<br><b>doctor</b></h1>
@@ -355,7 +355,7 @@ async function doctorPage(id){
   const days=[]; for(let i=0;i<14;i++){ const d=addDays(today(),i); const h=C.hours.find(x=>x.weekday===dow(d)); days.push({d,closed:!h||h.closed}); }
   UI.doc.day = (D.next_free && ymd(D.next_free)) || days.find(x=>!x.closed)?.d;
   const maps=`https://www.google.com/maps/search/?api=1&query=${c.lat!=null?c.lat+','+c.lng:encodeURIComponent(c.name+' '+(c.address||'')+' '+(c.parish||'')+' Jamaica')}`;
-  app.innerHTML = `<div class="top" style="background:transparent"><button class="iconbtn" onclick="history.length>1?history.back():location.hash='#find'" aria-label="Back">${I('back')}</button><span class="grow"></span><button class="iconbtn" data-share aria-label="Share">${I('link')}</button></div>
+  app.innerHTML = `<div class="top clear"><button class="iconbtn" onclick="history.length>1?history.back():location.hash='#find'" aria-label="Back">${I('back')}</button><span class="grow"></span><button class="iconbtn" data-share aria-label="Share">${I('link')}</button></div>
   <div class="wrap">
     <div class="orbart sm" style="margin-top:4px">${PULSE}<div class="in" style="padding-top:26px">
       <span class="chip glass">${esc(D.specialty)}</span>

@@ -24,7 +24,7 @@ async function loadClinic(){
 function shell(tab, inner, opts={}){
   const c=S.clinic;
   const navBtn = ([k,l,i]) => `<button class="nav" data-go="${k}" aria-current="${tab===k?'page':'false'}">${I(i)}<span>${l}</span></button>`;
-  const side = `<aside class="side"><a class="brand" href="#app">${BRANDMARK}${esc(BRAND.name)}</a>
+  const side = `<aside class="side"><a class="brand" href="#app">${LOCKUP}</a>
     ${NAV.slice(0,4).map(navBtn).join('')}${navBtn(['forms','Forms','form'])}${navBtn(['team','Team','users'])}${navBtn(['settings','Settings','settings'])}${isMgr()?navBtn(['activity','Access log','log']):''}
     <span class="grow"></span><div class="clinicbox"><div class="small" style="font-weight:700">${esc(c.name)}</div><div class="note small">${esc(S.myName)} · ${ROLE[S.role]}</div>
     ${S.clinics.length>1?`<button class="btn sm ghost" style="padding:0;margin-top:6px" data-go="switch">Switch clinic</button>`:''}</div></aside>`;
@@ -42,7 +42,7 @@ const pageTop = (title, right='') => `<div class="top ws-top" style="background:
 
 /* ---------- auth ---------- */
 function staffAuth(mode='in'){
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#login" aria-label="Back">${I('back')}</a><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
+  app.innerHTML = `<div class="top clear"><a class="iconbtn" href="#login" aria-label="Back">${I('back')}</a><a class="brand" href="#">${LOCKUP}</a></div>
   <div class="wrap" style="max-width:460px"><div class="orbart sm" style="min-height:120px;margin-bottom:6px">${PULSE}</div>
     <h1 class="disp" style="margin-top:20px;font-size:40px">${mode==='up'?'Create your<br><b>clinic account</b>':'Clinic<br><b>sign in</b>'}</h1>
     <p class="note" style="margin-top:6px">${mode==='up'?'For doctors, clinic managers and reception staff.':'Welcome back.'}</p>
@@ -72,7 +72,7 @@ document.addEventListener('click', async e => {
 
 /* ---------- onboarding ---------- */
 function onboarding(){
-  app.innerHTML = `<div class="top"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span><button class="btn sm" data-ob="out">Sign out</button></div>
+  app.innerHTML = `<div class="top"><a class="brand" href="#">${LOCKUP}</a><span class="grow"></span><button class="btn sm" data-ob="out">Sign out</button></div>
   <div class="wrap">
     <h1 class="disp" style="margin-top:14px;font-size:40px">Set up your<br><b>clinic</b></h1><p class="note" style="margin-top:6px">Takes about two minutes. You can change everything later in Settings.</p>
     <div class="card" style="margin-top:18px">
@@ -129,7 +129,7 @@ async function pToday(){
   const hr=+fmt(Date.now(),{hour:'numeric',hour12:false}), greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   const left = groups.upcoming.filter(r=>new Date(r.ends_at)>new Date()), next = left[0], late = groups.upcoming.length-left.length;
   shell('today', `
-    <div class="row between hello" style="align-items:flex-end"><div><p class="note">${dlong(Date.now())}</p><h1 class="disp" style="font-size:38px">${greet},<br><b>${esc(firstName(S.myName))}</b></h1></div><button class="btn pri" data-new="book" aria-label="New booking">${I('plus')}<span class="hide-sm">New booking</span></button></div>
+    <a class="mob-mark" href="#app" aria-label="MdSuite">${MARK()}</a><div class="row between hello" style="align-items:flex-end"><div><p class="note">${dlong(Date.now())}</p><h1 class="disp" style="font-size:38px">${greet},<br><b>${esc(firstName(S.myName))}</b></h1></div><button class="btn pri" data-new="book" aria-label="New booking">${I('plus')}<span class="hide-sm">New booking</span></button></div>
     <div class="grid2">
       <div class="hero"><div class="row between"><span class="chip">${I('door')} Waiting room</span><span class="s small">${waiting.length} waiting</span></div>
         ${waiting.length?`<h2 style="margin-top:14px;color:#fff">${esc(waiting[0].file.full_name)}</h2><p class="s">${esc(waiting[0].visit_name)} · arrived ${tl(waiting[0].arrived_at||waiting[0].starts_at)}</p><div class="row" style="margin-top:14px"><button class="btn sm" data-file="${waiting[0].file.id}">Open file</button></div>`:`<h2 style="margin-top:14px;color:#fff">No one waiting</h2><p class="s">Mark patients arrived when they come in.</p>`}</div>
@@ -278,7 +278,7 @@ async function invoiceView(id){
    <table class="inv" style="margin-top:16px">${inv.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${money(i.price*(i.qty||1))}</td></tr>`).join('')}
    ${+inv.discount?`<tr><td>Discount</td><td>−${money(inv.discount)}</td></tr>`:''}<tr class="tot"><td>Total</td><td>${money(inv.total)}</td></tr>
    ${+inv.insurance_cover?`<tr><td>Insurance</td><td>−${money(inv.insurance_cover)}</td></tr>`:''}<tr><td>Paid${inv.method?' ('+esc(inv.method)+')':''}</td><td>${money(inv.paid)}</td></tr><tr class="tot"><td>Balance due</td><td>${money(bal)}</td></tr></table>
-   ${inv.note?`<p class="note" style="margin-top:12px">${esc(inv.note)}</p>`:''}<p class="note small" style="margin-top:20px">Thank you for visiting ${esc(c.name)}.</p></div>`);
+   ${inv.note?`<p class="note" style="margin-top:12px">${esc(inv.note)}</p>`:''}<div class="row between inv-foot"><p class="note small">Thank you for visiting ${esc(c.name)}.</p><span class="powered">${MARK()}<span class="wm"><b>Md</b>Suite</span></span></div></div>`);
 }
 
 /* ---------- patients ---------- */
@@ -503,8 +503,9 @@ function poster(){
   const c=S.clinic, link=`${location.origin}/#c/${c.slug}`;
   let svg=''; try{ const qr=qrcode(0,'M'); qr.addData(link); qr.make(); svg=qr.createSvgTag({cellSize:8,margin:2,scalable:true}); }catch(e){ svg='<p>QR unavailable</p>'; }
   const w=window.open('','_blank'); if(!w) return toast('Allow pop-ups to print the poster.');
-  w.document.write(`<!doctype html><title>${esc(c.name)} poster</title><style>body{font-family:Arial,sans-serif;text-align:center;padding:40px;color:#0F1A16}h1{font-size:44px;margin:10px 0}p{font-size:22px;color:#33413B}.q{width:360px;height:360px;margin:30px auto}.q svg{width:100%;height:100%}.s{font-size:16px;color:#6B7C75;margin-top:30px}</style>
-   <p style="color:#0B7A55;font-weight:bold;letter-spacing:.06em">SKIP THE CLIPBOARD</p><h1>${esc(c.name)}</h1><p>Scan to book your visit and fill in your forms on your phone.</p><div class="q">${svg}</div><p class="s">${esc(link)}</p><script>setTimeout(()=>print(),300)<\/script>`);
+  const pm=`<svg viewBox="4 3 388 171" style="height:20px;width:auto;vertical-align:-3px"><path fill="#A6DEC3" d="${MARKP[0]}"/><path fill="#159467" d="${MARKP[1]}"/><path fill="#6F62E4" d="${MARKP[2]}"/></svg>`;
+  w.document.write(`<!doctype html><title>${esc(c.name)} poster</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet"><style>body{font-family:Outfit,Arial,sans-serif;text-align:center;padding:40px;color:#0F1A16}h1{font-size:44px;margin:10px 0}p{font-size:22px;color:#33413B}.q{width:360px;height:360px;margin:30px auto}.q svg{width:100%;height:100%}.s{font-size:16px;color:#6B7C75;margin-top:30px}.pb{display:inline-flex;align-items:center;gap:8px;margin-top:40px;font-size:18px;font-weight:300;color:#0D1412}.pb b{font-weight:700}</style>
+   <p style="color:#0B7A55;font-weight:bold;letter-spacing:.06em">SKIP THE CLIPBOARD</p><h1>${esc(c.name)}</h1><p>Scan to book your visit and fill in your forms on your phone.</p><div class="q">${svg}</div><p class="s">${esc(link)}</p><p class="pb">${pm}<span><b>Md</b>Suite</span></p><script>setTimeout(()=>print(),700)<\/script>`);
   w.document.close();
 }
 async function pSecurity(){
@@ -518,7 +519,7 @@ document.addEventListener('click', async e => {
   const t=e.target.closest('button'); if(!t) return;
   if(t.hasAttribute('data-mfaon')){ busy(t,true); try{
       const { data:old } = await sb.auth.mfa.listFactors(); for(const x of (old?.totp||[]).filter(x=>x.status!=='verified')) await sb.auth.mfa.unenroll({factorId:x.id});
-      const r=await q(sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Docket '+Date.now()}));
+      const r=await q(sb.auth.mfa.enroll({factorType:'totp',friendlyName:'MdSuite '+Date.now()}));
       $('#mfa-box').innerHTML=`<ol class="note" style="margin-top:14px;padding-left:18px"><li>Open your authenticator app and scan this code.</li><li>Type the 6-digit code it shows.</li></ol><div class="qrbox" style="margin-top:10px"><img src="${r.totp.qr_code}" alt="QR code for your authenticator app"></div><p class="note small" style="margin-top:8px;word-break:break-all">Can't scan? Enter this key: ${esc(r.totp.secret)}</p><label for="mfa-v">Code</label><input id="mfa-v" inputmode="numeric" maxlength="6"><button class="btn pri" style="margin-top:12px" data-mfaverify="${r.id}">Confirm</button>`;
       t.remove(); }catch(x){ toast(x.message); busy(t,false); } }
   if(t.dataset.mfaverify){ busy(t,true); try{ const ch=await q(sb.auth.mfa.challenge({factorId:t.dataset.mfaverify})); await q(sb.auth.mfa.verify({factorId:t.dataset.mfaverify,challengeId:ch.id,code:$('#mfa-v').value.trim()})); toast('2-step sign-in is on.'); pSecurity(); }catch(x){ toast(x.message); busy(t,false); } }

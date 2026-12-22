@@ -1,5 +1,5 @@
-/* ============ Docket core ============ */
-const BRAND = /*BRAND*/{"name":"Docket","tagline":"Bookings, forms and patient files for private clinics.","supportEmail":"","supportWhatsApp":""}/*END*/;
+/* ============ MdSuite core ============ */
+const BRAND = /*BRAND*/{"name":"MdSuite","tagline":"Bookings, forms and patient files for private clinics.","supportEmail":"","supportWhatsApp":""}/*END*/;
 const CFG = { url:'https://isrtkfnbbbektxprhgjx.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzcnRrZm5iYmJla3R4cHJoZ2p4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4OTE5MjAsImV4cCI6MjExMzQ2NzkyMH0.0RkyCxI-a8-KIgqROuRJDGK72mOLayC8vuNB6da8SmY' };
 const FROM_AUTH_LINK = /access_token|refresh_token|type=(magiclink|signup|recovery|email)|[?&]code=/.test(location.hash+location.search);
 const sb = window.MOCK_SB || window.supabase.createClient(CFG.url, CFG.key, { auth:{ persistSession:true, detectSessionInUrl:true } });
@@ -86,7 +86,11 @@ const P = {
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
 };
 const I = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
-const BRANDMARK = `<span class="mk">${I('plus')}</span>`;
+const MARKP = /*MARKP*/[]/*END*/;
+const MARK = (cls='') => `<svg class="mark ${cls}" viewBox="4 3 388 171" aria-hidden="true" focusable="false"><path class="m1" d="${MARKP[0]}"/><path class="m2" d="${MARKP[1]}"/><path class="m3" d="${MARKP[2]}"/></svg>`;
+const WORDMARK = `<span class="wm"><b>Md</b>Suite</span>`;
+const BRANDMARK = `${MARK()}<span class="sr">${'MdSuite'}</span>`;        // icon only (compact bars)
+const LOCKUP = `${MARK()}${WORDMARK}`;                                   // icon + wordmark
 const PULSE = `<svg class="pulse" viewBox="0 0 400 120" aria-hidden="true"><path d="M4 74 H128 L146 74 L160 40 L178 104 L198 18 L216 88 L230 74 H300"/><circle class="dot" cx="306" cy="74" r="9"/></svg>`;
 const acctBtn = () => S.session ? `<a class="iconbtn on" href="#me" aria-label="My account, signed in">${esc((S.session.user.email||'?')[0].toUpperCase())}</a>` : `<a class="btn sm" href="#login">Sign in</a>`;
 
@@ -109,7 +113,7 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') closeSheet(); }
 if((navigator.deviceMemory && navigator.deviceMemory<=3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=4 && /Android/i.test(navigator.userAgent))) document.body.classList.add('lowend');
 
 /* ---------- footer + legal ---------- */
-const FOOT = () => `<div class="foot"><a href="#privacy">Privacy</a>·<a href="#terms">Terms</a>${BRAND.supportEmail?`·<a href="mailto:${esc(BRAND.supportEmail)}">Contact</a>`:''}<div style="margin-top:6px">© ${new Date().getFullYear()} ${esc(BRAND.name)} · Made in Jamaica</div></div>`;
+const FOOT = () => `<div class="foot"><a class="foot-brand" href="#" aria-label="MdSuite home">${MARK()}${WORDMARK}</a><a href="#privacy">Privacy</a>·<a href="#terms">Terms</a>${BRAND.supportEmail?`·<a href="mailto:${esc(BRAND.supportEmail)}">Contact</a>`:''}<div style="margin-top:6px">© ${new Date().getFullYear()} ${esc(BRAND.name)} · Made in Jamaica</div></div>`;
 function legal(kind){
   const N = esc(BRAND.name);
   const privacy = `<h1>Privacy notice</h1><p class="note">Last updated ${dobFmt(today())}</p>
@@ -126,7 +130,7 @@ function legal(kind){
   <h3>Patients</h3><ul><li>Give true and complete information on your forms. Your doctor relies on it.</li><li>Cancel or reschedule if you cannot make your visit.</li></ul>
   <h3>Clinics</h3><ul><li>Clinics are responsible for the care they give and the records they keep.</li><li>Clinics agree to our data processing terms, keep staff logins private, and remove staff who leave.</li><li>Subscriptions are billed monthly after the free trial.</li></ul>
   <h3>Changes</h3><p>We will tell you in the app before important changes to these terms.</p>`;
-  app.innerHTML = `<div class="top"><button class="iconbtn" onclick="history.length>1?history.back():location.hash=''" aria-label="Back">${I('back')}</button><a class="brand" href="#">${BRANDMARK}${N}</a></div><div class="wrap legal">${kind==='terms'?terms:privacy}${FOOT()}</div>`;
+  app.innerHTML = `<div class="top"><button class="iconbtn" onclick="history.length>1?history.back():location.hash=''" aria-label="Back">${I('back')}</button><a class="brand" href="#">${LOCKUP}</a></div><div class="wrap legal">${kind==='terms'?terms:privacy}${FOOT()}</div>`;
 }
 
 /* ---------- avatars, constants ---------- */
@@ -143,7 +147,7 @@ async function landing(){
   app.innerHTML = spin();
   try{ [meta, docs] = await Promise.all([rpc('directory_meta'), rpc('directory',{p_parish:null,p_specialty:null,p_q:null})]); }catch(e){}
   const faces = docs.slice(0,4).map(d=>AV(d.name)).join('');
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a><span class="grow"></span>${acctBtn()}</div>
+  app.innerHTML = `<div class="top clear"><a class="brand" href="#">${LOCKUP}</a><span class="grow"></span>${acctBtn()}</div>
   <div class="wrap wide" style="max-width:1080px">
     <div class="grid2" style="align-items:center;margin-top:6px">
       <div>
@@ -173,7 +177,7 @@ async function landing(){
 /* ---------- sign in chooser ---------- */
 function loginChooser(as){
   if(as==='clinic') return staffAuth('in');
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="iconbtn" href="#" aria-label="Back">${I('back')}</a><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
+  app.innerHTML = `<div class="top clear"><a class="iconbtn" href="#" aria-label="Back">${I('back')}</a><a class="brand" href="#">${LOCKUP}</a></div>
   <div class="wrap">
     <h1 class="disp" style="margin-top:14px;font-size:40px">Sign in<br><span class="soft">as a</span> <b>patient</b> <span class="soft">or</span> <b>clinic.</b></h1>
     <div style="display:grid;gap:12px;margin-top:24px">
@@ -200,7 +204,7 @@ async function mfaPrompt(){
 async function welcomePage(){
   if(!S.session){ location.hash='#login'; return; }
   const staff = S.clinics.length>0, em = S.session.user.email||'';
-  app.innerHTML = `<div class="top" style="background:transparent"><a class="brand" href="#">${BRANDMARK}${esc(BRAND.name)}</a></div>
+  app.innerHTML = `<div class="top clear"><a class="brand" href="#">${LOCKUP}</a></div>
   <div class="wrap welcome">
     <div class="okmark">${I('check')}</div>
     <h1 class="disp" style="margin-top:22px;font-size:42px">You're<br><b>signed in.</b></h1>

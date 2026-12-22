@@ -1,4 +1,4 @@
-# Docket (working name)
+# MdSuite (working name)
 
 Online booking, digital intake forms and patient files for private clinics in Jamaica.
 
