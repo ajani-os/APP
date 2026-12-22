@@ -4,12 +4,12 @@ async function route(){
   const h = decodeURIComponent(location.hash.replace(/^#\/?/,''));
   window.scrollTo(0,0);
   if(h==='privacy'||h==='terms') return legal(h);
-  if(h.startsWith('c/')) return clinicPage(h.slice(2).split('/')[0]);
-  if(h.startsWith('v/')){ const [,tok,flag]=h.split('/'); return visitPage(tok, flag==='new'); }
+  if(h.startsWith('c/')){ const [path,qs]=h.slice(2).split('?'); return clinicPage(path.split('/')[0], new URLSearchParams(qs||'')); }
+  if(h.startsWith('v/')){ const [,tok,flag]=h.split('/'); return visitPage(tok, flag==='new', flag==='in'); }
   if(h==='me') return mePage();
   if(h==='welcome') return welcomePage();
-  if(h.startsWith('find')) return findPage();
-  if(h.startsWith('d/')) return doctorPage(h.slice(2));
+  if(h.startsWith('find')){ UI.fromDir=1; return findPage(); }
+  if(h.startsWith('d/')){ UI.fromDir=1; return doctorPage(h.slice(2).split('?')[0]); }
   if(h==='pricing') return pPricing();
   if(h.startsWith('login')){ const qs=new URLSearchParams(h.split('?')[1]||''); if(qs.get('tier')) LS.set('mds.tier',qs.get('tier')); if(qs.get('mode')==='up') return S.session?(location.hash='#app'):staffAuth('up'); return loginChooser(qs.get('as')); }
   if(h.startsWith('app')) return staffRoute(h);
@@ -17,6 +17,10 @@ async function route(){
   return landing();
 }
 window.addEventListener('hashchange', route);
+const ERRS={n:0};
+function reportErr(msg,src){ try{ if(ERRS.n++>=5||!msg||/ResizeObserver|Script error/i.test(msg)) return; sb.rpc('log_error',{p_msg:String(msg).slice(0,500),p_src:src?String(src).slice(0,300):null,p_page:location.hash.slice(0,120),p_ua:navigator.userAgent.slice(0,200)}).then(()=>{},()=>{}); }catch(e){} }
+addEventListener('error',e=>reportErr(e.message,(e.filename||'')+':'+(e.lineno||'')));
+addEventListener('unhandledrejection',e=>reportErr(e.reason&&(e.reason.message||e.reason),'promise'));
 addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>8),{passive:true});
 addEventListener('hashchange',()=>document.body.classList.remove('scrolled'));
 (async function boot(){

@@ -44,6 +44,7 @@ function listPane(cur){
       <button class="pill" data-ibst aria-pressed="${IB.status==='done'}" title="Show conversations marked done">${I('check')} Done</button></div>
     </div>
     ${setupStrip()}
+    ${(IB.reqs||[]).length?`<div class="rqs"><div class="rqh">${I('inbox')} Booking requests <span class="nb">${IB.reqs.length}</span></div>${IB.reqs.map(r=>`<button class="rq" data-rq="${r.id}">${AV(r.name)}<div class="grow"><div class="row between"><b>${esc(r.name)}</b><span class="tht">${ago(r.created_at)}</span></div><div class="thp">${esc([r.visit,r.provider,r.preferred].filter(Boolean).join(' · ')||'Wants a visit')}</div><div class="tags">${r.match?`<span class="chip ret">${I('folder')} Matches ${esc(r.match.file_no)}${r.match.last?' · last visit '+monthsAgo(r.match.last):''}</span>`:'<span class="chip grey">New patient</span>'}${r.status==='offered'?'<span class="chip blue">Times sent</span>':''}</div></div></button>`).join('')}</div>`:''}
     <div class="ibl-list" id="ib-list">${IB.list.length?IB.list.map(t=>threadRow(t,cur)).join(''):`<div class="empty small" style="padding:40px 16px"><div class="tile">${I('inbox')}</div>${IB.status==='done'?'Nothing marked done yet.':IB.q?'No messages match your search.':'No messages yet. When patients message your WhatsApp or reply to your emails, they show up here.'}</div>`}</div>
   </div>`;
 }
@@ -84,6 +85,7 @@ function threadPane(D){
       <button class="iconbtn hide-lg" data-go="inbox" aria-label="Back to inbox">${I('back')}</button>
       <span class="thav">${AV(name)}${chBadge(t.channel)}</span>
       <div class="grow" style="min-width:0"><b class="ibt-n">${esc(name)}</b><div class="s">${CHN[t.channel][0]} · ${prettyContact(t)}</div></div>
+      <button class="btn sm pri" data-thbook>${I('cal')}<span class="hide-sm"> Book</span></button>
       <button class="btn sm" data-thdone="${t.status==='done'?'open':'done'}">${t.status==='done'?'Reopen':I('check')+'<span class="hide-sm"> Done</span>'}</button>
     </div>
     <div class="ibt-ctx">${f?`<button class="chip" data-file="${f.id}">${I('folder')} ${esc(f.file_no)} · Open file</button>${D.next_visit?`<span class="chip blue">${I('cal')} Next visit ${dl(D.next_visit.starts_at)}, ${tl(D.next_visit.starts_at)}</span>`:''}`
@@ -94,7 +96,7 @@ function threadPane(D){
 }
 
 async function loadList(){
-  IB.list = await rpc('inbox_list',{p_clinic:S.clinic.id,p_channel:IB.ch||null,p_q:IB.q||null,p_status:IB.status});
+  [IB.list, IB.reqs] = await Promise.all([rpc('inbox_list',{p_clinic:S.clinic.id,p_channel:IB.ch||null,p_q:IB.q||null,p_status:IB.status}), rpc('requests_list',{p_clinic:S.clinic.id}).catch(()=>[])]);
 }
 
 async function pInbox(id){
@@ -229,8 +231,27 @@ async function pChannels(){
       </ul></div>`, {top:pageTop('Connected channels')});
 }
 
+function requestSheet(r){
+  const s=sheet(`${sheetHead('Booking request')}
+    <div class="summary">${AV(r.name)}<div class="grow"><b>${esc(r.name)}</b><div class="note small">${esc(r.phone)}${r.email?' · '+esc(r.email):''}</div></div></div>
+    ${r.match?`<div class="banner green">${I('folder')}<div><b>Matches an existing file: ${esc(r.match.file_no)}.</b>${r.match.last?' Last visit '+monthsAgo(r.match.last)+'.':''}</div></div>`:''}
+    <div class="list" style="margin-top:10px">${[['Visit',r.visit],['Doctor',r.provider],['Prefers',r.preferred],['Note',r.note],['Sent',dl(r.created_at)+', '+tl(r.created_at)],['WhatsApp',r.wa_consent?'Agreed to WhatsApp messages':'No WhatsApp consent']].filter(x=>x[1]).map(([k,v])=>`<div class="li"><div class="grow"><div class="s">${k}</div><div class="t">${esc(v)}</div></div></div>`).join('')}</div>
+    <div class="grid2" style="margin-top:16px"><button class="btn pri wide" id="rq-book">${I('cal')} Book them in</button><button class="btn wide" id="rq-offer">${I('clock')} Send times</button></div>
+    <div id="rq-out"></div>
+    <button class="btn ghost wide" style="margin-top:8px" id="rq-close">Close request</button>`);
+  s.querySelector('#rq-book').onclick=()=>{ closeSheet(); bookSheet('book', r.match?{id:r.match.id,full_name:r.name,file_no:r.match.file_no,phone:r.phone}:null, {source:'request',request:r.id,prov:r.provider_id,type:r.visit_type_id,prefill:{full_name:r.name,phone:r.phone,email:r.email}}); };
+  s.querySelector('#rq-offer').onclick=async ev=>{ busy(ev.currentTarget,true);
+    try{ const o=await rpc('request_offer',{p_id:r.id}); const times=(o.slots||[]).map(t=>`${dl(t)} ${tl(t)}`);
+      const msg=`Hi ${r.name.split(' ')[0]}, this is ${S.clinic.name}. Thanks for your request. We can see you:\n${times.map(x=>'• '+x).join('\n')}\nReply with the one that suits you, or book here: ${o.link}`;
+      s.querySelector('#rq-out').innerHTML=`<div class="banner green" style="margin-top:12px">${I('check')}<div>${o.emailed?'Times emailed to the patient.':'This patient has no email.'} ${times.length?'Open times: '+esc(times.join(', ')):'No open times in the next 2 weeks.'}</div></div><a class="btn wide" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${waNum(r.phone)}?text=${encodeURIComponent(msg.replace(/\\n/g,'\n'))}">${I('wa')} Send the times on WhatsApp</a>`;
+      busy(ev.currentTarget,false); loadList().then(()=>{ if(location.hash.startsWith('#app/inbox')) drawInbox(IB.D?.thread?.id); }); }
+    catch(e){ toast(e.message); busy(ev.currentTarget,false); } };
+  s.querySelector('#rq-close').onclick=async ev=>{ busy(ev.currentTarget,true); try{ await rpc('request_set',{p_id:r.id,p_status:'closed',p_appt:null}); closeSheet(); await loadList(); drawInbox(IB.D?.thread?.id); }catch(e){ toast(e.message); busy(ev.currentTarget,false); } };
+}
 document.addEventListener('click', async e=>{
   const t=e.target;
+  const rq=t.closest('[data-rq]'); if(rq){ const r=(IB.reqs||[]).find(x=>x.id===rq.dataset.rq); if(r) requestSheet(r); return; }
+  if(t.closest('[data-thbook]')){ const D=IB.D, th=D.thread, f=D.file; return bookSheet('book', f?{id:f.id,full_name:f.full_name,file_no:f.file_no,phone:f.phone}:null, {source:th.channel==='whatsapp'?'whatsapp':'desk', prefill:{full_name:th.contact_name||'', phone:th.channel==='whatsapp'?th.contact:'', email:th.channel==='email'?th.contact:''}}); }
   const th=t.closest('[data-th]'); if(th){ location.hash='#app/inbox/'+th.dataset.th; return; }
   const ch=t.closest('[data-ibch]'); if(ch){ IB.ch=ch.dataset.ibch; await loadList(); drawInbox(IB.D?.thread?.id); return; }
   if(t.closest('[data-ibst]')){ IB.status=IB.status==='open'?'done':'open'; await loadList(); drawInbox(IB.D?.thread?.id); return; }

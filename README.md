@@ -24,3 +24,11 @@ Server functions (Supabase project isrtkfnbbbektxprhgjx):
 - When a trial or paid period ends (paid plans get 3 extra days), the clinic is locked out of everything except Plan and billing, and online booking stops. Records are kept.
 - Clinics pay by bank transfer (or a card link) and tap "I've paid". You confirm it at `#app/admin` (only emails in `private.config` key `admin_emails` can open it). The plan switches on and the clinic is emailed.
 - Bank details and an optional card payment link go in `src/brand.json` under `pay`.
+
+## Front desk and growth features
+- Front Desk Mode (#app/desk): one search box, register, check in walk-in, book, today's queue with one-tap Check in and Seen.
+- QR poster opens #c/<slug>?src=qr: "I'm at the clinic now" checks the patient in straight into the queue.
+- Every booking has a source: directory, request, link, qr, whatsapp, desk, phone, walkin. Dashboard shows "MdSuite sent you X bookings".
+- Returning patients show "last visit X months ago" before they arrive. CSV import brings in contacts only (name, phone, email, last visit).
+- Staff notes, WhatsApp consent, waitlist (patients join, staff notified on cancel), deposit rule per visit type with the clinic's own payment link.
+- Clinics without an active plan stay listed and take booking requests (emailed to them). Daily owner brief emails at 6:30am Jamaica time.
