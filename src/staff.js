@@ -503,7 +503,7 @@ function poster(){
   const c=S.clinic, link=`${location.origin}/#c/${c.slug}`;
   let svg=''; try{ const qr=qrcode(0,'M'); qr.addData(link); qr.make(); svg=qr.createSvgTag({cellSize:8,margin:2,scalable:true}); }catch(e){ svg='<p>QR unavailable</p>'; }
   const w=window.open('','_blank'); if(!w) return toast('Allow pop-ups to print the poster.');
-  const pm=`<svg viewBox="4 3 388 171" style="height:20px;width:auto;vertical-align:-3px"><path fill="#A6DEC3" d="${MARKP[0]}"/><path fill="#159467" d="${MARKP[1]}"/><path fill="#6F62E4" d="${MARKP[2]}"/></svg>`;
+  const pm=`<svg viewBox="4 3 388 171" style="height:20px;width:auto;vertical-align:-3px"><path fill="#9FD9C6" d="${MARKP[0]}"/><path fill="#118A6A" d="${MARKP[1]}"/><path fill="#3CC98F" d="${MARKP[2]}"/></svg>`;
   w.document.write(`<!doctype html><title>${esc(c.name)} poster</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet"><style>body{font-family:Outfit,Arial,sans-serif;text-align:center;padding:40px;color:#0F1A16}h1{font-size:44px;margin:10px 0}p{font-size:22px;color:#33413B}.q{width:360px;height:360px;margin:30px auto}.q svg{width:100%;height:100%}.s{font-size:16px;color:#6B7C75;margin-top:30px}.pb{display:inline-flex;align-items:center;gap:8px;margin-top:40px;font-size:18px;font-weight:300;color:#0D1412}.pb b{font-weight:700}</style>
    <p style="color:#0B7A55;font-weight:bold;letter-spacing:.06em">SKIP THE CLIPBOARD</p><h1>${esc(c.name)}</h1><p>Scan to book your visit and fill in your forms on your phone.</p><div class="q">${svg}</div><p class="s">${esc(link)}</p><p class="pb">${pm}<span><b>Md</b>Suite</span></p><script>setTimeout(()=>print(),700)<\/script>`);
   w.document.close();
