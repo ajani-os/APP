@@ -69,6 +69,8 @@ const P = {
   log:'<path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/>',
   qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  inbox:'<path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/><path d="M5.5 5h13l2.5 8.5V19H3v-5.5z"/>',
+  send:'<path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="m11.5 13.5 3.5-3.5"/>',
   wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.7-1.7l.8-1-1-2z"/>',
   door:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h8"/><path d="M14 3l5 2v14l-5 2z"/><path d="M11 12h.01"/>',
   baby:'<circle cx="12" cy="8" r="4"/><path d="M5 21c.8-4 3.6-6 7-6s6.2 2 7 6"/>',
@@ -121,7 +123,7 @@ function legal(kind){
   <h3>What we collect</h3><ul><li>Your name, date of birth, phone number and email.</li><li>Details you enter on a clinic's form, which can include health information such as allergies, medications and the reason for your visit.</li><li>Your bookings, visit history and receipts.</li><li>A record of which clinic staff opened your file and when.</li></ul>
   <h3>How we use it</h3><p>Only to book your visits, send you confirmations, reminders and receipts, and give the clinic you chose the information it needs to care for you. We never sell your data, never use it for advertising, and never share it with a clinic you did not book with.</p>
   <h3>Who can see it</h3><p>Only staff at the clinic you booked with. Receptionists see your contact details and bookings. Only doctors and clinic managers see the answers on your health forms. Every time someone opens your file, it is recorded.</p>
-  <h3>Where it is stored</h3><p>Your data is stored with Supabase on secure servers in the United States, encrypted in storage and in transit. Emails are sent through our email provider.</p>
+  <h3>Where it is stored</h3><p>Your data is stored with Supabase on secure servers in the United States, encrypted in storage and in transit. Emails are sent through our email provider.</p><h3>Messages</h3><p>If you message a clinic on WhatsApp or reply to its emails, your messages are kept with your file so the clinic's team can see them. WhatsApp messages also pass through WhatsApp, which is run by Meta, under WhatsApp's own privacy policy. Please avoid sending sensitive results by WhatsApp unless you are comfortable doing so.</p>
   <h3>How long we keep it</h3><p>Clinics keep medical records for the period the law and good practice require. If you delete your ${N} account, your profile is removed, but records already given to a clinic stay with that clinic.</p>
   <h3>Your rights</h3><ul><li>Ask a clinic for a copy of your file, or to correct it.</li><li>See which clinics hold your details, and delete your ${N} account, from My visits.</li><li>Withdraw consent to offers and updates at any time.</li><li>Complain to the Office of the Information Commissioner.</li></ul>
   ${BRAND.supportEmail?`<h3>Contact</h3><p>Email <a href="mailto:${esc(BRAND.supportEmail)}">${esc(BRAND.supportEmail)}</a>.</p>`:''}`;

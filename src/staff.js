@@ -19,17 +19,18 @@ async function loadClinic(){
     q(sb.from('members').select('*').eq('clinic_id',c.id).order('created_at'))]);
   Object.assign(S,{clinic:cl,role:c.role,myName:c.my_name,providers:pr,types:ty,templates:te,hours:ho,members:me});
   LS.set('docket.clinic',c.id);
+  loadChannels();
 }
 
 function shell(tab, inner, opts={}){
   const c=S.clinic;
-  const navBtn = ([k,l,i]) => `<button class="nav" data-go="${k}" aria-current="${tab===k?'page':'false'}">${I(i)}<span>${l}</span></button>`;
+  const navBtn = ([k,l,i]) => `<button class="nav" data-go="${k}" aria-current="${tab===k?'page':'false'}">${I(i)}<span>${l}</span>${k==='inbox'?unreadBadge():''}</button>`;
   const side = `<aside class="side"><a class="brand" href="#app">${LOCKUP}</a>
-    ${NAV.slice(0,4).map(navBtn).join('')}${navBtn(['forms','Forms','form'])}${navBtn(['team','Team','users'])}${navBtn(['settings','Settings','settings'])}${isMgr()?navBtn(['activity','Access log','log']):''}
+    ${[NAV[0],NAV[1],NAV[2],['inbox','Inbox','inbox'],NAV[3]].map(navBtn).join('')}${navBtn(['forms','Forms','form'])}${navBtn(['team','Team','users'])}${navBtn(['settings','Settings','settings'])}${isMgr()?navBtn(['activity','Access log','log']):''}
     <span class="grow"></span><div class="clinicbox"><div class="small" style="font-weight:700">${esc(c.name)}</div><div class="note small">${esc(S.myName)} · ${ROLE[S.role]}</div>
     ${S.clinics.length>1?`<button class="btn sm ghost" style="padding:0;margin-top:6px" data-go="switch">Switch clinic</button>`:''}</div></aside>`;
-  const tb = ([k,l,i]) => `<button data-go="${k}" aria-current="${(tab===k||(k==='more'&&['forms','team','settings','activity','more','dashboard'].includes(tab)))?'page':'false'}" aria-label="${l}">${I(i)}</button>`;
-  const tabbar = `<nav class="tabbar staff" aria-label="Main">${tb(NAV[0])}${tb(NAV[1])}<button class="cta" data-new="book"><span class="orb">${I('plus')}</span>Book</button>${tb(NAV[2])}${tb(NAV[4])}</nav>`;
+  const tb = ([k,l,i]) => `<button data-go="${k}" aria-current="${(tab===k||(k==='more'&&['forms','team','settings','activity','more','dashboard','calendar'].includes(tab)))?'page':'false'}" aria-label="${l}">${I(i)}${k==='inbox'?unreadBadge():''}</button>`;
+  const tabbar = `<nav class="tabbar staff" aria-label="Main">${tb(NAV[0])}${tb(['inbox','Inbox','inbox'])}<button class="cta" data-new="book"><span class="orb">${I('plus')}</span>Book</button>${tb(NAV[2])}${tb(NAV[4])}</nav>`;
   app.innerHTML = `<div class="ws">${side}<main class="main">${opts.top||''}<div class="wrap">${trialBar()}${inner}</div></main></div>${tabbar}`;
 }
 function trialBar(){
@@ -346,7 +347,7 @@ async function pFile(id){
     <div class="row" style="align-items:center;gap:16px;flex-wrap:wrap">${AV(f.full_name,"lg")}<div class="grow"><h1 style="font-size:26px">${esc(f.full_name)}</h1>
       <p class="note">${esc(f.file_no)} · ${f.dob?dobFmt(f.dob)+' ('+age(f.dob)+' yrs)':''}${f.phone?' · '+esc(f.phone):''}</p>
       <div class="tags">${f.allergies&&!/^\s*(none|no|n\/?a|nil)\s*$/i.test(f.allergies)?`<span class="chip red">${I('alert')} Allergy: ${esc(f.allergies.slice(0,40))}</span>`:''}${pend?'<span class="chip amber">Form to review</span>':''}${f.legacy_no?`<span class="chip grey">Old file ${esc(f.legacy_no)}</span>`:''}</div></div>
-      <div class="row noprint fileacts" style="flex-wrap:wrap"><button class="btn sm pri" data-new="bookfile">${I('cal')} Book</button>${f.phone?`<a class="btn sm" href="https://wa.me/${waNum(f.phone)}" target="_blank" rel="noopener">${I('wa')} WhatsApp</a>`:''}</div></div>
+      <div class="row noprint fileacts" style="flex-wrap:wrap"><button class="btn sm pri" data-new="bookfile">${I('cal')} Book</button>${(f.phone||f.email)?`<button class="btn sm" data-msgfile>${I('inbox')} Message</button>`:''}</div></div>
     ${D.match?`<div class="banner">${I('merge')}<div class="grow"><b>Possible match: ${esc(D.match.full_name)}, ${esc(D.match.file_no)}</b><br>Same name and birthday${D.match.phone?', different phone ('+esc(D.match.phone)+')':''}. Is this the same person?
       <div class="row" style="margin-top:10px"><button class="btn sm dark" data-match="1">Yes, merge files</button><button class="btn sm" data-match="0">No, different person</button></div></div></div>`:''}
     <div class="tabs noprint">${tabs.map(([k,l])=>`<button data-ftab="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>
@@ -387,7 +388,7 @@ async function pDashboard(){
 function pMore(){
   shell('more', `<div class="hello"><h1 class="disp" style="font-size:38px">More</h1><p class="note">${esc(S.clinic.name)} · ${ROLE[S.role]}</p></div>
   <div class="list">
-   ${[['dashboard','chart','Dashboard','Bookings, patients and money collected'],['forms','form','Forms','Your intake form templates'],['team','users','Team','Staff, roles and invite codes'],['settings','settings','Settings','Clinic details, hours, prices, link and QR'],['settings/security','shield','2-step sign-in','Protect your account with a code']].concat(isMgr()?[['activity','log','Access log','Who opened which file, and when']]:[]).map(([k,i,t,s])=>`<button class="li" data-go="${k}"><span class="tile">${I(i)}</span><div class="grow"><div class="t">${t}</div><div class="s">${s}</div></div>${I('chev')}</button>`).join('')}
+   ${[['calendar','cal','Calendar','Day and week view of every booking'],['inbox','inbox','Inbox','WhatsApp and email in one place'],['dashboard','chart','Dashboard','Bookings, patients and money collected'],['forms','form','Forms','Your intake form templates'],['team','users','Team','Staff, roles and invite codes'],['settings','settings','Settings','Clinic details, hours, prices, link and QR'],['settings/security','shield','2-step sign-in','Protect your account with a code']].concat(isMgr()?[['activity','log','Access log','Who opened which file, and when']]:[]).map(([k,i,t,s])=>`<button class="li" data-go="${k}"><span class="tile">${I(i)}</span><div class="grow"><div class="t">${t}</div><div class="s">${s}</div></div>${I('chev')}</button>`).join('')}
    ${S.clinics.length>1?`<button class="li" data-go="switch"><span class="tile">${I('folder')}</span><div class="grow"><div class="t">Switch clinic</div></div>${I('chev')}</button>`:''}
    <button class="li" data-go="signout"><span class="tile">${I('logout')}</span><div class="grow"><div class="t">Sign out</div></div></button>
   </div>${FOOT()}`);
@@ -450,8 +451,11 @@ function pSettings(sub){
   const c=S.clinic, ro=!isMgr(), link=`${location.origin}/#c/${c.slug}`;
   const W=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   if(sub==='security') return pSecurity();
+  if(sub==='channels') return pChannels();
   const daysLeft = Math.ceil((new Date(c.trial_ends)-Date.now())/864e5);
+  const cw=S.chan?.whatsapp?.status||'off', cm=S.chan?.email?.status||'off';
   shell('settings', `
+   <button class="card chlink" data-go="settings/channels"><span class="setup-ic">${I('wa')}${I('mail')}</span><div class="grow"><h3>Connected channels</h3><div class="s">WhatsApp: ${CHSTAT[cw][0]} · Email: ${CHSTAT[cm][0]}</div></div>${I('chev')}</button>
    <div class="card" id="link"><div class="row between"><h3>Booking link and QR poster</h3><span class="chip">${I('link')} Live</span></div>
      <p class="note" style="margin-top:4px">Put this link in your WhatsApp status and Instagram bio. Print the poster for the front desk.</p>
      <div class="row" style="margin-top:12px"><input readonly value="${esc(link)}" id="lk"><button class="btn" data-copy>Copy</button></div>
@@ -568,6 +572,7 @@ async function staffRoute(h){
     if(page==='calendar') return await pCalendar();
     if(page==='patients') return await pPatients();
     if(page==='file') return await pFile(arg);
+    if(page==='inbox') return await pInbox(arg);
     if(page==='invoice') return await invoiceView(arg);
     if(page==='dashboard') return await pDashboard();
     if(page==='more') return pMore();

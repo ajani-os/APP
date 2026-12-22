@@ -19,7 +19,26 @@ function builder(t){ let rows=(DB[t]||[]).slice(); let single=false; const b={se
 const days=[]; for(let h=9;h<16;h++) for(const m of [0,30]) if(!(h===12)) days.push(T(h,m));
 const tomorrowSlots=days.map(x=>plus(x,1440));
 const FL=FI.map((f,i)=>({...f,created_at:new Date(Date.now()-i*9e8).toISOString(),is_child:f.dob>'2008',has_allergy:!!f.allergies&&f.allergies!=='None',possible_match:i===4,last_visit:i<4?new Date(Date.now()-i*2e8).toISOString():null,next_visit:i===0||i===5?T(14,0):null,no_shows:i===5?1:0,pending_forms:i===1||i===2?1:0,doctors:[i%2?'p2':'p1'],legacy_no:i===3?'1043':null}));
+const ago=m=>new Date(Date.now()-m*6e4).toISOString();
+const TH=[{id:'th1',channel:'whatsapp',contact:'18765558890',name:'Marcia Thompson',file_id:'f4',file_no:'PFM-00004',preview:'Can I move Thursday to Friday morning?',last_dir:'in',last_at:ago(4),unread:2,status:'open'},
+ {id:'th2',channel:'email',contact:'andre.campbell@gmail.com',name:'Andre Campbell',file_id:'f1',file_no:'PFM-00001',subject:'Lab results',preview:'Thanks doc, I will come in Monday.',last_dir:'in',last_at:ago(52),unread:1,status:'open'},
+ {id:'th4',channel:'whatsapp',contact:'18765559012',name:'Kemar',file_id:null,preview:'Do you take Sagicor insurance?',last_dir:'in',last_at:ago(130),unread:0,status:'open'},
+ {id:'th5',channel:'whatsapp',contact:'18765552211',name:'Tamara Williams',file_id:'f2',file_no:'PFM-00002',preview:'Your receipt has been emailed to you.',last_dir:'out',last_at:ago(60*20),unread:0,status:'open'},
+ {id:'th3',channel:'whatsapp',contact:'18765553344',name:'Jaden Reid',file_id:'f3',file_no:'PFM-00003',preview:'Thank you!',last_dir:'in',last_at:ago(60*50),unread:0,status:'open'}];
+const MS={th1:[{id:'1',direction:'out',body:'Hi Marcia, reminder that your follow-up is Thursday at 10:30 am with Dr Bailey.',status:'read',sent_by_name:'Shanice Morgan',created_at:ago(60*26)},{id:'2',direction:'in',body:'Thank you! Can I move Thursday to Friday morning?',status:'received',created_at:ago(6)},{id:'3',direction:'in',body:'Anytime before 11 works for me.',status:'received',created_at:ago(4)}],
+ th2:[{id:'4',direction:'out',subject:'Lab results',body:'Hi Andre,\n\nYour results are back. Dr Bailey would like to go over them with you. Can you come in this week?\n\nPortmore Family Medical',status:'sent',sent_by_name:'Dr Ajani Bailey',created_at:ago(60*5)},{id:'5',direction:'in',subject:'Re: Lab results',body:'Thanks doc, I will come in Monday.',status:'received',created_at:ago(52)}],
+ th3:[{id:'6',direction:'in',body:'Thank you!',status:'received',created_at:ago(60*50)}]};
 const R={
+
+  channels_get:()=>({whatsapp:{kind:'whatsapp',status:window.__chan||'connected',address:'18765550100',connected_at:new Date(Date.now()-864e5*3).toISOString()},email:{kind:'email',status:window.__chan==='off'?'off':'connected',inbox_address:'portmore-family-medical-1136@mail.mdsuite.app'},unread:3}),
+  channel_request:a=>({whatsapp:{kind:'whatsapp',status:a.p_kind==='whatsapp'?'pending':(window.__chan||'off'),address:'18765550100'},email:{kind:'email',status:'pending'},unread:3}),
+  channel_disconnect:()=>({whatsapp:{kind:'whatsapp',status:'off'},email:{kind:'email',status:'off'},unread:3}),
+  inbox_list:a=>TH.filter(t=>(!a.p_channel||t.channel===a.p_channel)&&(a.p_status==null||t.status===a.p_status)),
+  thread_open:a=>{const t=TH.find(x=>x.id===a.p_thread)||TH[0]; const f=t.file_id?FI.find(x=>x.id===t.file_id):null;
+    return {thread:{...t,unread:0,last_in_at:t.id==='th3'?new Date(Date.now()-864e5*2).toISOString():new Date(Date.now()-36e5).toISOString()},file:f?{id:f.id,full_name:f.full_name,file_no:f.file_no,phone:f.phone,email:'marcia.t@gmail.com'}:null,
+      next_visit:t.id==='th1'?{starts_at:plus(T(10,30),1440*3),visit:'Follow-up visit'}:null,channel_status:window.__chan||'connected',
+      window_ends:t.channel==='whatsapp'&&t.id!=='th3'?new Date(Date.now()+36e5*19).toISOString():null,messages:MS[t.id]||[]};},
+  thread_for_file:()=>'th1', thread_set:()=>null, send_message:()=>({id:'m9',channel:'whatsapp'}),
 
   directory_meta:()=>({doctors:9,clinics:4,specialties:['General practice','Paediatrics','Obstetrics and gynaecology','Dermatology']}),
   directory:()=>DIR,
@@ -43,6 +62,7 @@ const R={
 window.MOCK_SB={
   rpc:(n,a)=>({then:(res,rej)=>Promise.resolve({data:R[n]?R[n](a):null,error:R[n]?null:{message:'mock: '+n}}).then(res,rej)}),
   from:t=>builder(t),
+  functions:{invoke:async()=>({data:{ok:true}})},
   auth:{getSession:async()=>({data:{session:window.__session||null}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({}),signInWithPassword:async()=>({data:{},error:null}),
     mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:'aal1',nextLevel:'aal1'}}),listFactors:async()=>({data:{totp:[]}})}}
 };

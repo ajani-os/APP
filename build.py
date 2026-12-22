@@ -2,7 +2,7 @@
 import json, os, re
 s='src/'; os.makedirs('dist',exist_ok=True)
 B=json.load(open(s+'brand.json'))
-js=''.join(open(s+f).read()+'\n' for f in ['core.js','patient.js','staff.js','main.js'])
+js=''.join(open(s+f).read()+'\n' for f in ['core.js','patient.js','staff.js','inbox.js','main.js'])
 js=re.sub(r'/\*BRAND\*/.*?/\*END\*/','/*BRAND*/'+json.dumps(B)+'/*END*/',js,flags=re.S)
 M=json.load(open(s+'mark.json'))
 js=re.sub(r'/\*MARKP\*/.*?/\*END\*/','/*MARKP*/'+json.dumps(M['p'])+'/*END*/',js,flags=re.S)
