@@ -93,7 +93,7 @@ const MARK = (cls='') => `<svg class="mark ${cls}" viewBox="4 3 388 171" aria-hi
 const WORDMARK = `<span class="wm"><b>Md</b>Suite</span>`;
 const BRANDMARK = `${MARK()}<span class="sr">${'MdSuite'}</span>`;        // icon only (compact bars)
 const LOCKUP = `${MARK()}${WORDMARK}`;                                   // icon + wordmark
-const PULSE = `<svg class="pulse" viewBox="0 0 400 120" aria-hidden="true"><path d="M4 74 H128 L146 74 L160 40 L178 104 L198 18 L216 88 L230 74 H300"/><circle class="dot" cx="306" cy="74" r="9"/></svg>`;
+const PULSE = `<svg class="pulse" viewBox="0 0 400 120" aria-hidden="true"><path pathLength="1" d="M4 74 H128 L146 74 L160 40 L178 104 L198 18 L216 88 L230 74 H300"/><circle class="dot" cx="306" cy="74" r="9"/></svg>`;
 const acctBtn = () => S.session ? `<a class="iconbtn on" href="#me" aria-label="My account, signed in">${esc((S.session.user.email||'?')[0].toUpperCase())}</a>` : `<a class="btn sm" href="#login">Sign in</a>`;
 
 /* ---------- sheets ---------- */
@@ -144,6 +144,12 @@ const AREAS = ['Portmore','Spanish Town','Old Harbour','Linstead','Half Way Tree
 const ptTabs = cur => `<nav class="tabbar" aria-label="Main"><a href="#find" aria-label="Find a doctor" aria-current="${cur==='find'?'page':'false'}">${I('search')}</a><a class="cta" href="#find"><span class="orb">${I('plus')}</span>Book a doctor</a><a href="#me" aria-label="My visits" aria-current="${cur==='me'?'page':'false'}">${I('cal')}</a></nav>`;
 
 /* ---------- landing ---------- */
+function reveal(root, sel){
+  const els=[...(root||document).querySelectorAll(sel)]; if(!els.length) return;
+  if(document.body.classList.contains('lowend')||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach((el,i)=>{ el.classList.add('rv'); el.style.transitionDelay=(i%3)*70+'ms'; io.observe(el); });
+}
 async function landing(){
   let meta={doctors:0,clinics:0}, docs=[];
   app.innerHTML = spin();
@@ -174,6 +180,7 @@ async function landing(){
     <div class="steps3">${[['Find','Search doctors by area, specialty or name, and see who has times free today.'],['Book','Pick a time and fill in the clinic\'s form. It takes about two minutes.'],['Go','Get a reminder before your visit, and your receipt after.']].map(([t,s],i)=>`<div class="card row" style="align-items:flex-start;gap:14px"><span class="n">${i+1}</span><div><h3>${t}</h3><p class="note" style="margin-top:2px">${s}</p></div></div>`).join('')}</div>
     ${FOOT()}
   </div>`;
+  reveal(app,'.tilebig, .steps3 > *');
 }
 
 /* ---------- sign in chooser ---------- */

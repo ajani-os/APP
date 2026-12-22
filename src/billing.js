@@ -62,7 +62,7 @@ async function pPricing(){
       </div>
       ${FOOT()}</div>`;
   };
-  draw(); BILL.redraw = draw;
+  draw(); BILL.redraw = draw; reveal(app,'.pcard, .every, .faq details');
 }
 
 /* ---------- in-app: plan status ---------- */

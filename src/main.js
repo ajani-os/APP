@@ -17,6 +17,12 @@ async function route(){
   return landing();
 }
 window.addEventListener('hashchange', route);
+(function(){ const el=document.getElementById('intro'); if(!el) return;
+  if(!document.documentElement.classList.contains('intro-on')){ el.remove(); return; }
+  const done=()=>{ el.classList.add('gone'); setTimeout(()=>el.remove(),400); };
+  el.addEventListener('click',done); setTimeout(()=>el.remove(),2600);
+})();
+addEventListener('hashchange',()=>{ document.body.classList.add('pg'); clearTimeout(window.__pg); window.__pg=setTimeout(()=>document.body.classList.remove('pg'),400); });
 const ERRS={n:0};
 function reportErr(msg,src){ try{ if(ERRS.n++>=5||!msg||/ResizeObserver|Script error/i.test(msg)) return; sb.rpc('log_error',{p_msg:String(msg).slice(0,500),p_src:src?String(src).slice(0,300):null,p_page:location.hash.slice(0,120),p_ua:navigator.userAgent.slice(0,200)}).then(()=>{},()=>{}); }catch(e){} }
 addEventListener('error',e=>reportErr(e.message,(e.filename||'')+':'+(e.lineno||'')));

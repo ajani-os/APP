@@ -7,7 +7,7 @@ js=re.sub(r'/\*BRAND\*/.*?/\*END\*/','/*BRAND*/'+json.dumps(B)+'/*END*/',js,flag
 M=json.load(open(s+'mark.json'))
 js=re.sub(r'/\*MARKP\*/.*?/\*END\*/','/*MARKP*/'+json.dumps(M['p'])+'/*END*/',js,flags=re.S)
 splash=f'<svg class="mark" viewBox="{M["vb"]}" aria-label="MdSuite"><path class="m1" d="{M["p"][0]}"/><path class="m2" d="{M["p"][1]}"/><path class="m3" d="{M["p"][2]}"/></svg>'
-h=open(s+'index.html').read().replace('<!--DEFS-->',M['defs']).replace('<!--SPLASH-->',splash).replace('/*CSS*/',open(s+'style.css').read()).replace('/*JS*/',js).replace('<title>Docket',f'<title>{B["name"]}')
+h=open(s+'index.html').read().replace('<!--DEFS-->',M['defs']).replace('<!--SPLASH-->',splash).replace('<!--INTROMARK-->',splash.replace(' aria-label="MdSuite"','')).replace('/*CSS*/',open(s+'style.css').read()).replace('/*JS*/',js).replace('<title>Docket',f'<title>{B["name"]}')
 open('dist/index.html','w').write(h)
 import shutil
 for f in os.listdir(s+'assets'): shutil.copy(s+'assets/'+f,'dist/'+f)

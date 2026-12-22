@@ -14,9 +14,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>/*CSS*/</style>
+<script>(function(){var d=document.documentElement,h=location.hash.replace('#',''),seen=false;try{seen=!!sessionStorage.getItem('mds.intro')}catch(e){}
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var show=(h===''||h==='/')&&!seen&&!rm;
+d.classList.add(show?'intro-on':'intro-off');if(show){try{sessionStorage.setItem('mds.intro','1')}catch(e){}}})()</script>
 </head>
 <body>
 <!--DEFS-->
+<div id="intro" aria-hidden="true"><div class="ilock"><!--INTROMARK--><span class="wm"><b>Md</b>Suite</span></div></div>
 <div id="app"><div class="splash"><!--SPLASH--></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>

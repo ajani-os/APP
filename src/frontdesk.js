@@ -18,7 +18,7 @@ function qRow(a){
   const f=a.file||{};
   const act = a.status==='booked' ? `<button class="tap pri" data-fd="arrived" data-id="${a.id}">${I('check')}<span>Check in</span></button>`
     : (a.status==='arrived'||a.status==='with_doctor') ? `<button class="tap dark" data-fd="done" data-id="${a.id}">${I('check')}<span>Seen</span></button>` : '';
-  return `<div class="qrow s-${a.status}">
+  return `<div class="qrow s-${a.status}${FD.flash===a.id?' flash':''}">
     <div class="qt">${tl(a.starts_at)}</div>
     <div class="grow" style="min-width:0"><button class="qn" data-file="${f.id}">${esc(f.full_name||'')}</button>
       <div class="qs">${esc(a.visit_name)}${S.providers.length>1&&a.prov?' · '+esc(a.prov.name):''} · Ref ${bookingRef(a.token)}</div>
@@ -141,7 +141,7 @@ async function pWaitlist(){
 document.addEventListener('click', async e=>{
   if(!location.hash.startsWith('#app')) return;
   const t=e.target;
-  const fd=t.closest('[data-fd]'); if(fd){ busy(fd,true); try{ await rpc('set_status',{p_appt:fd.dataset.id,p_status:fd.dataset.fd}); toast(fd.dataset.fd==='arrived'?'Checked in.':'Marked seen.'); refreshAfter(); }catch(x){ toast(x.message); busy(fd,false); } return; }
+  const fd=t.closest('[data-fd]'); if(fd){ busy(fd,true); try{ await rpc('set_status',{p_appt:fd.dataset.id,p_status:fd.dataset.fd}); FD.flash=fd.dataset.id; setTimeout(()=>{ FD.flash=null; },1500); toast(fd.dataset.fd==='arrived'?'Checked in.':'Marked seen.'); refreshAfter(); }catch(x){ toast(x.message); busy(fd,false); } return; }
   const fa=t.closest('[data-fda]'); if(fa){ const k=fa.dataset.fda; if(k==='register') return registerSheet(); return bookSheet(k); }
   const fb=t.closest('[data-fdbook]'); if(fb) return bookSheet('book',JSON.parse(fb.dataset.fdbook));
   const fw=t.closest('[data-fdwalk]'); if(fw) return bookSheet('walkin',JSON.parse(fw.dataset.fdwalk));
